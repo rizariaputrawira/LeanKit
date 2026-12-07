@@ -19,7 +19,8 @@ Arrows show possible next steps, not automatic starts, required phases or approv
 | --- | --- | --- |
 | You don't know which route fits | Start [ask-leankit](./docs/engineering/ask-leankit.md) **(User)**. Skip it when you know the next step. | The router recommends a route and stops without starting it. |
 | Clear local fix | Ask directly and verify the changed behavior. No workflow or tracker setup is required. | A local change and relevant verification. |
-| Settled work needs approval | Use native planning, such as OMP `/plan`. If the host has no native planning flow, write a plan and get explicit sign-off without bypassing host restrictions. Execute only once authorized in a writable host mode. For scoped execution of an approved local design, plan, spec or eligible ticket, explicitly start [implement](./docs/engineering/implement.md) **(User)**. | No production edits during planning. In active OMP plan mode, native Plan Review must return successfully with approval; a chat reply is not enough. The optional `implement` workflow leaves changes uncommitted by default. A local artifact does not require tracker setup. |
+| Integrated design through proof | Start [egm](./docs/engineering/egm.md) **(User)** with your goal or exact accessible artifact. Request a whole spec explicitly to deliver it one eligible slice at a time. | One evolving plan, independent challenge where needed, your approval, scoped execution and conformance proof. Local work needs no tracker setup. |
+| Settled work needs approval | Use [egm](./docs/engineering/egm.md) for the integrated loop, or native planning and an explicit execution request for settled work. As a standalone alternative, start [implement](./docs/engineering/implement.md) **(User)** for an approved local design, plan, spec or eligible ticket. | No production edits during planning. In active OMP plan mode, native Plan Review must return successfully with approval; a chat reply is not enough. Local work stays uncommitted by default and needs no tracker setup. |
 | Requirement is undecided | See [settle an idea](#settle-an-idea). | Questions and human decisions before a settled plan. |
 | A decision or build must outlive the session | See [work that spans sessions](#work-that-spans-sessions). | Durable references and a route matched to the work. |
 
@@ -38,25 +39,21 @@ For a clear local fix, you can ask:
 | You need a fact from a primary source | [research](./docs/engineering/research.md) **(User / Model)** leaves a cited note you can bring to clarification or design. |
 | Only another person knows the answer | [to-questionnaire](./docs/productivity/to-questionnaire.md) **(User)** drafts a questionnaire for you to send. Bring the answers to `grill-with-docs`, or to `to-spec` once the decisions are settled. |
 | Conversation cannot answer the design question | [prototype](./docs/engineering/prototype.md) **(User / Model)** brings runnable evidence and a verdict back to the decision, not production code. Use portable `handoff` only if that context must travel. |
-| The decision is settled | Use an [approved local artifact](#start-with-the-smallest-route) for small work or the [durable route](#work-that-spans-sessions) for work spanning sessions. [Design critique](#challenge-a-design-before-coding) is optional. |
+| The decision is settled | Bring it to [egm](./docs/engineering/egm.md) for integrated delivery, or use a standalone [local](#start-with-the-smallest-route) or [durable](#work-that-spans-sessions) route. |
 
 ## Start from incoming work
 
 | What arrived? | Route |
 | --- | --- |
-| A raw bug report or request | [triage](./docs/engineering/triage.md) **(User)** needs tracker and triage-label configuration. It recommends a state before making changes. An eligible agent-ready issue can later go to `implement`. Do not triage tickets created by `to-tickets`. |
+| A raw bug report or request | [triage](./docs/engineering/triage.md) **(User)** needs tracker and triage-label configuration. It recommends a state before making changes. An eligible agent-ready issue can later be supplied to `egm` or standalone `implement`. Do not triage tickets created by `to-tickets`. |
 | A hard bug or regression | [diagnosing-bugs](./docs/engineering/diagnosing-bugs.md) **(User / Model)** aims for a tight reproduction and regression evidence. Optionally start `retro` in the same session or with an accessible transcript. If the problem is the lack of a testable seam, consider `improve-codebase-architecture`. |
-| A large unresolved effort | [wayfinder](./docs/engineering/wayfinder.md) **(User)** makes a tracker-backed map of **decision tickets**, not implementation tickets or code. When settled, take the decisions to `to-spec`, not the raw map to `implement`. If the approved work turns out to be small, use the local route instead. |
+| A large unresolved effort | [wayfinder](./docs/engineering/wayfinder.md) **(User)** makes a tracker-backed map of **decision tickets**, not implementation tickets or code. When settled, bring the decisions to `egm`, or use standalone `to-spec`; do not pass the raw map to `implement`. If the approved work turns out to be small, use the local route instead. |
 
 ## Work that spans sessions
 
-```mermaid
-flowchart TD
-  Decisions["Settled decisions"] --> Spec["to-spec (User)"]
-  Spec --> Tickets["to-tickets (User)"]
-  Tickets -->|"per eligible ticket"| Implement["implement (User)"]
-  Tickets -->|"whole-spec request and compatible host"| Whole["implement-spec (User)"]
-```
+For integrated delivery, start [egm](./docs/engineering/egm.md) with the exact ticket or explicitly request delivery of the whole spec. Whole-spec delivery approves a tracker graph and runs the same loop serially for eligible slices, with verified checkpoints before dependents. Triage and wayfinder results can feed this route but do not start it automatically.
+
+The following remain standalone choices when you want separate tracker drafting or explicitly requested concurrent execution:
 
 [to-spec](./docs/engineering/to-spec.md) **(User)** captures settled decisions in a tracker-backed spec. [to-tickets](./docs/engineering/to-tickets.md) **(User)** turns a spec, settled plan or settled conversation into end-to-end slices published after approval. A separate spec is optional for ticket drafting. Keep spec and ticket drafting in one session when the reasoning is still useful and fits.
 
@@ -79,7 +76,7 @@ In OMP, [orchestrate](./docs/engineering/omp-orchestration.md) applies only to e
 
 ## Challenge a design before coding
 
-After any clarification or research you need, start each phase yourself:
+For integrated delivery, `egm` handles the challenge within its plan. For a standalone design critique, start each phase yourself:
 
 1. Start [egm-brainstorm](./docs/engineering/egm-brainstorm.md) **(User)** and confirm its brief.
 2. Start [egm-draft](./docs/engineering/egm-draft.md) **(User)** with the confirmed brief's exact path.
@@ -148,6 +145,7 @@ These are loads made by an active skill, not the handoffs between phases above. 
 
 | Active skill | Model-invoked skills it loads |
 | --- | --- |
+| `egm` | `egm-protocol` for artifacts, challenge and resolution, and native Plan Review; `grilling` for unsettled decisions; `domain-modeling` for active domain work; `research` for a source question; `prototype` for an authorized runnable experiment; `diagnosing-bugs` for a hard unresolved bug or regression; `tdd` at an agreed runnable seam; `code-review` after scoped and integration checks; `pr` only for a requested PR body |
 | `grill-me` | `grilling` |
 | `grill-with-docs` | `grilling`, then `domain-modeling` |
 | `triage` | `grilling`, then `domain-modeling` if a request needs fleshing out |

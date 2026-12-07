@@ -7,8 +7,9 @@ What should I ask for, and what will I get? These hypothetical examples use an i
 ## Start here
 
 - Small, settled and authorized work: ask directly.
+- Integrated design through verification: start [egm](./docs/engineering/egm.md) with your goal or exact accessible artifact. Local work needs no tracker.
 - Unsure which skill fits: start [ask-leankit](./docs/engineering/ask-leankit.md). It recommends and stops.
-- Uncertain requirements: start [grill-with-docs](./docs/engineering/grill-with-docs.md) in a repo, or [grill-me](./docs/productivity/grill-me.md) without one.
+- For standalone clarification, start [grill-with-docs](./docs/engineering/grill-with-docs.md) in a repo, or [grill-me](./docs/productivity/grill-me.md) without one.
 - A known workflow needs tracker configuration and it is missing: start [setup-leankit](./docs/engineering/setup-leankit.md) in the consuming repo.
 
 This is not a required chain. In OMP, start the router with `/skill:ask-leankit`. A host-neutral explicit request is “Use `<skill-name>` to …”. See the [Quickstart](./README.md#quickstart) for host commands.
@@ -35,6 +36,7 @@ The example fragment follows your selection of the skill or an explicit request 
 
 | Skill | Start | Example request | What you get |
 | --- | --- | --- | --- |
+| [egm](./docs/engineering/egm.md) | User | Carry the unsettled queue filter rule from design through verification. | One evolving plan, independent challenge where needed, approval and scoped implementation with proof. |
 | [wayfinder](./docs/engineering/wayfinder.md) | User | Map unresolved decisions for a multi-team queue rollout. | A tracker map of decisions to resolve, not implementation tickets or code. |
 | [triage](./docs/engineering/triage.md) | User | Assess the incoming duplicate-notification issue and recommend a state before changing it. | Evidence and a triage recommendation; not for tickets already written by `to-tickets`. |
 | [to-spec](./docs/engineering/to-spec.md) | User | Turn our agreed escalation rules into a spec on the configured tracker. | A spec that records settled decisions, not another interview or a ready-to-implement ticket. |

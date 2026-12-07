@@ -26,7 +26,7 @@ No. A report records findings and reviewer coverage. Approval and implementation
 
 Task consent and host write permission are separate:
 
-- In active OMP plan mode, native Plan Review must return successfully and be approved before production edits; a chat reply is not approval. Outside plan mode, OMP users can enter native `/plan` with the pointer when they want native planning.
+- In active OMP plan mode, native Plan Review must return successfully and be approved before production edits; a chat reply is not approval. Outside plan mode, OMP users can enter native `/plan` with the pointer when they want native planning. The [egm guide](./egm.md) explains its one-plan approval and context choices.
 - In another host's restricted mode, use a verified native transition and wait for write permission. If none is exposed, the agent provides the exact accessible artifact pointer, asks you to return through the host's permitted execution route, and stops before production edits.
 - In writable mode, an explicitly authorized ticket or human-started implementation route remains an option.
 

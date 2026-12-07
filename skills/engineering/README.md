@@ -7,6 +7,7 @@ Skills I use daily for code work.
 Start these by selecting the named skill or explicitly asking to run it by name. An automatic match or another skill's recommendation is not a human start. Claude Code and OMP use `disable-model-invocation: true`; Codex uses `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. These host-specific discovery policies are not universal execution gates, and other hosts may still expose the descriptions.
 
 - **[ask-leankit](./ask-leankit/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
+- **[egm](./egm/SKILL.md)**: Plan, independently review, and verify a change in one Elephant-Goldfish loop.
 - **[grill-with-docs](./grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
 - **[triage](./triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.

@@ -1,0 +1,46 @@
+## What it does
+
+`egm` carries a change from framing through independent challenge, human approval, implementation, and proof. The Elephant maintains one evolving plan; a Goldfish reviews only the approved snapshot, not the Elephant's conversation.
+
+## When to reach for it
+
+Start `/egm` yourself when you want integrated design-through-proof work. Give it your goal or the exact accessible plan, design, ticket, or spec. The [top-level README](../../README.md#quickstart) covers installation and harness-specific invocation. For only a design review, use [egm-review](./egm-review.md); for a fixed-point implementation review, use [code-review](./code-review.md).
+
+## Prerequisites
+
+Local work needs no tracker configuration. Ticket or whole-spec delivery requires the configured tracker and verifiable blockers. Implementation also requires a resolvable Git starting commit. A whole-spec run needs explicit authorization for its graph, integration branch, scoped commits, and tracker progress.
+
+## One plan, one loop
+
+The Elephant frames the scope and decisions in one plan, then seeks independent Goldfish challenge for material decisions or when requested. You decide how to resolve findings and whether to approve execution. The executor builds and verifies the approved scope; confirmed findings return to the appropriate stage rather than being declared done. A report is not execution approval. If an independent reviewer is unavailable, coverage remains incomplete and continuing requires your explicit choice.
+
+A whole-spec request uses the same loop for one eligible slice at a time. The approved graph and checkpoints establish blocker order and allow a later session to resume from the parent spec. Tickets remain open for the normal repository process. For concurrent delivery instead, explicitly request [implement-spec](./implement-spec.md).
+
+## Common questions
+
+**What does OMP Plan Review change?**
+
+In active OMP plan mode, the runnable plan is the single candidate submitted for native approval. You choose the execution context:
+
+| Choice | Context supplied to execution |
+| --- | --- |
+| Approve and execute | A fresh executor starts from the self-contained plan |
+| Approve and compact context | Execution continues with distilled history |
+| Approve and keep context | Execution continues with full history |
+
+These choices do not change the approved scope or Goldfish isolation. Native Plan Review authorizes execution; it does not provide independent Goldfish review. Rejecting, dismissing, or saving without execution does not authorize production edits.
+
+**Does a green result publish anything?**
+
+No. Local and standalone ticket work stays uncommitted by default. Even in an authorized whole-spec run, a green result does not authorize a push, PR publication, merge, or ticket closure. A requested PR body is drafted separately.
+
+## It's working if
+
+- You can point to one plan containing the agreed scope, checks, and next execution step.
+- Review coverage and unresolved findings are visible, and approval is distinct from review consent.
+- The result names observed checks and review status, or explains what remains incomplete.
+- Whole-spec progress identifies accepted slices and the blockers preventing further work.
+
+## Where it fits
+
+`egm` is the default **integrated engineering loop**. It reaches clarification, research, test-first work, and conformance review when the work calls for them; the individual skills remain available independently. [egm-protocol](./egm-protocol.md) defines the shared review boundary, and [ask-leankit](./ask-leankit.md) maps the wider set of routes.

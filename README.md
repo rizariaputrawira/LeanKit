@@ -41,15 +41,17 @@ After the new install succeeds, disable the old ID with `omp plugin disable skil
 
 In an existing OMP TUI, run `/reload-plugins` to reload the skills.
 
-Run `omp skill list --json` to diagnose discovery. Each `filePath` should point to the leankit cache, not an upstream copy; `hide: true` is expected for setup and the router. If a bare name resolves to an overlapping installation, disable or remove that installation, reload, and inspect again.
+Run `omp skill list --json` to diagnose discovery. Each `filePath` should point to the leankit cache, not an upstream copy; `hide: true` is expected for user-invoked skills, including setup, the router and `egm`. If a bare name resolves to an overlapping installation, disable or remove that installation, reload, and inspect again.
 
 Maintainers: run `npm ci` then `npm run check-omp` with OMP on PATH to verify the marketplace locally (tested baseline: 19.4.4).
 
 ### Set up your project
 
-Choose a workflow with `/skill:ask-leankit`. When that workflow lacks required project configuration, run `/skill:setup-leankit` from **your project's root**. Setup recommends GitHub Issues unless the project already has a configured tracker. You can explicitly choose GitLab, local Markdown, or another tracker. Existing repo configuration still works after the command rename.
+For integrated design through verification, start `/skill:egm` with your goal or the exact accessible plan, design, ticket or spec. Local work needs no tracker setup. For a small, settled change, you can also ask directly; if unsure which route fits, start `/skill:ask-leankit`, which recommends a route and stops.
 
-`/skill:<name>` is OMP's syntax for the `/name` labels in the [guides](./docs). With the Claude Code plugin, use `/leankit:ask-leankit` and, when needed, `/leankit:setup-leankit` instead.
+When the chosen workflow lacks required project configuration, run `/skill:setup-leankit` from **your project's root**. Setup recommends GitHub Issues unless the project already has a configured tracker. You can explicitly choose GitLab, local Markdown, or another tracker. Existing repo configuration still works after the command rename.
+
+`/skill:<name>` is OMP's syntax for the `/name` labels in the [guides](./docs). With the Claude Code plugin, use `/leankit:egm`, `/leankit:ask-leankit` and, when needed, `/leankit:setup-leankit` instead.
 
 ## Other installation routes
 
@@ -159,6 +161,7 @@ Install each listed dependency in the same harness and scope before the correspo
 
 | Entry | Core | Conditional |
 | --- | --- | --- |
+| `egm` | `egm-protocol` for artifacts, challenge and resolution, and native Plan Review | `grilling` for unsettled decisions; `domain-modeling` for active domain work; `research` for a source question; `prototype` for an authorized runnable experiment; `diagnosing-bugs` for a hard unresolved bug or regression; `tdd` at an agreed runnable seam; `code-review` after scoped and integration checks; `pr` only for a requested PR body |
 | `egm-bootstrap`, `egm-draft`, `egm-drift-report`, `egm-resolve`, `egm-review`, `egm-review-loop` | `egm-protocol` | |
 | `egm-brainstorm` | `egm-protocol` | `grilling` for undecided requirements |
 | `grill-me` | `grilling` | |
@@ -180,9 +183,9 @@ The eight Elephant-Goldfish commands use the original `egm-` names (for example,
 
 ## Typical workflow
 
-For multi-session work: [grill-with-docs](./docs/engineering/grill-with-docs.md) → [to-spec](./docs/engineering/to-spec.md) → [to-tickets](./docs/engineering/to-tickets.md) → [implement](./docs/engineering/implement.md) → [code-review](./docs/engineering/code-review.md).
+Start [egm](./docs/engineering/egm.md) with a goal or exact accessible artifact for the default integrated workflow: the Elephant frames one plan, independent Goldfish challenge material decisions, you approve execution, and the executor builds and proves the result, returning to the plan when findings require it. An explicit whole-spec request runs the same loop on eligible slices. Local runs need no tracker. Review consent, execution approval and any tracker or branch writes are separate decisions.
 
-For shorter routes and the distinction between recommendations and model dependencies, see the [flow and relationship map](./docs/engineering/ask-leankit.md#flows-not-skills).
+Matt's clarification, research, diagnosis and test-first tools are reached at the relevant phase. The individual Elephant-Goldfish commands, [grill-with-docs](./docs/engineering/grill-with-docs.md), [to-spec](./docs/engineering/to-spec.md), [to-tickets](./docs/engineering/to-tickets.md), [implement](./docs/engineering/implement.md), and concurrent [implement-spec](./docs/engineering/implement-spec.md) remain standalone choices, not a required chain. For shorter routes and the distinction between recommendations and model dependencies, see the [flow and relationship map](./docs/engineering/ask-leankit.md#flows-not-skills).
 
 ## Reference
 
@@ -200,6 +203,7 @@ Skills for day-to-day software engineering.
 **User-invoked**
 
 - **[ask-leankit](./skills/engineering/ask-leankit/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
+- **[egm](./skills/engineering/egm/SKILL.md)**: Plan, independently review, and verify a change in one Elephant-Goldfish loop.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.

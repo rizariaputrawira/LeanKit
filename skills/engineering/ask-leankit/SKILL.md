@@ -19,36 +19,25 @@ In OMP distinguish hidden, missing, and shadowed skills: hidden skills can still
 ## Choose the shortest route
 
 - Resolved, authorized small work: act directly, without a workflow skill or tracker setup.
-- A settled same-session change needing read-only planning and approval: recommend the host's planning and approval feature if available (OMP native `/plan`). Otherwise recommend writing a plan and obtaining explicit approval before execution; do not claim a native gate passed.
-- Unsettled work: recommend `grill-with-docs` in a workspace or `grill-me` for a stateless interview.
-- Recommend `egm-lite` for its checklist and optional independent review, not as a mandatory planning gate. Use `to-spec` and `to-tickets` for durable tracker outputs.
+- Integrated design through implementation and proof: recommend human-started `egm` with the goal or exact accessible plan, design, ticket, or spec. For a whole spec, say so explicitly. For a settled change requiring a planning turn, OMP native `/plan` is available; the human starts `egm` there. Local work needs no tracker.
+- Standalone clarification: recommend `grill-with-docs` in a workspace or `grill-me` for a stateless interview. `egm-lite` offers a checklist and optional independent review; `to-spec` and `to-tickets` create durable tracker outputs.
 - For a finished design, recommend the human-started `egm-review` skill with the draft path. For newly introduced diff bugs, recommend the host's bug-review flow (OMP native `/review`), or a scoped bug-only diff review in chat if no native flow is available. For Standards and Spec against a fixed point recommend `code-review`. These are distinct jobs, not serial gates.
 
 Give the shortest applicable recommendation and stop; never start a recommended phase.
 
-A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
+A **flow** is a suggested path through skills, not permission to start them.
 
 ## The main flow: idea → ship
 
-The route most work travels. You have an idea and want it built.
+Recommend the human start `egm` with the goal or exact artifact for integrated work. The Elephant frames one evolving plan, independent Goldfish challenge material decisions when applicable, the human approves execution, and the executor builds and proves the result. Findings return to the appropriate stage. A whole-spec request runs the same loop on one eligible slice at a time.
 
-1. **`/grill-with-docs`** sharpens the idea by interview. Start here whenever you are **working in a working directory**: it's stateful, retaining what it learns in `GLOSSARY.md` and ADRs. (No working directory? Use `/grill-me` instead, covered under Standalone. Both run the same `/grilling` primitive; `grill-with-docs` is the one that leaves a paper trail, which makes it the better of the two whenever a repo is there to leave it in.)
-2. **Branch: can you settle every question in conversation?** If a question needs a runnable answer, recommend **`/prototype`** and return its verdict to the idea thread. Use **`/handoff`** only when crossing a real context boundary; retain the runnable evidence in the agreed workspace without assuming a commit or tracker.
-3. **Branch: is this a multi-session build?**
-   - **Yes** → **`/to-spec`** (turn the thread into a spec), then **`/to-tickets`** to split it into tracer-bullet tickets, each declaring its **blocking edges**. Then work the tickets one of two ways:
-     - **`/implement`** per ticket, starting clean between each one. In OMP use `/new` to start a separate session for the next ticket. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links. Each run needs only its ticket and the spec.
-     - **`/implement-spec`** for the whole spec in one run, when fresh write-capable children and separate Git checkouts are available. It runs implementers across the ready **frontier** and lands their work on one **integration branch**. Otherwise use `/implement` per ticket.
-   - **No** → **`/implement`** right here, in the same context window.
+`egm` loads `egm-protocol` for artifacts, challenge and resolution, and native Plan Review. At the relevant branch it loads `grilling` for unsettled decisions, `domain-modeling` for active domain work, `research` for a primary-source question, `prototype` for an authorized runnable experiment, and `diagnosing-bugs` for a hard unresolved bug or regression. It loads `tdd` at an agreed runnable behavioral seam, `code-review` after scoped and integration checks, and `pr` only for a requested PR body.
 
-   Either way, the code gets built by driving **`/tdd`** (one red-green slice at a time) and closes out with **`/code-review`**, a two-axis review (Standards + Spec) of the diff. `/implement` runs both per ticket; `/implement-spec`'s implementers each drive `/tdd`, and it runs one `/code-review` over the integration branch. Reach for **`/tdd`** on its own when you just want to build a concrete behaviour test-first without a full spec, and **`/code-review`** on its own whenever you want to review a branch or PR against a fixed point.
+The standalone `to-spec`, `to-tickets`, and `implement` routes remain available. For explicitly requested concurrent whole-spec delivery, recommend `implement-spec` when fresh write-capable children and separate Git checkouts are available. `retro` remains an optional standalone reflection, not a delivery gate.
 
-   When the work goes up as a pull request, **`/pr`** shapes the body: the smallest visual that shows the change, before/after evidence that it works, and a one-way or two-way door call. It's model-invoked, so the agent reaches for it whenever it writes a PR.
+### Standalone design tools
 
-4. **`/retro`** closes the loop. After a build, and especially one that went sideways, it looks back over the session and suggests changes to the agent's **environment**, not the code: navigation pointers, automated checks, the coding standards `/code-review` enforces, steering files, tooling. Mechanical mistakes become deterministic checks; judgement calls become coding standards. The next build then starts from a better environment.
-
-### Optional design path
-
-After grilling or research, recommend `egm-brainstorm`. If the resulting brief is not confirmed, recommend completing confirmation in that phase, not starting `egm-draft`. After the human confirms the brief, recommend `egm-draft` with its exact path, then `egm-review` with the draft path, and `egm-resolve` when findings need decisions or approved edits. The human starts each named phase; apply the current-host command rule above. The Elephant authors with context; fresh Goldfish reviewers challenge the artifact, and the human decides what to change and whether to proceed.
+For a separate design exercise, the human can start `egm-brainstorm`, confirm its brief, then start `egm-draft`, `egm-review`, and `egm-resolve` as appropriate. This hand-started chain is not required for `egm`.
 
 - A ready draft → `egm-review` with the exact draft path. In OMP the human starts `/skill:egm-review <draft>` when available. Before coding, it challenges the draft, not the implemented diff. OMP native `/review` is a separate command.
 - Bespoke, repeatable review → **`/egm-review-loop <draft>`**.
@@ -61,15 +50,13 @@ EGM workflows do not require tracker setup unless the user chooses a tracker-bac
 
 ### Context hygiene
 
-Keep the grilling, spec, and tickets together when their reasoning remains needed and fits. Each `/implement` can then start fresh from its ticket and spec. Run `/retro` in the session it's looking back on, or provide an accessible exact transcript locator.
-
-At each phase boundary, consider whether the next phase needs primary transcript evidence or fits the effective context window. If not, apply the ordered decision tree below.
+For an integrated `egm` run, preserve the exact plan and evidence needed by the next execution context. OMP native Plan Review offers fresh, compacted, or full context; the human chooses. These choices do not change Goldfish isolation. For standalone phases, consider whether the next phase needs primary transcript evidence or fits the effective context window; otherwise apply the ordered decision tree below.
 
 ## On-ramps
 
 A starting situation that generates work, then merges onto the main flow.
 
-- **Bugs and requests piling up** → **`/triage`**. It moves issues through triage roles and produces agent-ready issues, which **`/implement`** later picks up.
+- **Bugs and requests piling up** → **`/triage`**. It moves issues through triage roles and produces agent-ready issues. The human can bring an eligible ticket to `egm` or use standalone `implement`.
 
   Triage is only for issues **you didn't create**: bug reports, incoming feature requests, anything that arrives raw. Tickets that `/to-tickets` produced are already agent-ready, so **don't triage them**.
 
@@ -77,13 +64,13 @@ A starting situation that generates work, then merges onto the main flow.
 
 - **A huge, foggy effort: a greenfield project or a huge feature build, too big for one session** → **`/wayfinder`**, the most cognitively demanding flow here. When the way from here to the destination isn't visible yet, it charts a **shared map** of **decision tickets** on the issue tracker and resolves them one at a time, producing **decisions, not deliverables**, until the fog is pushed back and the way is clear. Where **`/grill-with-docs`** sharpens an idea you can hold in one session, wayfinder is for the idea you can't, and it's slower and denser, so save it for exactly that, never a well-scoped feature.
 
-  When the map clears, **it hands off, it doesn't build**: merge onto the main flow at **`/to-spec`**, which collapses the map's linked decisions into a buildable plan, then `/to-tickets` and `/implement` as usual. Looping the map straight into `/implement` skips that collapse and throws the linked detail away, so go straight to `/implement` only when the effort turned out genuinely small.
+  When the map clears, **it hands off, it doesn't build**: bring the settled decisions and exact accessible artifact to `egm` for integrated delivery. `to-spec` and `to-tickets` remain standalone tracker-output options.
 
 ## Codebase health
 
 Not feature work, just upkeep.
 
-- **`/improve-codebase-architecture`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
+- **`/improve-codebase-architecture`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; a selected opportunity can be brought to `egm`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
 
 ## Vocabulary underneath
 

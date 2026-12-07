@@ -1,0 +1,5 @@
+interface:
+  display_name: "Elephant-Goldfish"
+  short_description: "Plan, challenge, and verify a change"
+policy:
+  allow_implicit_invocation: false

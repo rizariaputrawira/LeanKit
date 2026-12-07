@@ -84,8 +84,8 @@ try {
     assert(typeof skill.hide === "boolean" && skill.hide === want.hide, `${skill.name}: unexpected hide value ${skill.hide}`);
   }
   for (const name of expected.keys()) assert(seen.has(name), `Missing discovered skill ${name}`);
-  assert(expected.size === 36, `Expected 36 skills, got ${expected.size}`);
-  for (const phase of ["egm-brainstorm", "egm-draft", "egm-review", "egm-review-loop", "egm-resolve", "egm-lite", "egm-bootstrap", "egm-drift-report"]) {
+  assert(expected.size === 37, `Expected 37 skills, got ${expected.size}`);
+  for (const phase of ["egm", "egm-brainstorm", "egm-draft", "egm-review", "egm-review-loop", "egm-resolve", "egm-lite", "egm-bootstrap", "egm-drift-report"]) {
     assert(expected.get(phase)?.hide === true, `${phase} must be hidden from model discovery`);
   }
   assert(expected.get("egm-protocol")?.hide === false, "egm-protocol must be discoverable");
@@ -94,6 +94,10 @@ try {
     assert(bytesEqual(join(source, path), join(cache, path)), `Protocol asset differs: ${asset}`);
     assert(run("read", `skill://egm-protocol/${asset}`).stdout.includes(readFileSync(join(source, path), "utf8").trim()), `Protocol asset URI differs: ${asset}`);
   }
+  const wholeSpec = "skills/engineering/egm/WHOLE-SPEC.md";
+  assert(bytesEqual(join(source, wholeSpec), join(cache, wholeSpec)), "Installed whole-spec asset differs");
+  const wholeSpecRead = run("read", "skill://egm/WHOLE-SPEC.md").stdout;
+  assert(wholeSpecRead.includes("# Deliver a whole spec") && wholeSpecRead.includes(readFileSync(join(source, wholeSpec), "utf8").trim()), "Whole-spec asset URI differs");
   for (const item of ["LICENSE", "LICENSE.matt", "NOTICE"]) assert(bytesEqual(join(source, item), join(cache, item)), `Attribution differs: ${item}`);
   for (const skill of manifest.skills) {
     for (const file of skillFiles(join(source, skill))) {
@@ -101,7 +105,7 @@ try {
       assert(bytesEqual(file, join(cache, item)), `Installed skill file differs: ${item}`);
     }
   }
-  for (const [uri, text] of [["skill://ask-leankit", "# Ask LeanKit"], ["skill://setup-leankit", "# Setup LeanKit"], ["skill://tdd", "# Test-Driven Development"], ["skill://ask-leankit/PHASE-BOUNDARIES.md", "# Phase boundaries"]]) {
+  for (const [uri, text] of [["skill://egm", "# Elephant-Goldfish"], ["skill://ask-leankit", "# Ask LeanKit"], ["skill://setup-leankit", "# Setup LeanKit"], ["skill://tdd", "# Test-Driven Development"], ["skill://ask-leankit/PHASE-BOUNDARIES.md", "# Phase boundaries"]]) {
     assert(run("read", uri).stdout.includes(text), `${uri}: expected ${text}`);
   }
   const standalone = join(scratch, "standalone");
