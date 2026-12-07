@@ -1,0 +1,33 @@
+leankit licensing scope
+
+The root LICENSE grants MIT terms only for original leankit material owned
+or authorized for licensing by rizariaputrawira. It does not claim ownership
+of upstream material or replace its terms.
+
+Matt Pocock's skills and inherited repository material:
+https://github.com/mattpocock/skills/tree/d1478fcb140db0b93c0c8df17bcfd311844749d0
+Identified inherited portions include guides under docs/engineering and
+docs/productivity, repository instructions and tooling. This attribution
+does not cover every file in those directories. The renamed guide comparisons are
+docs/engineering/ask-leankit.md to upstream docs/engineering/ask-matt.md,
+and docs/engineering/setup-leankit.md to upstream
+docs/engineering/setup-matt-pocock-skills.md, at the revision above.
+The retained MIT notice is in LICENSE.matt and in each affected skill.
+
+HumanLayer show-me excerpts in skills/engineering/pr/SKILL.md:
+https://github.com/humanlayer/skills
+Credit: Dex Horthy and HumanLayer. The MIT notice is in
+skills/engineering/pr/LICENSE.humanlayer and at
+https://github.com/humanlayer/skills/blob/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/LICENSE.
+
+Elephant-Goldfish adaptations in the engineering skill packages:
+https://github.com/google/elephant-goldfish-model/tree/76a453e766cc4c1db443304fce8d93254bb95dbd
+The Apache License 2.0 applies to upstream-derived portions. Full-repository
+recipients can find it at skills/engineering/egm-protocol/LICENSE.egm;
+individual-skill recipients should use the LICENSE.egm in that package.
+Modified files identify their adaptation for leankit; see each SOURCES.md.
+
+See each skill package's SOURCES.md for its source file mapping and notices.
+Comparison revisions do not establish an import revision or account for every
+historical contributor. This notice does not change license terms or establish
+clearance for unverified material.

@@ -1,0 +1,5 @@
+interface:
+  display_name: "EGM Resolve"
+  short_description: "Resolve reviewed findings with approval"
+policy:
+  allow_implicit_invocation: false

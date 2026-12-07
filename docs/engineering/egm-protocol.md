@@ -1,0 +1,47 @@
+## What it does
+
+`egm-protocol` defines the shared artifact, reviewer and resolution contract for Elephant-Goldfish workflows. It is a reference loaded by an active workflow, not a review that runs by itself.
+
+## When to reach for it
+
+The agent loads this model-invoked reference when an active Elephant-Goldfish workflow needs it. Start with [egm-review](./egm-review.md) for a design review or [egm-review-loop](./egm-review-loop.md) for repeated review. The [top-level README](../../README.md) covers installation and Oh My Pi invocation.
+
+## The Goldfish boundary
+
+The Elephant keeps the authoring context. Each Goldfish reviews only the approved snapshot scope. Repository-aware lenses may also receive specific evidence; comprehension receives only the selected text. No Goldfish receives the author conversation.
+
+| Host | Dispatch gate |
+| --- | --- |
+| Interactive OMP with the marketplace adapter | **Run Goldfish review?** names the active first-party OpenAI or Codex model and the input labels. Yes sends the approved texts using that provider's quota, via fresh tool-free requests. Declining or dismissing leaves the workflow at the gate. |
+| Other hosts | Explicit confirmation, then a proven fresh reviewer restricted to the supplied inputs, with no shell, write, history, or nested task access. |
+| Skills-only OMP install, hidden adapter, unsupported model, or no proven equivalent on another host | Requested lenses are `not run`; coverage is `incomplete`. |
+
+The OMP smoke check verifies installed adapter bytes, not live provider behavior.
+
+## Common questions
+
+**Can a report approve implementation?**
+
+No. A report records findings and reviewer coverage. Approval and implementation are separate human decisions. The handoff carries the exact reviewed artifact path or URI; if the receiving context cannot access it, request an allowed accessible copy.
+
+Task consent and host write permission are separate:
+
+- In active OMP plan mode, native Plan Review must return successfully and be approved before production edits; a chat reply is not approval. Outside plan mode, OMP users can enter native `/plan` with the pointer when they want native planning.
+- In another host's restricted mode, use a verified native transition and wait for write permission. If none is exposed, the agent provides the exact accessible artifact pointer, asks you to return through the host's permitted execution route, and stops before production edits.
+- In writable mode, an explicitly authorized ticket or human-started implementation route remains an option.
+
+**What if a reviewer cannot run?**
+
+The report records that lens as not run and marks coverage incomplete. A same-context critique is not substituted for a fresh review.
+
+Artifacts normally use the project scratch directory; active OMP plan mode uses session scratch. When workspace writes are forbidden, only host-approved writable scratch is permitted. If no allowed destination exists, no artifact is written. If a reviewer cannot read an approved snapshot, the snapshot is preserved, that lens is `not run`, and the agent asks for an allowed accessible copy.
+
+## It's working if
+
+- The report names the exact snapshot, scope and status of each requested lens.
+- A stale report leads to a fresh review rather than edits against changed text.
+- You are asked before findings are applied or another review round begins.
+
+## Where it fits
+
+This is the shared reference beneath the Elephant-Goldfish chain. [egm-review](./egm-review.md) challenges a draft, and [egm-resolve](./egm-resolve.md) helps the human decide what to change. [ask-leankit](./ask-leankit.md) maps the wider set of skills.

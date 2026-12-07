@@ -1,0 +1,31 @@
+## What it does
+
+`egm-resolve` turns a Goldfish report into concrete proposed document edits and decisions. It applies only edits you explicitly approve, and only while the target still matches the reviewed snapshot.
+
+## When to reach for it
+
+Run `/egm-resolve <report>` yourself after [egm-review](./egm-review.md) or [egm-review-loop](./egm-review-loop.md). For a report with more than one round, add `round N`. The [top-level README](../../README.md) covers installation and Oh My Pi command syntax. Install `egm-protocol` alongside this skill when selecting skills individually.
+
+## Finding decisions
+
+A finding can be proposed for a fix, contested with evidence available to its reviewer, escalated for your decision, or declined if it is a Nit. A comprehension gap cannot be contested just because the author knows the missing answer. Decisions append to the selected report revision without changing its original findings.
+
+## Common questions
+
+**What if I changed the document after review?**
+
+Any byte change makes that revision stale, even outside the section a reviewer saw. A modified snapshot also stops resolution. Review the current document again before proposing or applying fixes.
+
+**Does applying a fix count as another review?**
+
+No. You can request a separate review of the new revision or keep the document as it stands.
+
+## It's working if
+
+- You see the proposed replacement text and choose which findings to apply.
+- A stale target produces a request for a fresh review and no edits.
+- The result distinguishes applied changes from findings still requiring your decision.
+
+## Where it fits
+
+This is an optional resolution step after a design review, not an implementation gate. [egm-review](./egm-review.md) challenges the draft; [egm-review-loop](./egm-review-loop.md) supports repeated, explicitly requested rounds. [ask-leankit](./ask-leankit.md) maps the wider workflow.

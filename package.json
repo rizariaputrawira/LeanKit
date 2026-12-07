@@ -1,0 +1,29 @@
+{
+  "name": "leankit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent skills for software engineering and everyday workflows, with Oh My Pi and GitHub Issues as the defaults.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rizariaputrawira/leankit"
+  },
+  "license": "MIT AND Apache-2.0",
+  "omp": {
+    "extensions": ["./extensions/goldfish.mjs"]
+  },
+  "scripts": {
+    "changeset": "changeset",
+    "version": "changeset version && node scripts/sync-plugin-version.mjs",
+    "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
+    "check-frontmatter": "node scripts/check-frontmatter.mjs",
+    "check-omp": "node scripts/check-omp.mjs",
+    "check-goldfish": "node --test scripts/check-goldfish.test.mjs",
+    "check-notices": "node scripts/check-notices.mjs"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^0.7.0",
+    "@changesets/cli": "^2.30.0",
+    "yaml": "^2.9.1"
+  },
+  "packageManager": "npm@10.9.4"
+}

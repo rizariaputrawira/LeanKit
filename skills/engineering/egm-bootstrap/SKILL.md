@@ -1,0 +1,19 @@
+---
+name: egm-bootstrap
+description: Create source-backed directory contracts for a chosen subtree.
+disable-model-invocation: true
+---
+
+> Modified for leankit from the Elephant-Goldfish Model. See [SOURCES.md](./SOURCES.md) and [LICENSE.egm](./LICENSE.egm).
+
+# Bootstrap subtree contracts
+
+Run this workflow only when the human explicitly starts this named skill. If it was loaded implicitly or by another workflow, recommend it to the human and stop before executing any step.
+
+Load `egm-protocol` using the active harness. In Oh My Pi, read `skill://egm-protocol`. Otherwise prefer the host's skill loader or exposed installed `SKILL.md` path; if neither is exposed, accept an exact installed `SKILL.md` path supplied by the human. Verify the file's `name` and model-invoked status from metadata and honor known host disables or exclusions. Resolve companions relative to that file and follow its instructions. Never search guessed host directories or silently choose an ambiguous namesake. If missing, inaccessible or ambiguous, name `egm-protocol`, request installation or the intended locator as applicable, and stop before the dependent step. Follow its artifact and delegation rules.
+
+1. Require a readable subtree path; ask if missing or ambiguous. Accept an optional explicitly supplied contract basename ending in `.md`; otherwise use `EGM.md`, leaving human `README.md` files untouched. Reject a basename containing path components. Inventory the tree without following symlinks, honoring Git ignores when available. Exclude generated, dependency and test-only directories; retain code-containing directories and intermediate parents. If no readable code-containing scope remains, stop and explain.
+2. Preview the exact files to create or edit and the sections affected. Read existing destination files before planning edits. If more than 15 subdirectories are in scope, explicitly warn that the scope is large. Ask the human to approve the proposed scope before any writes, including when `README.md` was explicitly chosen. A cancellation or timeout is not approval; preserve files and remain in this phase. Use native `ask` for bounded choices when interactive forms exist, otherwise ask in chat.
+3. Inspect source bottom-up. Parent inspection may run inline; if useful, dispatch at most five independent read-only scouts at once, each with a fresh context window and no inherited conversation when supported. Scouts return evidence, never write files or spawn agents. Use the host's read-only child profile and the shared native dispatch rules when available; otherwise inspect directly. For every claim find exact file and symbol or line evidence; distinguish absent evidence from inaccessible source. Never infer an interface or invariant solely from a name. Mark an unreadable subtree `incomplete` rather than generating guessed content.
+4. Parent writes the approved contracts bottom-up. For directories with code, include `Interface`, `Invariants`, `Side Effects`, and `Verification`, each with exact source evidence or `None found` when no evidence exists. Verification names source-backed, relevant commands when known; otherwise use `None found`. For parents include `Overview` and a relative index of actual child contracts, plus the four leaf sections when the parent has direct code. Preserve human text outside generated or explicitly agreed sections; do not overwrite unrelated content. Do not write source, configuration or Git state.
+5. Validate every generated relative link and cited symbol against the actual files and source. Correct any invalid generated claim or link; report inaccessible evidence and incomplete subtrees. Present exact created and updated paths. Offer the human a separate `egm-drift-report` invocation with a path; never start that user-only skill implicitly. This is subtree documentation, not OMP `/init` or `setup-leankit`.

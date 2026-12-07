@@ -1,0 +1,5 @@
+interface:
+  display_name: "EGM Drift Report"
+  short_description: "Compare contracts and source code"
+policy:
+  allow_implicit_invocation: false

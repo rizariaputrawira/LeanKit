@@ -1,0 +1,5 @@
+interface:
+  display_name: "EGM Lite"
+  short_description: "Plan and implement one small change"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "EGM Draft"
+  short_description: "Write a design draft"
+policy:
+  allow_implicit_invocation: false

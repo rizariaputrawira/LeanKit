@@ -1,0 +1,40 @@
+name: Idea or feedback
+description: An improvement, new skill, or compatibility request for a concrete workflow.
+labels: [enhancement, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read `SCOPE.md` at the repository root. Describe one workflow and the gap this change would address.
+  - type: checkboxes
+    id: read-scope
+    attributes:
+      label: Before filing
+      options:
+        - label: I've read `SCOPE.md`.
+          required: true
+        - label: This issue is about one problem.
+          required: true
+        - label: I searched open and closed issues for a duplicate.
+          required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Area
+      description: Name the existing skill, proposed skill, harness, or tracker this affects.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Workflow and gap
+      description: What are you trying to do, and where do the current skills fall short? Include the harness when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+      description: Describe the smallest change that would address the gap.
+    validations:
+      required: true

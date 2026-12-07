@@ -1,0 +1,5 @@
+interface:
+  display_name: "EGM Brainstorm"
+  short_description: "Stress-test an idea"
+policy:
+  allow_implicit_invocation: false

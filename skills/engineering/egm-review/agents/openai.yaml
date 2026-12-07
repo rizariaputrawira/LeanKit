@@ -1,0 +1,5 @@
+interface:
+  display_name: "EGM Review"
+  short_description: "Review a design draft"
+policy:
+  allow_implicit_invocation: false

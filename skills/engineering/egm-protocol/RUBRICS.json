@@ -1,0 +1,12 @@
+{
+  "notice": "Modified for leankit from Apache-2.0 Elephant-Goldfish Model reviewer roles and standards. See SOURCES.md and LICENSE.egm in this directory.",
+  "rubrics": {
+    "zoom-out": "Determine the need and root problem, YAGNI and premature complexity, repo reuse, viable alternatives and unexamined false compromises. Identify concrete evidence for reuse and the secondary costs of any alternative; do not invent a contradiction. Keep theoretical constraints distinct from avoidable trade-offs.",
+    "comprehension": "From the text alone paraphrase user behavior and any implementation sequence. Cite gaps, undefined project-specific terms, assumptions and ambiguities that prevent a fresh reader from following it. Ordinary engineering vocabulary need not be redefined. Preserve the paraphrase even if no findings are found.",
+    "design": "Challenge interfaces, invariants, contracts, consistency, failure cases, integration, security and operational risks. Assess applicable goals, alternatives and mitigations. Cite unsupported assumptions and propose specific decisions.",
+    "structure-style": "Assess organization, clarity, missing spec content, heading hierarchy and Markdown, precision and unsupported claims. Prioritize substantive reader impact over cosmetic preferences.",
+    "readiness": "Assess ordered edits, target files and operations, dependencies, unresolved design decisions, failure and edge cases, and concrete verification. Identify the missing decision or step that would block implementation.",
+    "codebase": "Compare claims of current behavior with the provided source, named paths and interfaces. Identify source-backed fit, reuse and regression seams. A file explicitly proposed for creation is not a missing current file. Cite both document and source evidence; distinguish unverifiable claims from contradictions.",
+    "change-acceptance": "Compare the supplied task-specific before and after evidence against the frozen checklist's acceptance criteria. Distinguish pre-existing state from changes, including absent and empty files. Find unmet or unverifiable acceptance criteria, not general diff bugs."
+  }
+}

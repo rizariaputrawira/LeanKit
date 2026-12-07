@@ -1,0 +1,5 @@
+interface:
+  display_name: "EGM Bootstrap"
+  short_description: "Create source-backed subtree contracts"
+policy:
+  allow_implicit_invocation: false

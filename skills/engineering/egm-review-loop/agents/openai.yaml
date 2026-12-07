@@ -1,0 +1,5 @@
+interface:
+  display_name: "EGM Review Loop"
+  short_description: "Iterate on document reviews"
+policy:
+  allow_implicit_invocation: false
