@@ -2,6 +2,8 @@
 
 Harness-agnostic agent skills for software engineering and everyday workflows, with Oh My Pi as the default and tested path, and GitHub Issues as the default tracker.
 
+[Skill usage](./SKILL-USAGE.md) · [How agents work](./AGENT-WORKFLOW.md)
+
 Based on [upstream skills](https://github.com/mattpocock/skills). The root [LICENSE](./LICENSE) covers original leankit material, while [LICENSE.matt](./LICENSE.matt) retains the upstream MIT notice and [LICENSE.egm](./skills/engineering/egm-protocol/LICENSE.egm) covers Apache-2.0 upstream-derived portions. See [NOTICE](./NOTICE) for scope and other attribution. When redistributing an individual skill, keep its complete directory, including all `LICENSE*` files and `SOURCES.md`.
 
 ## Quickstart
