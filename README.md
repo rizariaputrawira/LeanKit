@@ -28,7 +28,7 @@ omp plugin install leankit@rizariaputrawira
 
 Use one source, not both: they share the marketplace name `rizariaputrawira`. Start a new `omp` session after installation.
 
-To refresh manually, update the catalog and then reinstall the cached plugin. A catalog update alone does not recopy a local install; the named upgrade reinstalls it even at the same version:
+To refresh manually, update the catalog and then reinstall the cached plugin. Use the same sequence for existing installs moving to the OMP-native catalog. A catalog update alone does not recopy a local install; the named upgrade reinstalls it even at the same version:
 
 ```bash
 omp plugin marketplace update rizariaputrawira
@@ -51,57 +51,11 @@ For integrated design through verification, start `/skill:egm` with your goal or
 
 When the chosen workflow lacks required project configuration, run `/skill:setup-leankit` from **your project's root**. Setup recommends GitHub Issues unless the project already has a configured tracker. You can explicitly choose GitLab, local Markdown, or another tracker. Existing repo configuration still works after the command rename.
 
-`/skill:<name>` is OMP's syntax for the `/name` labels in the [guides](./docs). With the Claude Code plugin, use `/leankit:egm`, `/leankit:ask-leankit` and, when needed, `/leankit:setup-leankit` instead.
+`/skill:<name>` is OMP's syntax for the `/name` labels in the [guides](./docs).
 
 ## Other installation routes
 
-The hosted commands below require access to the published `rizariaputrawira/leankit` repository. The marketplace adapters share the Claude-compatible catalog; Gemini installs the two buckets directly. OMP is the tested runtime. The other adapters are documented routes, not runtime verification of this fork. If your host or version cannot load its marketplace adapter, use the directory route below.
-
-<details>
-<summary><strong>Claude Code</strong></summary>
-
-```bash
-claude plugin marketplace add rizariaputrawira/leankit
-claude plugin install leankit@rizariaputrawira
-```
-
-For third-party marketplaces, enable auto-updates in Claude Code if you want automatic refreshes.
-
-</details>
-
-<details>
-<summary><strong>Codex</strong></summary>
-
-```bash
-codex plugin marketplace add rizariaputrawira/leankit
-codex plugin add leankit@rizariaputrawira
-```
-
-Refresh the marketplace catalog with `codex plugin marketplace upgrade rizariaputrawira`. This does not guarantee that an installed plugin refreshes automatically.
-
-</details>
-
-<details>
-<summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary>
-
-```bash
-copilot plugin marketplace add rizariaputrawira/leankit
-copilot plugin install leankit@rizariaputrawira
-```
-
-Then, once, add to `~/.copilot/settings.json`:
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "rizariaputrawira": { "source": { "source": "github", "repo": "rizariaputrawira/leankit" }, "autoUpdate": true }
-  }
-}
-```
-
-In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/rizariaputrawira/leankit`. VS Code checks for updates daily by default.
-
-</details>
+The hosted commands below require access to the published `rizariaputrawira/leankit` repository. OMP is the tested runtime and the only marketplace route. Gemini installs the two buckets directly. For Claude Code, Codex, GitHub Copilot and other hosts, use the complete skill directories or `skills.sh` as described below.
 
 <details>
 <summary><strong>Gemini CLI</strong> (manual updates)</summary>
@@ -126,7 +80,7 @@ npx skills@latest add "/absolute/path/to/leankit"
 
 Choose the runner and skills when prompted. Use `-a <agent>` to select a runner, or `--copy` to install copies. Check the [same-scope dependency table](#single-skill-dependencies). To update, update the checkout and rerun the same add command for the same selection.
 
-Alternatively, manually copy each complete skill directory you need from those listed in [the manifest](./.claude-plugin/plugin.json) to your active harness's supported skill location. Preserve each skill's directory name, assets, `agents/openai.yaml`, and notices. Do not overwrite an existing install from a different source.
+Alternatively, manually copy each complete skill directory you need from those listed in [the OMP catalog](./.omp-plugin/marketplace.json) to your active harness's supported skill location. Preserve each skill's directory name, assets, `agents/openai.yaml`, and notices. Do not overwrite an existing install from a different source.
 
 </details>
 

@@ -135,7 +135,7 @@ The default integrated route is [egm](./egm.md), but a static sequence would sti
 
 **It told me half the skills aren't installed.**
 
-Some user-invoked skills set `disable-model-invocation: true`, so the harness can leave them out of the skill list it injects into the agent's context. That list is not an inventory of installed skills. In a reported session the router treated the spec-and-tickets flow as absent and rerouted to bare `/grilling` and `/tdd`. Check `.claude-plugin/plugin.json` for the packaged skills and use the appropriate human command.
+Some user-invoked skills set `disable-model-invocation: true`, so the harness can leave them out of the skill list it injects into the agent's context. That list is not an inventory of installed skills. In a reported session the router treated the spec-and-tickets flow as absent and rerouted to bare `/grilling` and `/tdd`. Check [the OMP catalog](../../.omp-plugin/marketplace.json) for the packaged skills and use the appropriate human command.
 
 **It described a skill's behaviour, and the skill doesn't do that.**
 

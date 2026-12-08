@@ -54,15 +54,19 @@ try {
 
   const packagePath = join(repo, "package.json");
   const lockPath = join(repo, "package-lock.json");
-  const pluginPath = join(repo, ".claude-plugin", "plugin.json");
+  const catalogPath = join(repo, ".omp-plugin", "marketplace.json");
   const pkg = JSON.parse(regularFile(packagePath));
   const lock = JSON.parse(regularFile(lockPath));
-  const plugin = JSON.parse(regularFile(pluginPath));
+  const { plugins } = JSON.parse(regularFile(catalogPath)) ?? {};
+  if (!Array.isArray(plugins) || plugins.length !== 1 || plugins[0]?.name !== "leankit" || plugins[0]?.source !== "./") {
+    fail(catalogPath, 'expected exactly one plugin named leankit with source "./"');
+  }
+  const { license: pluginLicense, skills } = plugins[0];
+  if (!Array.isArray(skills)) fail(catalogPath, "expected plugins[0].skills array");
   const license = "MIT AND Apache-2.0";
-  for (const [path, value] of [[packagePath, pkg.license], [lockPath, lock.packages[""].license], [pluginPath, plugin.license]]) {
+  for (const [path, value] of [[packagePath, pkg.license], [lockPath, lock.packages[""].license], [catalogPath, pluginLicense]]) {
     if (value !== license) fail(path, `bundle license must be ${license}`);
   }
-  const { skills } = plugin;
   for (const skill of skills) {
     const dir = join(repo, skill);
     const sourcesPath = join(dir, "SOURCES.md");

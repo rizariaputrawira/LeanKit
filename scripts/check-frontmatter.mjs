@@ -18,18 +18,21 @@ function* skillFiles(dir) {
 const failures = [];
 const names = new Set();
 const paths = new Set();
-const manifestPath = ".claude-plugin/plugin.json";
-let manifest;
+const catalogPath = ".omp-plugin/marketplace.json";
+let entries;
 try {
-  manifest = JSON.parse(readFileSync(join(root, manifestPath), "utf8"));
+  const { plugins } = JSON.parse(readFileSync(join(root, catalogPath), "utf8")) ?? {};
+  if (!Array.isArray(plugins) || plugins.length !== 1 || plugins[0]?.name !== "leankit" || plugins[0]?.source !== "./") {
+    throw new Error('expected exactly one plugin named leankit with source "./"');
+  }
+  if (!Array.isArray(plugins[0].skills)) throw new Error("expected plugins[0].skills array");
+  entries = plugins[0].skills;
 } catch (error) {
-  failures.push(`${manifestPath}: expected valid JSON: ${error.message}`);
+  failures.push(`${catalogPath}: ${error.message}`);
 }
-const entries = manifest?.skills;
-if (!Array.isArray(entries)) failures.push(`${manifestPath}: expected skills array`);
 const listed = new Set();
-for (const entry of Array.isArray(entries) ? entries : []) {
-  if (listed.has(entry)) failures.push(`${manifestPath}: duplicate skill path ${entry}`);
+for (const entry of entries ?? []) {
+  if (listed.has(entry)) failures.push(`${catalogPath}: duplicate skill path ${entry}`);
   listed.add(entry);
 }
 
@@ -80,8 +83,10 @@ for (const file of skillFiles(join(root, "skills", bucket))) {
   }
 }
 }
-for (const path of paths) if (!listed.has(path)) failures.push(`${manifestPath}: missing skill path ${path}`);
-for (const path of listed) if (!paths.has(path)) failures.push(`${manifestPath}: extra skill path ${path}`);
+if (entries) {
+  for (const path of paths) if (!listed.has(path)) failures.push(`${catalogPath}: missing skill path ${path}`);
+  for (const path of listed) if (!paths.has(path)) failures.push(`${catalogPath}: extra skill path ${path}`);
+}
 
 if (failures.length > 0) {
   console.error(failures.join("\n"));
@@ -90,4 +95,4 @@ if (failures.length > 0) {
   );
   process.exit(1);
 }
-console.log("All skill metadata and manifest paths match.");
+console.log("All skill metadata and catalog paths match.");

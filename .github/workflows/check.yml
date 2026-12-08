@@ -34,6 +34,9 @@ jobs:
       - name: Check plugin version
         run: npm run check-plugin-version
 
+      - name: Check offline release versioning
+        run: npm run check-release
+
       - name: Check Goldfish reviewer
         run: npm run check-goldfish
 

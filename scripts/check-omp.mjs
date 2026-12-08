@@ -43,7 +43,7 @@ function* skillFiles(dir) {
 }
 try {
   for (const dir of [source, home, project, temp]) mkdirSync(dir);
-  for (const item of [".claude-plugin", "extensions", "skills", "package.json", "LICENSE", "LICENSE.matt", "NOTICE"]) {
+  for (const item of [".omp-plugin", "extensions", "skills", "package.json", "LICENSE", "LICENSE.matt", "NOTICE"]) {
     cpSync(join(root, item), join(source, item), { recursive: true });
   }
   console.log(run("--version").stdout.trim());
@@ -54,16 +54,21 @@ try {
   assert(plugin.length === 1 && plugin[0].entries.length === 1 && plugin[0].entries[0].scope === "user", "Expected exactly one user-scoped leankit installation");
   const cache = realpathSync(plugin[0].entries[0].installPath);
   assert(inside(realpathSync(home), cache), `Cache is outside scratch HOME: ${cache}`);
-  const manifest = JSON.parse(readFileSync(join(source, ".claude-plugin/plugin.json"), "utf8"));
+  const catalogPath = ".omp-plugin/marketplace.json";
+  const { plugins: entries } = JSON.parse(readFileSync(join(source, catalogPath), "utf8"));
+  const [entry] = entries;
+  assert(entries.length === 1 && entry.name === "leankit" && entry.source === "./", `${catalogPath}: expected the sole leankit root entry`);
+  assert(plugin[0].entries[0].version === entry.version, `Installed version ${plugin[0].entries[0].version} differs from catalog version ${entry.version}`);
+  assert(bytesEqual(join(source, catalogPath), join(cache, catalogPath)), "Installed marketplace catalog differs");
   const expected = new Map();
-  for (const skill of manifest.skills) {
+  for (const skill of entry.skills) {
     const file = join(root, skill, "SKILL.md");
     const match = readFileSync(file, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
     assert(match, `${file}: missing frontmatter`);
     const doc = parseDocument(match[1], { strict: true, uniqueKeys: true });
     assert(!doc.errors.length, `${file}: invalid frontmatter`);
     const data = doc.toJS();
-    assert(!expected.has(data.name), `Duplicate manifest skill name ${data.name}`);
+    assert(!expected.has(data.name), `Duplicate catalog skill name ${data.name}`);
     expected.set(data.name, { dir: join(cache, skill), hide: data["disable-model-invocation"] === true });
   }
   for (const item of ["extensions/goldfish.mjs", "extensions/goldfish-review.mjs"]) {
@@ -102,7 +107,7 @@ try {
     assert(result.includes(heading) && result.includes(content), `EGM asset URI differs: ${asset}`);
   }
   for (const item of ["LICENSE", "LICENSE.matt", "NOTICE"]) assert(bytesEqual(join(source, item), join(cache, item)), `Attribution differs: ${item}`);
-  for (const skill of manifest.skills) {
+  for (const skill of entry.skills) {
     for (const file of skillFiles(join(source, skill))) {
       const item = relative(source, file);
       assert(bytesEqual(file, join(cache, item)), `Installed skill file differs: ${item}`);

@@ -52,8 +52,7 @@ The **smell baseline** sits under the repo's standards. It is twelve code smells
 
 Selecting a human command is separate from preserving the exact catalog identifier `code-review` that [implement](./implement.md) and [implement-spec](./implement-spec.md) load. Confirm that the selected catalog entry is the leankit Standards and Spec skill.
 
-- **Claude Code plugin:** try `/leankit:code-review` if the host exposes that alias, and confirm the entry's identity.
-- **Plain installs and other hosts:** use the active catalog to select the leankit entry by identity and disable overlapping copies where supported. If identity cannot be established, report the ambiguity rather than assuming precedence.
+Use the active catalog to select the leankit entry by identity and disable overlapping copies where supported. If identity cannot be established, report the ambiguity rather than assuming precedence.
 
 If you deliberately fork and rename the entry, migrate both named callers and the fork's skill metadata together. Replacing only the managed copy with a renamed fork leaves those callers unable to load `code-review`.
 
