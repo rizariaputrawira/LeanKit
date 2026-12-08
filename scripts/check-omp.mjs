@@ -89,7 +89,7 @@ try {
     assert(expected.get(phase)?.hide === true, `${phase} must be hidden from model discovery`);
   }
   assert(expected.get("egm-protocol")?.hide === false, "egm-protocol must be discoverable");
-  for (const asset of ["ARTIFACTS.md", "REVIEWERS.md", "RESOLUTION.md", "RUBRICS.json"]) {
+  for (const asset of ["ARTIFACTS.md", "REVIEWERS.md", "RESOLUTION.md", "RUBRICS.json", "DEEP-REVIEW.md"]) {
     const path = `skills/engineering/egm-protocol/${asset}`;
     assert(bytesEqual(join(source, path), join(cache, path)), `Protocol asset differs: ${asset}`);
     assert(run("read", `skill://egm-protocol/${asset}`).stdout.includes(readFileSync(join(source, path), "utf8").trim()), `Protocol asset URI differs: ${asset}`);
@@ -119,7 +119,7 @@ try {
   for (const name of ["egm", "egm-review", "egm-protocol"]) {
     symlinkSync(join(source, "skills", "engineering", name), join(standaloneSkills, name), "dir");
   }
-  for (const [uri, text] of [["skill://egm-review", "# Review"], ["skill://egm-protocol/REVIEWERS.md", "# Goldfish reviewers"], ["skill://egm/WHOLE-SPEC.md", readFileSync(join(source, "skills/engineering/egm/WHOLE-SPEC.md"), "utf8").trim()], ["skill://egm/EXECUTION.md", readFileSync(join(source, "skills/engineering/egm/EXECUTION.md"), "utf8").trim()]]) {
+  for (const [uri, text] of [["skill://egm-review", "# Review"], ["skill://egm-protocol/REVIEWERS.md", "# Goldfish reviewers"], ["skill://egm-protocol/DEEP-REVIEW.md", readFileSync(join(source, "skills/engineering/egm-protocol/DEEP-REVIEW.md"), "utf8").trim()], ["skill://egm/WHOLE-SPEC.md", readFileSync(join(source, "skills/engineering/egm/WHOLE-SPEC.md"), "utf8").trim()], ["skill://egm/EXECUTION.md", readFileSync(join(source, "skills/engineering/egm/EXECUTION.md"), "utf8").trim()]]) {
     const result = spawnSync("omp", ["read", uri], { cwd: standalone, env: { ...env, HOME: standaloneHome }, encoding: "utf8", timeout: 15000 });
     assert(result.status === 0 && result.stdout.includes(text), `Standalone linked install failed to read ${uri}: ${result.stderr}`);
   }

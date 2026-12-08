@@ -18,8 +18,13 @@ Install `egm-protocol` alongside this skill and provide a readable, nonempty dra
 | `consolidated` | Independent design and implementation lenses run together for one report. |
 | `spec` | Review the design without implementation checks. |
 | `plan` | Review only the implementation plan, including an EGM `Implementation and verification` section. The execution handoff is not sent. |
+| `deep` | Explicit opt-in. Two separately approved batches compare alternatives and test design, implementation readiness, and repository claims on one frozen revision. The private execution handoff is not sent. |
 
 Each report names a byte-exact full draft snapshot and the exact slice seen by each lens. Local linked evidence is shared only under the protocol's workspace rules. External links need permission and an explicit local copy.
+
+In OMP, enter native `/plan` and start `/skill:egm-review design.md deep`. The reviewer leaves `design.md` unchanged, writes a report in session scratch, and does not submit a plan for approval.
+
+After a material revision, for example: `/skill:egm-review design.md deep` followed by “Recheck only `codebase-1-1` from `<exact prior report>`.” Supply the exact target, prior report and selected IDs across sessions. A targeted recheck tests those claims against the changed draft; it does not repeat A and B or settle old findings.
 
 ## Common questions
 

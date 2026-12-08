@@ -14,9 +14,11 @@ Load `egm-protocol` using the active harness. In Oh My Pi, read `skill://egm-pro
 
 ## Configure
 
-For a new loop, require a readable, nonempty target and choose `full file` (default), an exact heading outside code fences, or an explicit inclusive line range. Default to `design` and `structure-style` for document scope and `readiness` and `codebase` for plan scope. Accept built-in lenses, custom Markdown criteria and explicit baseline files under `REVIEWERS.md`. Resolve ambiguity with the human before preparing a batch.
+For a new loop, require a readable, nonempty target and choose `full file` (default), an exact heading outside code fences, or an explicit inclusive line range. Default to `design` and `structure-style` for document scope and `readiness` and `codebase` for plan scope. Accept other built-in lenses, custom Markdown criteria and explicit baseline files under `REVIEWERS.md`, except `alternatives` and `revision-check`, which are reserved for explicit deep review. Resolve ambiguity with the human before preparing a batch.
 
 To resume, require the exact loop report locator. Recover the recorded target, scope selectors, configured lenses and evidence sources from that report; never rediscover a previous run or silently replace its configuration. Stop on ambiguous, invalid, or missing recorded configuration. Start a new run for a different scope or lens selection.
+
+If a new or resumed selection includes either reserved lens, stop before preparing or dispatching the batch. For a deep review or selected-finding recheck, recommend that the human start `egm-review` in `deep` mode with the exact target and, for a recheck, the prior report and selected finding IDs. In OMP direct the human to native `/plan` first. Do not switch workflows automatically.
 
 ## Rounds
 

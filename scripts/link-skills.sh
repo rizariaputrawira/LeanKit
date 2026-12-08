@@ -16,11 +16,22 @@ DESTS=("$HOME/.claude/skills" "$HOME/.agents/skills")
 # Collect the source and name of each skill once for both destinations.
 names=()
 srcs=()
+exec {discover_fd}< <(find "$REPO/skills/engineering" "$REPO/skills/productivity" -name SKILL.md -not -path '*/node_modules/*' -print0)
+discover_pid=$!
 while IFS= read -r -d '' skill_md; do
   src="${skill_md%/*}"
   names+=("${src##*/}")
   srcs+=("$src")
-done < <(find "$REPO/skills/engineering" "$REPO/skills/productivity" -name SKILL.md -not -path '*/node_modules/*' -print0)
+done <&"$discover_fd"
+exec {discover_fd}<&-
+if ! wait "$discover_pid"; then
+  printf 'error: skill discovery failed under %s/skills\n' "$REPO" >&2
+  exit 1
+fi
+if ((${#names[@]} == 0)); then
+  printf 'error: no SKILL.md files found under %s/skills\n' "$REPO" >&2
+  exit 1
+fi
 
 conflict() {
   printf 'error: %s: %s\nMove the conflicting path aside or choose a different HOME, then re-run.\n' "$1" "$2" >&2

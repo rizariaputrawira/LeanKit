@@ -13,7 +13,7 @@
   },
   "scripts": {
     "changeset": "changeset",
-    "version": "changeset version && node scripts/sync-plugin-version.mjs",
+    "version": "changeset version && node scripts/sync-plugin-version.mjs && npm install --package-lock-only --ignore-scripts --offline --no-audit --no-fund",
     "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
     "check-frontmatter": "node scripts/check-frontmatter.mjs",
     "check-omp": "node scripts/check-omp.mjs",

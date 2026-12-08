@@ -54,6 +54,13 @@ function pairedEvidence(evidence) {
   return targets.size > 0 && [...targets.values()].every((sides) => sides === 3);
 }
 
+function hasPriorFinding(evidence) {
+  return evidence?.some(({ label, text }) => {
+    const header = /^\*\*([a-z0-9]+(?:-[a-z0-9]+)*-[1-9][0-9]*-[1-9][0-9]*) \| ([A-Za-z]+)\*\*(?:\r?\n|$)/u.exec(text);
+    return header?.[1] === label && severities.has(header[2]);
+  });
+}
+
 function validate(input) {
   if (!fields(input, ["jobs"]) || !Array.isArray(input.jobs) || input.jobs.length < 1 || input.jobs.length > 6) {
     return "Supply an object with only jobs: an array of one to six review jobs.";
@@ -81,6 +88,9 @@ function validate(input) {
     if ((job.lens === "custom") !== hasCriteria) return "Supply criteria only for a custom lens; custom requires criteria.";
     if (changeAcceptance && !pairedEvidence(job.evidence)) {
       return "Change acceptance requires matching before and after evidence for each target: nonempty text for [present], 'File present (0 bytes)' for [empty], or 'File absent' for [absent].";
+    }
+    if (job.lens === "revision-check" && !hasPriorFinding(job.evidence)) {
+      return "Revision check requires a selected prior finding block labeled with its finding ID.";
     }
   }
   if (Buffer.byteLength(JSON.stringify(input.jobs)) > maxReviewBytes) {

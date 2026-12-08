@@ -54,7 +54,7 @@ Overall: <complete | incomplete>
 - Recommended action: <specific remedy>
 ```
 
-Use `Scope: per lens` when scopes differ. List evidence omissions separately from shipped copies. For change acceptance set `Resolution: review only`; otherwise use `Resolution: document`. Leave a revision and its findings intact even if the target changes later; never relabel them for new bytes.
+Use `Scope: per lens` when scopes differ. List evidence omissions separately from shipped copies. For change acceptance or a targeted-only revision check set `Resolution: review only`; otherwise use `Resolution: document`, including a combined fresh deep review and targeted recheck. Leave a revision and its findings intact even if the target changes later; never relabel them for new bytes.
 
 Number findings one-based per lens in report order. Use stage number in a staged report, `1` in a consolidated or single report, and the actual round number in a loop. Deduplicate only within the report's revision or round, retaining the first ID, strongest severity, and all attributions and anchors. Reserve `No findings` for a completed lens. Requested lenses that fail or are unavailable are `not run` and make coverage `incomplete`; intentional `skipped` and `not applicable` are not failures. Resolution appends decisions under the same revision without changing the original findings; see [RESOLUTION.md](./RESOLUTION.md).
 

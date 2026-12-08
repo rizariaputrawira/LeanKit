@@ -14,9 +14,15 @@ Local work needs no tracker configuration. Ticket or whole-spec delivery require
 
 The Elephant frames the scope and decisions in one plan, then seeks independent Goldfish challenge for material decisions or when requested. You decide how to resolve findings and whether to approve execution. The executor builds and verifies the approved scope; confirmed findings return to the appropriate stage rather than being declared done. A report is not execution approval. If an independent reviewer is unavailable, coverage remains incomplete and continuing requires your explicit choice.
 
+For an explicit **deep review**, enter OMP's native `/plan` and start `/skill:egm Plan the change in design.md with deep review and submit the final plan for native approval.` The Elephant drafts in session scratch, then Goldfish independently review that frozen revision in two separately approved batches. The Elephant submits the final candidate for your native decision. A changed candidate, even a private handoff edit made during Refine, invalidates the earlier review. Ordinary reviews do not opt into these extra lenses.
+
+After revising a material decision, you can ask in the same planning session: “Recheck only `design-1-1` from `<exact prior report>`.” That report tests only the selected finding on the new bytes. Incomplete coverage stops proposal and execution unless you separately waive the specific gaps for that exact revision. A waiver does not resolve material objections or grant native approval.
+
 Before approval, domain edits stay proposals in the plan and research stays in allowed scratch, with key citations in the plan itself. If the plan names the public seam and what the test catches and misses, approving it also approves that seam. A diagnosis without a faithful automated test uses the repeatable original reproduction and reports the test gap.
 
 The plan divides work into numbered, independently proved outcomes. Execution records each outcome and its edits in a private durable checkpoint, so an interrupted run can resume without repeating verified work.
+
+The `/plan` design challenge tests the proposed decision. After implementation and scoped checks, independent Standards and Spec review tests the implemented change against the agreed scope. Approval does not trigger a second design batch.
 
 A whole-spec request uses the same loop for one eligible slice at a time. A blocker inside the approved graph can still be open if its acceptance checkpoint and landed integration commit are both verified. An external blocker requires tracker completion, as does any blocker of a standalone ticket. Whole-spec delivery leaves tickets open for the normal repository process. For concurrent delivery instead, explicitly request [implement-spec](./implement-spec.md).
 

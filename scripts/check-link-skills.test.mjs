@@ -22,6 +22,14 @@ function fixture(t) {
   return { root, home, first: join(home, '.claude'), second: join(home, '.agents', 'skills') };
 }
 
+function copyLinker(root) {
+  const checkout = join(root, 'checkout');
+  const copy = join(checkout, 'scripts', 'link-skills.sh');
+  mkdirSync(join(checkout, 'scripts'), { recursive: true });
+  copyFileSync(script, copy);
+  return { checkout, copy };
+}
+
 function run(home, path = script, env = {}) {
   return spawnSync('bash', [path], { env: { ...process.env, HOME: home, ...env }, encoding: 'utf8' });
 }
@@ -66,10 +74,7 @@ for (const kind of ['file', 'directory', 'foreign symlink', 'dangling symlink'])
 
 test('a symlinked parent into the checkout prevents all writes', (t) => {
   const { root, home, first, second } = fixture(t);
-  const checkout = join(root, 'checkout');
-  const copy = join(checkout, 'scripts', 'link-skills.sh');
-  mkdirSync(join(checkout, 'scripts'), { recursive: true });
-  copyFileSync(script, copy);
+  const { checkout, copy } = copyLinker(root);
   for (const source of sourceDirs) {
     const dir = join(checkout, source);
     mkdirSync(dir, { recursive: true });
@@ -82,6 +87,32 @@ test('a symlinked parent into the checkout prevents all writes', (t) => {
   assert.throws(() => lstatSync(join(checkout, 'skills', 'tdd')), { code: 'ENOENT' });
   assert.throws(() => lstatSync(join(checkout, 'skills', 'grilling')), { code: 'ENOENT' });
 });
+
+for (const [scenario, diagnostic] of [
+  ['one missing bucket', /skill discovery failed/],
+  ['two empty buckets', /no SKILL\.md files found/],
+]) {
+  test(`${scenario} fails before creating either destination`, (t) => {
+    const { root, home, first } = fixture(t);
+    const { checkout, copy } = copyLinker(root);
+    if (scenario === 'one missing bucket') {
+      const dir = join(checkout, sourceDirs[0]);
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, 'SKILL.md'), sentinel);
+    } else {
+      mkdirSync(join(checkout, 'skills', 'engineering'), { recursive: true });
+      mkdirSync(join(checkout, 'skills', 'productivity'));
+    }
+
+    const result = run(home, copy);
+    assert.ifError(result.error);
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(result.stderr, diagnostic);
+    assert.equal(result.stdout, '');
+    assert.throws(() => lstatSync(first), { code: 'ENOENT' });
+    assert.throws(() => lstatSync(join(home, '.agents')), { code: 'ENOENT' });
+  });
+}
 
 test('an unusable second destination is rejected before creating the first', (t) => {
   const { home, first, second } = fixture(t);

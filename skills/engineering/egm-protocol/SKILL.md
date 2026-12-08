@@ -12,5 +12,6 @@ This is a shared reference, not a phase to run independently. The Elephant is th
 - For intake, run destinations, snapshots, gates, report format and implementation handoff, read [ARTIFACTS.md](./ARTIFACTS.md).
 - Before dispatching any Goldfish, read [REVIEWERS.md](./REVIEWERS.md). Apply its isolation, evidence, retry and reporting rules to every requested lens.
 - Before classifying or applying findings, read [RESOLUTION.md](./RESOLUTION.md). Its stale-snapshot and consent rules also apply when an active loop performs resolution inline.
+- For an explicit deep review or its targeted revision check, read [DEEP-REVIEW.md](./DEEP-REVIEW.md) from this installed skill. If unavailable, name the missing companion and stop the deep step; do not switch modes.
 
 Follow the active entry's phase and scope. Another user-invoked phase is a command for the human to run, not a skill dependency or automatic transition. Give the exact artifact path in each handoff.

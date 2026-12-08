@@ -35,13 +35,13 @@ omp plugin marketplace update rizariaputrawira
 omp plugin upgrade leankit@rizariaputrawira
 ```
 
+In an existing OMP TUI, run `/reload-plugins` to reload the skills.
+
+Run `omp skill list --json` to diagnose discovery. Each `filePath` should point to the leankit cache, not an upstream copy; `hide: true` is expected for user-invoked skills, including `setup-leankit`, `ask-leankit` and `egm`. If a bare name resolves to an overlapping installation, disable or remove that installation, reload, and inspect again.
+
 **Migrating from skills-kit:** The new `leankit@rizariaputrawira` is a separate install ID, not an upgrade of the old ID. For an existing OMP marketplace configuration, first run `omp plugin marketplace update rizariaputrawira`, then install the new ID in the same scope as the old install. If switching to a local checkout, replace the old marketplace source with the local source instead of adding a second source with the same marketplace name.
 
 After the new install succeeds, disable the old ID with `omp plugin disable skills-kit@rizariaputrawira --scope user`. Use `--scope project` for a project-scoped install, and handle every scope where the old ID was installed. Start a new session. For direct installs, replace the old `ask-skills-kit` and `setup-skills-kit` copies or symlinks with the new names. Existing project configuration does not need to be recreated.
-
-In an existing OMP TUI, run `/reload-plugins` to reload the skills.
-
-Run `omp skill list --json` to diagnose discovery. Each `filePath` should point to the leankit cache, not an upstream copy; `hide: true` is expected for user-invoked skills, including setup, the router and `egm`. If a bare name resolves to an overlapping installation, disable or remove that installation, reload, and inspect again.
 
 Maintainers: run `npm ci` then `npm run check-omp` with OMP on PATH to verify the marketplace locally (tested baseline: 19.4.4).
 

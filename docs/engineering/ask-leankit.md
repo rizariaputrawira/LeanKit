@@ -100,7 +100,8 @@ The integrated default is [egm](./egm.md). For a separate design exercise, the E
 
 | Situation | Route |
 | --- | --- |
-| A draft already exists | [egm-review](./egm-review.md) challenges it before coding |
+| A draft already exists | [egm-review](./egm-review.md) challenges it before coding; add `deep` and enter native `/plan` in OMP only when you explicitly want deep review |
+| Recheck selected findings after a revision | Start [deep `egm-review`](./egm-review.md#review-modes) with the exact target, prior report and finding IDs |
 | Bespoke repeatable review | [egm-review-loop](./egm-review-loop.md) |
 | One small change | [egm-lite](./egm-lite.md) creates a checklist |
 | Document a subtree | [egm-bootstrap](./egm-bootstrap.md) |

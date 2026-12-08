@@ -21,7 +21,7 @@ In OMP distinguish hidden, missing, and shadowed skills: hidden skills can still
 - Resolved, authorized small work: act directly, without a workflow skill or tracker setup.
 - Integrated design through implementation and proof: recommend human-started `egm` with the goal or exact accessible plan, design, ticket, or spec. For a whole spec, say so explicitly. For a settled change requiring a planning turn, OMP native `/plan` is available; the human starts `egm` there. Local work needs no tracker.
 - Standalone clarification: recommend `grill-with-docs` in a workspace or `grill-me` for a stateless interview. `egm-lite` offers a checklist and optional independent review; `to-spec` and `to-tickets` create durable tracker outputs.
-- For a finished design, recommend the human-started `egm-review` skill with the draft path. For newly introduced diff bugs, recommend the host's bug-review flow (OMP native `/review`), or a scoped bug-only diff review in chat if no native flow is available. For Standards and Spec against a fixed point recommend `code-review`. These are distinct jobs, not serial gates.
+- For a finished design, recommend human-started `egm-review` with the exact draft path. Use its default unless the human requests a deep review; then add `deep`, and in OMP direct them to native `/plan` first. For newly introduced diff bugs, recommend the host's bug-review flow (OMP native `/review`), or a scoped bug-only diff review in chat if no native flow is available. For Standards and Spec against a fixed point recommend `code-review`. These are distinct jobs, not serial gates.
 
 Give the shortest applicable recommendation and stop; never start a recommended phase.
 
@@ -39,7 +39,7 @@ The standalone `to-spec`, `to-tickets`, and `implement` routes remain available.
 
 For a separate design exercise, the human can start `egm-brainstorm`, confirm its brief, then start `egm-draft`, `egm-review`, and `egm-resolve` as appropriate. This hand-started chain is not required for `egm`.
 
-- A ready draft → `egm-review` with the exact draft path. In OMP the human starts `/skill:egm-review <draft>` when available. Before coding, it challenges the draft, not the implemented diff. OMP native `/review` is a separate command.
+- A ready draft → `egm-review` with the exact draft path. In OMP the human starts `/skill:egm-review <draft>` when available. For an explicit deep request or selected-finding recheck, recommend entering `/plan` first and starting `/skill:egm-review <draft> deep` with the exact pointer and any prior report and selected IDs. It challenges the draft, not the implemented diff.
 - Bespoke, repeatable review → **`/egm-review-loop <draft>`**.
 - One small change with a checklist → **`/egm-lite <change>`**.
 - Subtree contracts → **`/egm-bootstrap <subtree>`**; verify existing contracts against code with **`/egm-drift-report <file-or-directory>`**.

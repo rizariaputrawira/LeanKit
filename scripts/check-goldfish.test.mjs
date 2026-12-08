@@ -32,6 +32,18 @@ const missingHandler = {
   severity: "Major", location: "Plan", claim: "Reuse is unsupported", evidence: "The approved listing omits handler.js",
   consequence: "Step one cannot reuse the named file", recommendation: "Verify handler.js or plan for creation",
 };
+const alternatives = {
+  id: "option", lens: "alternatives", snapshot: codebase.snapshot,
+  evidence: [{ label: "approved constraints", text: "CONSTRAINT_CANARY: Local deployment only.\r\n" }],
+};
+const revision = {
+  id: "recheck", lens: "revision-check", snapshot: codebase.snapshot,
+  evidence: [
+    { label: "structure-style-1-2", text: "**structure-style-1-2 | Major**\r\n- Location and claim: PRIOR_FINDING_CANARY\r\n" },
+    ...codebase.evidence,
+  ],
+};
+const revisionFinding = revision.evidence[0];
 const paraphrase = "Requests larger than an unspecified size are rejected.";
 const specReport = { paraphrase, findings: [missingLimit] };
 const codeReport = { findings: [missingHandler] };
@@ -120,11 +132,85 @@ test("explicit Yes sends two independent, bounded requests and returns ordered f
   ] });
 });
 
+test("deep lens evidence reaches only its intended fresh reviewer after consent", async () => {
+  const consent = Promise.withResolvers();
+  const pendingAlternative = Promise.withResolvers();
+  const run = fixture({
+    dialog: () => consent.promise,
+    complete: (_model, context) => {
+      const { snapshot, evidence } = JSON.parse(context.messages[0].content);
+      if (evidence?.[0].label === "approved constraints") return pendingAlternative.promise;
+      return stopped(snapshot.label === "snapshot" ? specReport : codeReport);
+    },
+  });
+  const jobs = [alternatives, revision, comprehension];
+  const result = run.run(jobs);
+  await setImmediate();
+  assertNoDispatch(run, { forms: 1 });
+  assert.match(run.forms[0][0], /\balternatives\b/);
+  assert.match(run.forms[0][0], /\brevision-check\b/);
+  assert.match(run.forms[0][0], /\bstructure-style-1-2\b/);
+  assert.doesNotMatch(run.forms[0][0], /CONSTRAINT_CANARY|PRIOR_FINDING_CANARY/);
+  consent.resolve(yes);
+  await setImmediate();
+  assert.equal(run.calls.length, 3, "later lenses start before the first lens completes");
+  const sessions = new Set();
+  for (const [index, [, context, options]] of run.calls.entries()) {
+    const { snapshot, evidence } = jobs[index];
+    assert.deepEqual(Object.keys(context).sort(), ["messages", "systemPrompt"]);
+    assert.equal(context.messages.length, 1);
+    assert.equal(context.messages[0].role, "user");
+    assert.deepEqual(JSON.parse(context.messages[0].content), evidence ? { snapshot, evidence } : { snapshot });
+    assert.doesNotMatch(context.systemPrompt, /CONSTRAINT_CANARY|PRIOR_FINDING_CANARY/);
+    assert.doesNotMatch(JSON.stringify(context), /PARENT_(?:PLAN|HISTORY|AGENT)_CANARY|\/private\/parent-path|parent-session/);
+    assert.notEqual(options.sessionId, "parent-session");
+    sessions.add(options.sessionId);
+  }
+  assert.equal(sessions.size, jobs.length);
+  const noAlternative = { findings: [] };
+  pendingAlternative.resolve(stopped(noAlternative));
+  assert.deepEqual((await result).details, { status: "finished", results: [
+    { id: "option", lens: "alternatives", status: "completed", ...noAlternative },
+    { id: "recheck", lens: "revision-check", status: "completed", ...codeReport },
+    { id: "fresh", lens: "comprehension", status: "completed", ...specReport },
+  ] });
+});
+
+test("revision check rejects missing or malformed prior findings before consent", async () => {
+  const { evidence: _, ...job } = revision;
+  const result = "Revision check requires a selected prior finding block labeled with its finding ID.";
+  for (const candidate of [job, ...[
+    [],
+    codebase.evidence,
+    [{ ...revisionFinding, label: "structure-style-1-3" }],
+    [{ label: "design-0-2", text: "**design-0-2 | Major**\n- Finding" }],
+    [{ label: "design-1-0", text: "**design-1-0 | Major**\n- Finding" }],
+    [{ label: "design-1-2", text: "**design-1-2 | Minor**\n- Finding" }],
+    [{ ...revisionFinding, text: `# Report\n${revisionFinding.text}` }],
+  ].map((evidence) => ({ ...job, evidence }))]) {
+    const run = fixture();
+    const response = await run.run([candidate]);
+    assert.equal(response.isError, true);
+    assert.equal(response.content[0].text, result);
+    assertNoDispatch(run);
+  }
+});
+
+test("revision check also accepts LF finding blocks without source evidence", async () => {
+  const evidence = [{ label: "design-3-11", text: "**design-3-11 | Nit**\n- Location and claim: Check the wording\n" }];
+  const run = fixture();
+  const response = await run.run([{ ...revision, evidence }]);
+  assert.equal(response.details.results[0].status, "completed");
+  assert.deepEqual(JSON.parse(run.calls[0][1].messages[0].content), { snapshot: revision.snapshot, evidence });
+});
+
 test("decline, dismiss and positive timeout never fetch credentials or dispatch", async () => {
   for (const answer of [{ data: { dispatch: "no" } }, undefined, { ...yes, timedOut: true }]) {
-    const run = fixture({ dialog: () => answer });
-    assert.deepEqual((await run.run([codebase])).details, { status: "cancelled", results: [] });
-    assertNoDispatch(run, { forms: 1 });
+    for (const jobs of [[codebase], [alternatives, revision, comprehension]]) {
+      const run = fixture({ dialog: () => answer });
+      assert.deepEqual((await run.run(jobs)).details, { status: "cancelled", results: [] });
+      assertNoDispatch(run, { forms: 1 });
+    }
   }
 });
 
@@ -194,7 +280,9 @@ test("invalid job shapes and oversized UTF-8 batches fail before consent", async
     [{ ...codebase, snapshot: { label: "target", text: " \r\n " } }], [{ ...comprehension, evidence: [] }],
     [{ ...comprehension, snapshot: { ...comprehension.snapshot, label: "draft.md" } }],
     [{ ...comprehension, criteria: { label: "criteria", text: "extra" } }], [{ ...codebase, lens: "custom" }],
-    [codebase, { ...comprehension, snapshot: { label: "snapshot", text: "界".repeat(22_000) } }]]) {
+    [{ ...comprehension, evidence: revision.evidence }],
+    [codebase, { ...comprehension, snapshot: { label: "snapshot", text: "界".repeat(22_000) } }],
+    [alternatives, { ...revision, evidence: [{ ...revisionFinding, text: revisionFinding.text + "界".repeat(22_000) }] }]]) {
     const run = fixture();
     assert.equal((await run.run(jobs)).isError, true, JSON.stringify(jobs).slice(0, 250));
     assertNoDispatch(run);

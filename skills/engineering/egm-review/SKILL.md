@@ -10,13 +10,19 @@ disable-model-invocation: true
 
 Run this workflow only when the human explicitly starts this named skill. If it was loaded implicitly or by another workflow, recommend it to the human and stop before executing any step.
 
+For a requested `deep` run in writable OMP, give the human `/plan` and `/skill:egm-review <exact-draft> deep` with the actual pointer and any supplied recheck selectors. If the pointer is missing, ask for it. Stop before loading dependencies or preparing a review.
+
 Load `egm-protocol` using the active harness. In Oh My Pi, read `skill://egm-protocol` and follow its instructions. Otherwise prefer the host's skill loader or exposed installed `SKILL.md` path; if neither is exposed, accept an exact installed path supplied by the human. Verify the file's `name` and model-invoked status from metadata, and honor known host disablement or exclusion. Resolve companions relative to that installed `SKILL.md`. Never search guessed host directories or silently choose an ambiguous namesake. If missing, inaccessible, or ambiguous, name `egm-protocol`, request installation or the intended locator as applicable, and stop before the dependent step. Follow its artifact, reviewer, report and consent contracts throughout.
 
 ## Intake and scope
 
-Require an explicit readable, nonempty draft path. Ask if missing or ambiguous; never select a previous draft by existence. Accept `staged` (default), `consolidated`, `spec`, or `plan` as the mode.
+Require an explicit readable, nonempty draft path. Ask if missing or ambiguous; never select a previous draft by existence. Accept exactly one mode: `staged` (default), `consolidated`, `spec`, `plan`, or `deep`.
+
+For `deep` require active native `/plan` in OMP. Open `DEEP-REVIEW.md` relative to the selected installed `egm-protocol/SKILL.md`; stop if missing or unreadable, without downgrading.
 
 Find level-two `Implementation Plan`, `Detailed Implementation Plan`, `Work Breakdown`, `Implementation Steps`, or `Implementation and verification` headings outside code fences. A unique candidate starts the plan scope, ending before the next level-two heading or at EOF. The spec scope is `lines 1-M` before that start. If multiple candidates exist, stop before dispatch and ask for an exact heading or explicit line range; never pick one implicitly. Without a plan heading, plan-only mode stops, staged and consolidated mark both plan lenses not applicable, and spec checks use the full draft. When a selected section is empty, record its lenses as not applicable without sending them.
+
+For `deep`, apply these heading and selector rules within the allowed prefix defined by `DEEP-REVIEW.md`. Then run only that companion's standalone route. It reports against the supplied bytes without editing the draft or calling `propose`. Give the exact report and snapshot locators and stop.
 
 Prepare the immutable target snapshot and per-lens inputs, then use `egm-protocol`'s `REVIEWERS.md` dispatcher for each requested batch. Only the dispatch gate there authorizes review. If cancelled, pause without consuming a stage or writing a verdict; wait for explicit instruction to reopen the gate.
 

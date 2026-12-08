@@ -33,7 +33,7 @@ omp plugin upgrade leankit@rizariaputrawira
 
 In an existing OMP TUI, run `/reload-plugins` to reload the skills.
 
-Run `omp skill list --json` to diagnose discovery. Each `filePath` should point to the leankit cache, not an upstream copy; `hide: true` is expected for setup and the router. If a bare name resolves to an overlapping installation, disable or remove that installation, reload, and inspect again.
+Run `omp skill list --json` to diagnose discovery. Each `filePath` should point to the leankit cache, not an upstream copy; `hide: true` is expected for user-invoked skills, including `setup-leankit`, `ask-leankit` and `egm`. If a bare name resolves to an overlapping installation, disable or remove that installation, reload, and inspect again.
 
 </canonical-block>
 
