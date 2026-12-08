@@ -94,10 +94,13 @@ try {
     assert(bytesEqual(join(source, path), join(cache, path)), `Protocol asset differs: ${asset}`);
     assert(run("read", `skill://egm-protocol/${asset}`).stdout.includes(readFileSync(join(source, path), "utf8").trim()), `Protocol asset URI differs: ${asset}`);
   }
-  const wholeSpec = "skills/engineering/egm/WHOLE-SPEC.md";
-  assert(bytesEqual(join(source, wholeSpec), join(cache, wholeSpec)), "Installed whole-spec asset differs");
-  const wholeSpecRead = run("read", "skill://egm/WHOLE-SPEC.md").stdout;
-  assert(wholeSpecRead.includes("# Deliver a whole spec") && wholeSpecRead.includes(readFileSync(join(source, wholeSpec), "utf8").trim()), "Whole-spec asset URI differs");
+  for (const [asset, heading] of [["WHOLE-SPEC.md", "# Deliver a whole spec"], ["EXECUTION.md", "# Execute atomic work"]]) {
+    const path = `skills/engineering/egm/${asset}`;
+    assert(bytesEqual(join(source, path), join(cache, path)), `Installed EGM asset differs: ${asset}`);
+    const content = readFileSync(join(source, path), "utf8").trim();
+    const result = run("read", `skill://egm/${asset}`).stdout;
+    assert(result.includes(heading) && result.includes(content), `EGM asset URI differs: ${asset}`);
+  }
   for (const item of ["LICENSE", "LICENSE.matt", "NOTICE"]) assert(bytesEqual(join(source, item), join(cache, item)), `Attribution differs: ${item}`);
   for (const skill of manifest.skills) {
     for (const file of skillFiles(join(source, skill))) {
@@ -113,10 +116,10 @@ try {
   const standaloneSkills = join(standalone, ".omp", "skills");
   mkdirSync(standaloneSkills, { recursive: true });
   mkdirSync(standaloneHome);
-  for (const name of ["egm-review", "egm-protocol"]) {
+  for (const name of ["egm", "egm-review", "egm-protocol"]) {
     symlinkSync(join(source, "skills", "engineering", name), join(standaloneSkills, name), "dir");
   }
-  for (const [uri, text] of [["skill://egm-review", "# Review"], ["skill://egm-protocol/REVIEWERS.md", "# Goldfish reviewers"]]) {
+  for (const [uri, text] of [["skill://egm-review", "# Review"], ["skill://egm-protocol/REVIEWERS.md", "# Goldfish reviewers"], ["skill://egm/WHOLE-SPEC.md", readFileSync(join(source, "skills/engineering/egm/WHOLE-SPEC.md"), "utf8").trim()], ["skill://egm/EXECUTION.md", readFileSync(join(source, "skills/engineering/egm/EXECUTION.md"), "utf8").trim()]]) {
     const result = spawnSync("omp", ["read", uri], { cwd: standalone, env: { ...env, HOME: standaloneHome }, encoding: "utf8", timeout: 15000 });
     assert(result.status === 0 && result.stdout.includes(text), `Standalone linked install failed to read ${uri}: ${result.stderr}`);
   }

@@ -14,6 +14,8 @@ Local work needs no tracker configuration. Ticket or whole-spec delivery require
 
 The Elephant frames the scope and decisions in one plan, then seeks independent Goldfish challenge for material decisions or when requested. You decide how to resolve findings and whether to approve execution. The executor builds and verifies the approved scope; confirmed findings return to the appropriate stage rather than being declared done. A report is not execution approval. If an independent reviewer is unavailable, coverage remains incomplete and continuing requires your explicit choice.
 
+The plan divides work into numbered, independently proved outcomes. Execution records each outcome and its edits in a private durable checkpoint, so an interrupted run can resume without repeating verified work.
+
 A whole-spec request uses the same loop for one eligible slice at a time. The approved graph and checkpoints establish blocker order and allow a later session to resume from the parent spec. Tickets remain open for the normal repository process. For concurrent delivery instead, explicitly request [implement-spec](./implement-spec.md).
 
 ## Common questions
@@ -29,6 +31,10 @@ In active OMP plan mode, the runnable plan is the single candidate submitted for
 | Approve and keep context | Execution continues with full history |
 
 These choices do not change the approved scope or Goldfish isolation. Native Plan Review authorizes execution; it does not provide independent Goldfish review. Rejecting, dismissing, or saving without execution does not authorize production edits.
+
+**How do I resume an interrupted run?**
+
+Start `egm` with the exact `execution.md` checkpoint path and explicitly authorize resuming the same scope. The executor checks the approved plan and workspace against the record before continuing. If evidence is missing or files have drifted, it stops rather than overwriting changes. For a whole-spec slice, also provide the parent spec pointer; the next slice still requires the current slice's commit and tracker checkpoint.
 
 **Does a green result publish anything?**
 

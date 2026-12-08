@@ -22,6 +22,8 @@ Append one `## Delivery checkpoint` graph record in a parent issue comment or un
 
 A later session explicitly starts `egm` with the parent spec pointer. Verify current ticket bodies and edges, approved branch and base, and acceptance commit ancestry; reconfirm mutation consent. Missing branch, conflicting records, unprovable ancestry, drift or ambiguous partial writes stop the run. If a commit succeeds but checkpointing fails, report branch, commit, ticket and proof. Verify that exact commit and proof before appending the missing record; never silently create another commit.
 
+For an interrupted slice, resume its exact private execution checkpoint with the parent pointer and reconcile its identity against this graph before any new selection. Follow [EXECUTION.md](./EXECUTION.md) for the recorded-delta exception to clean-tree preflight and for checkpointing acceptance proof before the authorized commit. Keep private scratch out of tracker progress and commits.
+
 ## Select and deliver
 
 Before every selection re-read actual edges and blocker states. Select the first unaccepted ticket in approved order whose internal blockers each have a verified accepted checkpoint and landed commit on this integration branch, and whose external blockers are verifiably complete in the configured tracker. Changed ticket scope or edges return to Frame before graph work. A missing, inaccessible, open external blocker or unknown completion makes the ticket ineligible. A worker return, uncommitted change or label never unblocks a dependent. If none can start, report the preventing edges instead of selecting around them.
