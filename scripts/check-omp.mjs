@@ -123,20 +123,29 @@ try {
     const result = spawnSync("omp", ["read", uri], { cwd: standalone, env: { ...env, HOME: standaloneHome }, encoding: "utf8", timeout: 15000 });
     assert(result.status === 0 && result.stdout.includes(text), `Standalone linked install failed to read ${uri}: ${result.stderr}`);
   }
-  const fixtureDir = join(project, ".omp", "skills", "egm-review");
-  mkdirSync(fixtureDir, { recursive: true });
-  const fixture = join(fixtureDir, "SKILL.md");
-  writeFileSync(fixture, "---\nname: egm-review\ndescription: Upstream name collision probe.\n---\n\nUpstream public name fixture.\n");
+  const collisions = [
+    { name: "egm-review", hide: true, marker: "Upstream public name fixture.", packagedText: "# Review" },
+    { name: "code-review", hide: false, marker: "Foreign model helper fixture.", packagedText: "When a caller supplies a task scope and pre-edit snapshots" },
+  ];
+  for (const { name, marker } of collisions) {
+    const fixtureDir = join(project, ".omp", "skills", name);
+    mkdirSync(fixtureDir, { recursive: true });
+    writeFileSync(join(fixtureDir, "SKILL.md"), `---\nname: ${name}\ndescription: Upstream name collision probe.\n---\n\n${marker}\n`);
+  }
   const collision = json("skill", "list", "--json");
-  assert(collision.warnings?.length, "Expected a collision warning for the shared upstream egm-review name");
-  const bare = collision.skills.find((skill) => skill.name === "egm-review");
-  assert(bare && realpathSync(bare.filePath) === realpathSync(fixture), "The local egm-review did not win the bare name");
-  const installed = collision.skills.find((skill) => skill.name !== "egm-review" &&
-    skill.filePath === join(cache, "skills/engineering/egm-review/SKILL.md"));
-  assert(installed?.hide === true, "Installed egm-review alias missing from cache or no longer user-invoked");
-  assert(run("read", "skill://egm-review").stdout.includes("Upstream public name fixture."), "Bare egm-review did not resolve to the local fixture");
-  assert(run("read", `skill://${installed.name}`).stdout.includes("# Review"), "Installed egm-review alias did not resolve to leankit");
-  rmSync(fixtureDir, { recursive: true });
+  assert(collision.warnings?.length, "Expected collision warnings for shared upstream names");
+  for (const { name, hide, marker, packagedText } of collisions) {
+    const fixture = join(project, ".omp", "skills", name, "SKILL.md");
+    const bare = collision.skills.find((skill) => skill.name === name);
+    assert(bare?.hide === false && realpathSync(bare.filePath) === realpathSync(fixture), `The local ${name} did not win the bare name as a model-invoked entry`);
+    const installed = collision.skills.find((skill) => skill.name !== name &&
+      skill.filePath === join(expected.get(name).dir, "SKILL.md"));
+    assert(installed?.hide === hide, `Installed ${name} alias missing from cache or has the wrong invocation mode`);
+    assert(run("read", `skill://${name}`).stdout.includes(marker), `Bare ${name} did not resolve to the local fixture`);
+    const viaAlias = run("read", `skill://${installed.name}`).stdout;
+    assert(viaAlias.includes(packagedText) && !viaAlias.includes(marker), `Installed ${name} alias did not resolve to leankit`);
+    rmSync(join(project, ".omp", "skills", name), { recursive: true });
+  }
   const asset = "skills/engineering/ask-leankit/PHASE-BOUNDARIES.md";
   const marker = "LeanKit same-version refresh probe.";
   appendFileSync(join(source, asset), `\n${marker}\n`);

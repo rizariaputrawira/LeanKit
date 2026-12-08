@@ -32,9 +32,9 @@ function fields(value, required, optional = []) {
     Object.keys(value).every((key) => required.includes(key) || optional.includes(key));
 }
 
-function validInput(item) {
+function validInput(item, allowBlank = false) {
   return fields(item, ["label", "text"]) && nonblank(item.label) && item.label.length <= 160 &&
-    !/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(item.label) && nonblank(item.text);
+    !/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(item.label) && (allowBlank ? typeof item.text === "string" : nonblank(item.text));
 }
 
 function pairedEvidence(evidence) {
@@ -43,7 +43,9 @@ function pairedEvidence(evidence) {
     const match = /^(before|after) (\S(?:.*\S)?) \[(present|empty|absent)\]$/u.exec(label);
     if (!match) return false;
     const [, side, target, state] = match;
-    if (state === "empty" && text !== "File present (0 bytes)" || state === "absent" && text !== "File absent") return false;
+    if ((state === "present" && text.length === 0) ||
+        (state === "empty" && text !== "File present (0 bytes)") ||
+        (state === "absent" && text !== "File absent")) return false;
     const bit = side === "before" ? 1 : 2;
     const seen = targets.get(target) ?? 0;
     if (seen & bit) return false;
@@ -66,17 +68,19 @@ function validate(input) {
     ids.add(job.id);
     const hasEvidence = Object.hasOwn(job, "evidence");
     const hasCriteria = Object.hasOwn(job, "criteria");
+    const changeAcceptance = job.lens === "change-acceptance";
     if (!validInput(job.snapshot) ||
-        (hasEvidence && (!Array.isArray(job.evidence) || job.evidence.length > 16 || !job.evidence.every(validInput))) ||
+        (hasEvidence && (!Array.isArray(job.evidence) || job.evidence.length > 16 ||
+          !job.evidence.every((item) => validInput(item, changeAcceptance)))) ||
         (hasCriteria && !validInput(job.criteria))) {
-      return "Supply nonblank label/text pairs with control-free labels of up to 160 characters and at most 16 evidence items per job.";
+      return "Supply label/text pairs with control-free nonblank labels of up to 160 characters and at most 16 evidence items per job. Text must be nonblank except for change-acceptance evidence.";
     }
     if (job.lens === "comprehension" && (hasEvidence || hasCriteria || job.snapshot.label !== "snapshot")) {
       return 'Comprehension requires the label "snapshot" and allows no evidence or criteria.';
     }
     if ((job.lens === "custom") !== hasCriteria) return "Supply criteria only for a custom lens; custom requires criteria.";
-    if (job.lens === "change-acceptance" && !pairedEvidence(job.evidence)) {
-      return "Change acceptance requires matching before and after evidence for each target, labeled with [present], [empty] or [absent].";
+    if (changeAcceptance && !pairedEvidence(job.evidence)) {
+      return "Change acceptance requires matching before and after evidence for each target: nonempty text for [present], 'File present (0 bytes)' for [empty], or 'File absent' for [absent].";
     }
   }
   if (Buffer.byteLength(JSON.stringify(input.jobs)) > maxReviewBytes) {

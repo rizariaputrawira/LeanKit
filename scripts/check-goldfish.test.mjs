@@ -194,8 +194,6 @@ test("invalid job shapes and oversized UTF-8 batches fail before consent", async
     [{ ...codebase, snapshot: { label: "target", text: " \r\n " } }], [{ ...comprehension, evidence: [] }],
     [{ ...comprehension, snapshot: { ...comprehension.snapshot, label: "draft.md" } }],
     [{ ...comprehension, criteria: { label: "criteria", text: "extra" } }], [{ ...codebase, lens: "custom" }],
-    [{ ...change, evidence: change.evidence.slice(0, 1) }],
-    [{ ...change, evidence: change.evidence.map((item) => ({ ...item, text: "contents" })) }],
     [codebase, { ...comprehension, snapshot: { label: "snapshot", text: "界".repeat(22_000) } }]]) {
     const run = fixture();
     assert.equal((await run.run(jobs)).isError, true, JSON.stringify(jobs).slice(0, 250));
@@ -212,6 +210,46 @@ test("Lite dispatch conveys changed before/after bytes and absent/empty states t
   assert.deepEqual(JSON.parse(ctx.messages[0].content), { snapshot: change.snapshot, evidence: change.evidence });
   assert.match(ctx.systemPrompt, /pre-existing state from changes/);
   assert.deepEqual(result.details.results, [{ id: "change", lens: "change-acceptance", status: "completed", findings: [] }]);
+});
+
+test("Lite preserves whitespace-only file bytes after explicit Yes and sends nothing on No", async () => {
+  const whitespace = {
+    ...change,
+    evidence: [
+      { label: "before value.txt [present]", text: "\n" },
+      { label: "after value.txt [present]", text: " \t\r\n" },
+    ],
+  };
+  const approved = fixture({ complete: () => stopped({ findings: [] }) });
+  const result = await approved.run([whitespace]);
+  assert.equal(approved.forms.length, 1);
+  assert.equal(approved.calls.length, 1);
+  assert.equal(result.details.results[0].status, "completed");
+  assert.deepEqual(JSON.parse(approved.calls[0][1].messages[0].content), {
+    snapshot: whitespace.snapshot, evidence: whitespace.evidence,
+  });
+
+  const declined = fixture({ dialog: () => ({ data: { dispatch: "no" } }) });
+  assert.equal((await declined.run([whitespace])).details.status, "cancelled");
+  assertNoDispatch(declined, { forms: 1 });
+});
+
+test("only change-acceptance file contents may be whitespace-only", async () => {
+  const replaceText = (index, text) => change.evidence.map((item, i) => i === index ? { ...item, text } : item);
+  const invalid = [
+    ["zero bytes labeled present", { ...change, evidence: replaceText(0, "") }],
+    ["wrong empty marker", { ...change, evidence: replaceText(3, "File absent") }],
+    ["wrong absent marker", { ...change, evidence: replaceText(2, "File present (0 bytes)") }],
+    ["unpaired side", { ...change, evidence: change.evidence.slice(1) }],
+    ["blank change snapshot", { ...change, snapshot: { ...change.snapshot, text: "\n" } }],
+    ["blank ordinary evidence", { ...codebase, evidence: [{ ...codebase.evidence[0], text: "\n" }] }],
+    ["blank custom criteria", { ...codebase, lens: "custom", criteria: { label: "criteria", text: "\n" } }],
+  ];
+  for (const [name, job] of invalid) {
+    const run = fixture();
+    assert.equal((await run.run([job])).isError, true, name);
+    assertNoDispatch(run);
+  }
 });
 
 test("custom criteria are data and never become system instructions", async () => {

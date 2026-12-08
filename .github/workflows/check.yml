@@ -32,3 +32,6 @@ jobs:
 
       - name: Check Goldfish reviewer
         run: npm run check-goldfish
+
+      - name: Check developer skill linker
+        run: node --test scripts/check-link-skills.test.mjs

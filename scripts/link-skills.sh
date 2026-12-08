@@ -10,45 +10,63 @@ set -euo pipefail
 # Each entry is a symlink into this repo, so a `git pull` is all that's needed
 # to keep installed skills up to date.
 
-REPO="$(cd "$(dirname "$0")/.." && pwd)"
+REPO="$(cd "$(dirname "$0")/.." && pwd -P)"
 DESTS=("$HOME/.claude/skills" "$HOME/.agents/skills")
 
 # Collect the source and name of each skill once for both destinations.
 names=()
 srcs=()
 while IFS= read -r -d '' skill_md; do
-  src="$(dirname "$skill_md")"
-  names+=("$(basename "$src")")
+  src="${skill_md%/*}"
+  names+=("${src##*/}")
   srcs+=("$src")
 done < <(find "$REPO/skills/engineering" "$REPO/skills/productivity" -name SKILL.md -not -path '*/node_modules/*' -print0)
 
-for DEST in "${DESTS[@]}"; do
-  # If $DEST is a symlink that resolves into this repo, we'd end up writing the
-  # per-skill symlinks back into the repo's own skills/ tree. Detect and bail
-  # out instead of polluting the working copy.
-  if [ -L "$DEST" ]; then
-    resolved="$(readlink -f "$DEST")"
-    case "$resolved" in
-      "$REPO"|"$REPO"/*)
-        echo "error: $DEST is a symlink into this repo ($resolved)." >&2
-        echo "Remove it (rm \"$DEST\") and re-run; the script will recreate it as a real dir." >&2
-        exit 1
-        ;;
-    esac
+conflict() {
+  printf 'error: %s: %s\nMove the conflicting path aside or choose a different HOME, then re-run.\n' "$1" "$2" >&2
+  exit 1
+}
+
+matching_link() {
+  [[ -L "$1" && "$(realpath -e -- "$1" 2>/dev/null)" == "$2" ]]
+}
+
+# Preflight both destinations before creating anything.
+resolved_dests=()
+for dest in "${DESTS[@]}"; do
+  resolved="$(realpath -m -- "$dest")" || conflict "$dest" "cannot resolve destination"
+  case "$resolved" in
+    "$REPO"|"$REPO"/*) conflict "$dest" "destination resolves into this repo ($resolved)" ;;
+  esac
+
+  # The nearest existing ancestor must support mkdir, including when the
+  # destination itself already exists. A dangling symlink is not a directory.
+  ancestor="$dest"
+  while [[ ! -e "$ancestor" && ! -L "$ancestor" ]]; do
+    ancestor="$(dirname -- "$ancestor")"
+  done
+  if [[ ! -d "$ancestor" || ! -w "$ancestor" || ! -x "$ancestor" ]]; then
+    conflict "$ancestor" "not a usable directory for $dest"
   fi
 
-  mkdir -p "$DEST"
+  for i in "${!names[@]}"; do
+    target="$dest/${names[$i]}"
+    if [[ -e "$target" || -L "$target" ]]; then
+      matching_link "$target" "${srcs[$i]}" || conflict "$target" "skill entry already exists"
+    fi
+  done
+  resolved_dests+=("$resolved")
+done
 
+for dest in "${resolved_dests[@]}"; do
+  mkdir -p -- "$dest"
   for i in "${!names[@]}"; do
     name="${names[$i]}"
     src="${srcs[$i]}"
-    target="$DEST/$name"
-
-    if [ -e "$target" ] && [ ! -L "$target" ]; then
-      rm -rf "$target"
+    target="$dest/$name"
+    if ! matching_link "$target" "$src"; then
+      ln -sT -- "$src" "$target" || conflict "$target" "could not create skill link"
+      printf 'linked %s -> %s (%s)\n' "$name" "$src" "$dest"
     fi
-
-    ln -sfn "$src" "$target"
-    echo "linked $name -> $src ($DEST)"
   done
 done

@@ -22,7 +22,7 @@ Run from the repository root. There is no build, app server, or generic lint/tes
 
 - `npm ci`: install maintainer dependencies from `package-lock.json`.
 - `scripts/list-skills.sh`: list `SKILL.md` paths across the checkout, excluding `node_modules`.
-- `scripts/link-skills.sh`: link skills from both buckets into `~/.claude/skills` and `~/.agents/skills`. Check for same-name files or directories first: the script replaces non-symlink entries. Re-run after adding or renaming a skill; remove stale symlinks after deletion.
+- `scripts/link-skills.sh`: link skills from both buckets into `~/.claude/skills` and `~/.agents/skills`. The script checks both destinations before writing and never replaces existing entries. Move any reported conflicts aside, then re-run. Re-run after adding or renaming a skill; remove stale symlinks after deletion.
 - For plugin testing, use the [OMP quickstart](./README.md#quickstart) and inspect `filePath` and `hide` with `omp skill list --json` to distinguish hidden skills from missing or shadowed ones.
 
 ## Code Conventions & Common Patterns
@@ -47,7 +47,7 @@ Use Node 22 to match CI and npm (`npm@10.9.4` in `package.json`) for maintainer 
 
 ## Testing & QA
 
-- CI runs `npm run check-frontmatter` for YAML metadata, invocation pairing, and manifest membership; `npm run check-notices` for source mappings and license bytes; and `npm run check-goldfish` for the adapter's consent, input isolation, and failure handling with a fake completion. These checks do not verify prompt or provider behavior.
+- CI runs `npm run check-frontmatter` for YAML metadata, invocation pairing, and manifest membership; `npm run check-notices` for source mappings and license bytes; `npm run check-goldfish` for the adapter's consent, input isolation, and failure handling with a fake completion; and `node --test scripts/check-link-skills.test.mjs` for developer linker safety. These checks do not verify prompt or provider behavior.
 - Run `claude plugin validate . --strict` after changing either plugin manifest.
 - Run `npm run check-omp` for installation or discovery changes. This optional installation/discovery smoke checks selected assets, collision handling, and same-version refresh in a temporary home, not every companion file or a live reviewer dispatch. When the catalog size changes, update the count assertion in `scripts/check-omp.mjs` too.
 - For prompt behavior changes, exercise the affected host route and check the resulting recommendation or artifact, not just the metadata. Read through each changed named dependency branch for catalog membership, invocation metadata, missing-dependency stop, and asset containment; read through changed host branches both with and without optional capabilities. Report routes not exercised as unverified.

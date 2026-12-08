@@ -28,6 +28,8 @@ None up front. The skill writes into two places and creates both lazily:
 
 Nothing needs to exist before you start, and the skill creates nothing in advance.
 
+In [EGM planning](./egm.md), the plan holds proposed terms and ADR text instead. Project files stay unchanged until execution is approved.
+
 ## Two artifacts, two bars
 
 The glossary and the ADR have different bars. Most of the trouble with this skill comes from mixing them up.
@@ -78,7 +80,7 @@ No, and there is no plan for a skill that does. A domain language you do not und
 ## It's working if
 
 - It stops you mid-sentence to ask which of two things you meant, instead of picking one and moving on.
-- `GLOSSARY.md` changes **during** the conversation, not in a burst at the end.
+- Settled terms are captured **during** the conversation, in the glossary during standalone use or in the plan during EGM planning.
 - It refuses to write an ADR for something you could undo tomorrow, and says which of the three tests failed.
 - New entries define what a thing *is* in one or two sentences and name the words you are giving up under `_Avoid_`.
 - It quotes your code back at you when your code and your sentence disagree.

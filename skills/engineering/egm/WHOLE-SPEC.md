@@ -26,7 +26,12 @@ For an interrupted slice, resume its exact private execution checkpoint with the
 
 ## Select and deliver
 
-Before every selection re-read actual edges and blocker states. Select the first unaccepted ticket in approved order whose internal blockers each have a verified accepted checkpoint and landed commit on this integration branch, and whose external blockers are verifiably complete in the configured tracker. Changed ticket scope or edges return to Frame before graph work. A missing, inaccessible, open external blocker or unknown completion makes the ticket ineligible. A worker return, uncommitted change or label never unblocks a dependent. If none can start, report the preventing edges instead of selecting around them.
+Before every selection, slice Frame, first slice edit or resume, re-read actual blocker edges and verify graph identity against the approved parent, ticket revisions and integration branch. If graph identity, scope or edges changed, stop before edits and return to Frame for a new graph decision.
+
+- **Internal blocker:** its ticket is a member of the approved graph. Require both its matching accepted tracker checkpoint for that graph revision and the recorded commit verified as landed on the approved integration branch. The ticket may still be open.
+- **External blocker:** its ticket is outside the approved graph. Require verifiable completion in the configured tracker.
+
+A missing or inaccessible blocker, missing or mismatched acceptance checkpoint or commit, open external blocker or unknown state makes the dependent ineligible. A label, commit alone or worker proof never unblocks it. For selection, take the first eligible unaccepted ticket in approved order. If none can start, report the preventing edges; if the current slice is ineligible on Frame or resume, stop before edits.
 
 Run the four transitions in `SKILL.md` with the parent as context and only that slice as scope. After acceptance, create its scoped integration commit and publish the accepted checkpoint. A failed check, incomplete review or failed checkpoint stops before selecting dependents. Keep all tickets open for normal closure after code lands through the human's repository process.
 

@@ -16,7 +16,7 @@ The checklist names the intended targets, acceptance criteria, assumptions and s
 - In another host's restricted mode, use its verified native transition and wait for write permission. If none is exposed, the agent gives you the exact accessible checklist pointer and asks you to return through the host's permitted execution route; it stops before production edits.
 - In writable mode, your explicit proceed decision authorizes the task.
 
-After execution you can request a review of the task-specific before and after evidence against the frozen checklist. The baseline includes pre-existing staged and untracked content and distinguishes an empty file from an absent one. A change review reports acceptance findings; it never authorizes follow-up edits.
+After execution you can request a review of the task-specific before and after evidence against the frozen checklist. The baseline includes pre-existing staged and untracked content and distinguishes an absent file, a zero-byte file, and a file that contains only whitespace. A change review reports acceptance findings; it never authorizes follow-up edits.
 
 ## Common questions
 
