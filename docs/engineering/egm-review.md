@@ -24,6 +24,8 @@ Each report names a byte-exact full draft snapshot and the exact slice seen by e
 
 In OMP, enter native `/plan` and start `/skill:egm-review design.md deep`. The reviewer leaves `design.md` unchanged, writes a report in session scratch, and does not submit a plan for approval.
 
+When the standalone review ends, it reports coverage and the exact locations of any artifacts it wrote. If you close an incomplete review, the skill does not prompt you to keep it closed. A modal required by native plan mode is separate from the review.
+
 After a material revision, for example: `/skill:egm-review design.md deep` followed by “Recheck only `codebase-1-1` from `<exact prior report>`.” Supply the exact target, prior report and selected IDs across sessions. A targeted recheck tests those claims against the changed draft; it does not repeat A and B or settle old findings.
 
 ## Common questions

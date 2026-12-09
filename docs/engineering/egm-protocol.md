@@ -14,6 +14,7 @@ The Elephant keeps the authoring context. Each Goldfish reviews only the approve
 | --- | --- |
 | Interactive OMP with the marketplace adapter | **Run Goldfish review?** names the active first-party OpenAI or Codex model and the input labels. Yes sends the approved texts using that provider's quota, via fresh tool-free requests. Declining or dismissing leaves the workflow at the gate. |
 | Other hosts | Explicit confirmation, then a proven fresh reviewer restricted to the supplied inputs, with no shell, write, history, or nested task access. |
+| OMP rejects the batch before consent | Affected lenses are `not run` with the validation reason. The batch ends without a retry or a later deep batch. Start a new run explicitly if needed. |
 | Skills-only OMP install, hidden adapter, unsupported model, or no proven equivalent on another host | Requested lenses are `not run`; coverage is `incomplete`. |
 
 The OMP smoke check verifies installed adapter bytes, not live provider behavior.

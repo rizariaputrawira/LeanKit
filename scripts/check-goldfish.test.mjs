@@ -11,11 +11,13 @@ const codex = {
 const openai = { ...codex, provider: "openai", api: "openai-responses", baseUrl: "https://api.openai.com/v1" };
 const comprehension = {
   id: "fresh", lens: "comprehension", snapshot: { label: "snapshot", text: " \r\nSPEC_CANARY: Reject oversized requests.\r\n" },
+  evidence: [], criteria: null,
 };
 const codebase = {
   id: "source", lens: "codebase",
   snapshot: { label: "draft.md, lines 5-6", text: "PLAN_SLICE_CANARY: Reuse handler.js.\n" },
   evidence: [{ label: "tree <approved>", text: "EVIDENCE_CANARY: src/router.js exists; handler.js absent.\n" }],
+  criteria: null,
 };
 const change = {
   id: "change", lens: "change-acceptance", snapshot: { label: "checklist.md", text: "Acceptance: replace before with after in value.txt.\n" },
@@ -23,6 +25,7 @@ const change = {
     { label: "before value.txt [present]", text: "before\n" }, { label: "after value.txt [present]", text: "after\n" },
     { label: "before empty.txt [absent]", text: "File absent" }, { label: "after empty.txt [empty]", text: "File present (0 bytes)" },
   ],
+  criteria: null,
 };
 const missingLimit = {
   severity: "Major", location: "Requests", claim: "The limit is undefined", evidence: "Reject oversized requests",
@@ -35,6 +38,7 @@ const missingHandler = {
 const alternatives = {
   id: "option", lens: "alternatives", snapshot: codebase.snapshot,
   evidence: [{ label: "approved constraints", text: "CONSTRAINT_CANARY: Local deployment only.\r\n" }],
+  criteria: null,
 };
 const revision = {
   id: "recheck", lens: "revision-check", snapshot: codebase.snapshot,
@@ -42,6 +46,7 @@ const revision = {
     { label: "structure-style-1-2", text: "**structure-style-1-2 | Major**\r\n- Location and claim: PRIOR_FINDING_CANARY\r\n" },
     ...codebase.evidence,
   ],
+  criteria: null,
 };
 const revisionFinding = revision.evidence[0];
 const paraphrase = "Requests larger than an unspecified size are rejected.";
@@ -56,7 +61,7 @@ function fixture({ complete = () => stopped(codeReport), dialog = () => yes, api
   const calls = [];
   const forms = [];
   const credentials = [];
-  const schema = { strict: () => schema, regex: () => schema, max: () => schema, min: () => schema, optional: () => schema };
+  const schema = { strict: () => schema, regex: () => schema, max: () => schema, min: () => schema, nullable: () => schema };
   let tool;
   registerGoldfish({ zod: new Proxy({}, { get: () => () => schema }), registerTool: (definition) => { tool = definition; } },
     (...args) => { calls.push(args); return complete(...args); }, native);
@@ -132,6 +137,45 @@ test("explicit Yes sends two independent, bounded requests and returns ordered f
   ] });
 });
 
+test("standalone Batch A asks once and shares only approved items on Yes, none on No", async () => {
+  const zoomOut = { id: "overview", lens: "zoom-out", snapshot: alternatives.snapshot, evidence: [], criteria: null };
+  const jobs = [zoomOut, alternatives, comprehension];
+  for (const dispatch of ["yes", "no"]) {
+    const consent = Promise.withResolvers();
+    const run = fixture({
+      dialog: () => consent.promise,
+      complete: (_model, { messages: [{ content }] }) =>
+        stopped(JSON.parse(content).snapshot.label === "snapshot" ? specReport : codeReport),
+    });
+    const pending = run.run(jobs);
+    await setImmediate();
+    assertNoDispatch(run, { forms: 1 });
+    const [[form]] = run.forms;
+    assert.match(form, /Run Goldfish review\?/);
+    assert.match(form, /zoom-out \(overview\): draft\.md, lines 5-6<\/li>/);
+    assert.match(form, /alternatives \(option\): draft\.md, lines 5-6; approved constraints<\/li>/);
+    assert.match(form, /comprehension \(fresh\): snapshot<\/li>/);
+    consent.resolve({ data: { dispatch } });
+    const { details } = await pending;
+    if (dispatch === "no") {
+      assert.equal(details.status, "cancelled");
+      assertNoDispatch(run, { forms: 1 });
+      continue;
+    }
+    assert.equal(run.forms.length, 1);
+    assert.equal(run.credentials.length, 1);
+    assert.deepEqual(details.results.map(({ id, status }) => [id, status]), [
+      ["overview", "completed"], ["option", "completed"], ["fresh", "completed"],
+    ]);
+    assert.equal(new Set(run.calls.map(([, , options]) => options.sessionId)).size, 3);
+    assert.deepEqual(run.calls.map(([, { messages }]) => messages.map(({ role, content }) => [role, JSON.parse(content)])), [
+      [["user", { snapshot: zoomOut.snapshot }]],
+      [["user", { snapshot: alternatives.snapshot, evidence: alternatives.evidence }]],
+      [["user", { snapshot: comprehension.snapshot }]],
+    ]);
+  }
+});
+
 test("deep lens evidence reaches only its intended fresh reviewer after consent", async () => {
   const consent = Promise.withResolvers();
   const pendingAlternative = Promise.withResolvers();
@@ -160,7 +204,7 @@ test("deep lens evidence reaches only its intended fresh reviewer after consent"
     assert.deepEqual(Object.keys(context).sort(), ["messages", "systemPrompt"]);
     assert.equal(context.messages.length, 1);
     assert.equal(context.messages[0].role, "user");
-    assert.deepEqual(JSON.parse(context.messages[0].content), evidence ? { snapshot, evidence } : { snapshot });
+    assert.deepEqual(JSON.parse(context.messages[0].content), evidence.length ? { snapshot, evidence } : { snapshot });
     assert.doesNotMatch(context.systemPrompt, /CONSTRAINT_CANARY|PRIOR_FINDING_CANARY/);
     assert.doesNotMatch(JSON.stringify(context), /PARENT_(?:PLAN|HISTORY|AGENT)_CANARY|\/private\/parent-path|parent-session/);
     assert.notEqual(options.sessionId, "parent-session");
@@ -177,9 +221,8 @@ test("deep lens evidence reaches only its intended fresh reviewer after consent"
 });
 
 test("revision check rejects missing or malformed prior findings before consent", async () => {
-  const { evidence: _, ...job } = revision;
   const result = "Revision check requires a selected prior finding block labeled with its finding ID.";
-  for (const candidate of [job, ...[
+  for (const evidence of [
     [],
     codebase.evidence,
     [{ ...revisionFinding, label: "structure-style-1-3" }],
@@ -187,9 +230,9 @@ test("revision check rejects missing or malformed prior findings before consent"
     [{ label: "design-1-0", text: "**design-1-0 | Major**\n- Finding" }],
     [{ label: "design-1-2", text: "**design-1-2 | Minor**\n- Finding" }],
     [{ ...revisionFinding, text: `# Report\n${revisionFinding.text}` }],
-  ].map((evidence) => ({ ...job, evidence }))]) {
+  ]) {
     const run = fixture();
-    const response = await run.run([candidate]);
+    const response = await run.run([{ ...revision, evidence }]);
     assert.equal(response.isError, true);
     assert.equal(response.content[0].text, result);
     assertNoDispatch(run);
@@ -272,14 +315,21 @@ test("missing or failed authorization returns a fixed reason without a request",
 });
 
 test("invalid job shapes and oversized UTF-8 batches fail before consent", async () => {
+  const { evidence: _evidence, ...missingEvidence } = comprehension;
+  const { criteria: _criteria, ...missingCriteria } = codebase;
   for (const jobs of [[], [...Array(7)].map((_, i) => ({ ...codebase, id: `item-${i}` })), [codebase, codebase],
     [{ ...codebase, id: "UPPER" }], [{ ...codebase, id: "a".repeat(41) }], [{ ...codebase, lens: "unknown" }],
     [{ ...codebase, evidence: Array(17).fill(codebase.evidence[0]) }], [{ ...codebase, extra: true }],
     [{ ...codebase, snapshot: { ...codebase.snapshot, uri: "not allowed" } }],
     [{ ...codebase, snapshot: { label: "a\u0000b", text: "scope" } }], [{ ...codebase, snapshot: { label: "a".repeat(161), text: "scope" } }],
-    [{ ...codebase, snapshot: { label: "target", text: " \r\n " } }], [{ ...comprehension, evidence: [] }],
+    [{ ...codebase, snapshot: { label: "target", text: " \r\n " } }],
+    [missingEvidence], [missingCriteria], [{ ...comprehension, evidence: null }],
     [{ ...comprehension, snapshot: { ...comprehension.snapshot, label: "draft.md" } }],
-    [{ ...comprehension, criteria: { label: "criteria", text: "extra" } }], [{ ...codebase, lens: "custom" }],
+    [{ ...comprehension, criteria: { label: "criteria", text: "extra" } }],
+    [{ ...codebase, criteria: { label: "", text: "" } }],
+    [{ ...codebase, criteria: "not applicable" }],
+    [{ ...codebase, criteria: { label: "criteria", text: "extra" } }],
+    [{ ...codebase, lens: "custom", criteria: null }],
     [{ ...comprehension, evidence: revision.evidence }],
     [codebase, { ...comprehension, snapshot: { label: "snapshot", text: "界".repeat(22_000) } }],
     [alternatives, { ...revision, evidence: [{ ...revisionFinding, text: revisionFinding.text + "界".repeat(22_000) }] }]]) {

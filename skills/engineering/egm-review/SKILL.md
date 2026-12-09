@@ -22,7 +22,7 @@ For `deep` require active native `/plan` in OMP. Open `DEEP-REVIEW.md` relative 
 
 Find level-two `Implementation Plan`, `Detailed Implementation Plan`, `Work Breakdown`, `Implementation Steps`, or `Implementation and verification` headings outside code fences. A unique candidate starts the plan scope, ending before the next level-two heading or at EOF. The spec scope is `lines 1-M` before that start. If multiple candidates exist, stop before dispatch and ask for an exact heading or explicit line range; never pick one implicitly. Without a plan heading, plan-only mode stops, staged and consolidated mark both plan lenses not applicable, and spec checks use the full draft. When a selected section is empty, record its lenses as not applicable without sending them.
 
-For `deep`, apply these heading and selector rules within the allowed prefix defined by `DEEP-REVIEW.md`. Then run only that companion's standalone route. It reports against the supplied bytes without editing the draft or calling `propose`. Give the exact report and snapshot locators and stop.
+For `deep`, apply these heading and selector rules within the allowed prefix defined by `DEEP-REVIEW.md`. Then run only that companion's standalone route. It reports against the supplied bytes without editing the draft. Use the standalone terminal action below.
 
 Prepare the immutable target snapshot and per-lens inputs, then use `egm-protocol`'s `REVIEWERS.md` dispatcher for each requested batch. Only the dispatch gate there authorizes review. If cancelled, pause without consuming a stage or writing a verdict; wait for explicit instruction to reopen the gate.
 
@@ -42,3 +42,7 @@ Prepare the immutable target snapshot and per-lens inputs, then use `egm-protoco
 - `plan`: run stage 5 only and write `review-report.md`. Exclude any `## Resume execution` section from both lens inputs, including evidence.
 
 Follow the shared retry, report, and incomplete-coverage rules. Preserve comprehension's paraphrase even without findings. Give the exact report and reviewed snapshot paths and distinguish not-applicable from failed lenses. Do not edit the target. Offer the human the named next action: start `egm-resolve` with the exact report path. Give a command only if verified for the current host; in OMP, offer `/skill:egm-resolve <report-path>` when verified. Never invoke a user-only phase yourself. A report does not approve or execute a plan.
+
+## Standalone terminal action
+
+When the standalone review ends, including when the human closes an incomplete review, give one final response with the actual completion state and the exact locators of artifacts written. If no report was written, say so. Do not ask to retain, close, or keep the review closed. Do not call `propose` or initiate any further tool call. A later explicit user request is a new turn. Obey native plan-mode rules; if the host still requires a modal after the skill ends, distinguish that host requirement from a review prompt. Do not submit a dummy proposal.

@@ -39,7 +39,7 @@ function validInput(item, allowBlank = false) {
 
 function pairedEvidence(evidence) {
   const targets = new Map();
-  for (const { label, text } of evidence ?? []) {
+  for (const { label, text } of evidence) {
     const match = /^(before|after) (\S(?:.*\S)?) \[(present|empty|absent)\]$/u.exec(label);
     if (!match) return false;
     const [, side, target, state] = match;
@@ -55,7 +55,7 @@ function pairedEvidence(evidence) {
 }
 
 function hasPriorFinding(evidence) {
-  return evidence?.some(({ label, text }) => {
+  return evidence.some(({ label, text }) => {
     const header = /^\*\*([a-z0-9]+(?:-[a-z0-9]+)*-[1-9][0-9]*-[1-9][0-9]*) \| ([A-Za-z]+)\*\*(?:\r?\n|$)/u.exec(text);
     return header?.[1] === label && severities.has(header[2]);
   });
@@ -67,25 +67,25 @@ function validate(input) {
   }
   const ids = new Set();
   for (const job of input.jobs) {
-    if (!fields(job, ["id", "lens", "snapshot"], ["evidence", "criteria"]) ||
+    if (!fields(job, ["id", "lens", "snapshot", "evidence", "criteria"]) ||
         typeof job.id !== "string" || !/^[a-z0-9-]{1,40}$/u.test(job.id) || !lenses.includes(job.lens)) {
-      return "Each job needs a supported lens, an id of 1–40 lowercase letters, digits or hyphens, and a snapshot; only evidence and criteria are optional fields.";
+      return "Each job must have exactly id, lens, snapshot, evidence, and criteria; use a supported lens and an id of 1–40 lowercase letters, digits or hyphens.";
     }
     if (ids.has(job.id)) return "Use a unique id for every review job.";
     ids.add(job.id);
-    const hasEvidence = Object.hasOwn(job, "evidence");
-    const hasCriteria = Object.hasOwn(job, "criteria");
     const changeAcceptance = job.lens === "change-acceptance";
     if (!validInput(job.snapshot) ||
-        (hasEvidence && (!Array.isArray(job.evidence) || job.evidence.length > 16 ||
-          !job.evidence.every((item) => validInput(item, changeAcceptance)))) ||
-        (hasCriteria && !validInput(job.criteria))) {
+        !Array.isArray(job.evidence) || job.evidence.length > 16 ||
+        !job.evidence.every((item) => validInput(item, changeAcceptance))) {
       return "Supply label/text pairs with control-free nonblank labels of up to 160 characters and at most 16 evidence items per job. Text must be nonblank except for change-acceptance evidence.";
     }
-    if (job.lens === "comprehension" && (hasEvidence || hasCriteria || job.snapshot.label !== "snapshot")) {
-      return 'Comprehension requires the label "snapshot" and allows no evidence or criteria.';
+    if (job.lens === "comprehension" &&
+        (job.evidence.length !== 0 || job.criteria !== null || job.snapshot.label !== "snapshot")) {
+      return 'Comprehension requires the label "snapshot", evidence: [], and criteria: null.';
     }
-    if ((job.lens === "custom") !== hasCriteria) return "Supply criteria only for a custom lens; custom requires criteria.";
+    if (job.lens === "custom" ? !validInput(job.criteria) : job.criteria !== null) {
+      return "Custom requires a valid nonblank criteria label/text pair; built-in lenses require criteria: null.";
+    }
     if (changeAcceptance && !pairedEvidence(job.evidence)) {
       return "Change acceptance requires matching before and after evidence for each target: nonempty text for [present], 'File present (0 bytes)' for [empty], or 'File absent' for [absent].";
     }
@@ -130,8 +130,8 @@ function escapeHtml(text) {
 
 function confirmation(model, jobs) {
   const items = jobs.map(({ id, lens, snapshot, evidence, criteria }) => {
-    const labels = [snapshot.label, ...(evidence ?? []).map(({ label }) => label)];
-    if (criteria) labels.push(criteria.label);
+    const labels = [snapshot.label, ...evidence.map(({ label }) => label)];
+    if (criteria !== null) labels.push(criteria.label);
     return `<li>${escapeHtml(`${lens} (${id}): ${labels.join("; ")}`)}</li>`;
   });
   return `<form><p>Reviewer model: ${escapeHtml(`${model.provider}/${model.id}`)}</p><ul>${items.join("")}</ul>
@@ -243,7 +243,7 @@ export function registerGoldfish(pi, complete, hasNativeTransport = () => true) 
     approval: "read",
     parameters: z.object({ jobs: z.array(z.object({
       id: z.string().regex(/^[a-z0-9-]{1,40}$/u), lens: z.enum(lenses), snapshot: item,
-      evidence: z.array(item).max(16).optional(), criteria: item.optional(),
+      evidence: z.array(item).max(16), criteria: item.nullable(),
     }).strict()).min(1).max(6) }).strict(),
     async execute(_id, input, signal, _onUpdate, ctx) {
       const error = validate(input);
@@ -257,7 +257,11 @@ export function registerGoldfish(pi, complete, hasNativeTransport = () => true) 
       if (!ctx.hasUI || ctx.toolContext?.hasUI === false || ctx.agent?.kind !== "main" || typeof ctx.ui?.formDialog !== "function") {
         return unavailable(jobs, noConfirmation);
       }
-      const inputs = jobs.map(({ snapshot, evidence, criteria }) => JSON.stringify({ snapshot, evidence, criteria }));
+      const inputs = jobs.map(({ snapshot, evidence, criteria }) => JSON.stringify({
+        snapshot,
+        ...(evidence.length > 0 && { evidence }),
+        ...(criteria !== null && { criteria }),
+      }));
       let answer;
       try {
         answer = await withDeadline(signal, confirmationMs, (dialogSignal) =>
