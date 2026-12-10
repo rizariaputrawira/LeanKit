@@ -1,5 +1,11 @@
 # leankit
 
+## 1.1.1
+
+### Patch Changes
+
+- [17a071d78447](https://github.com/rizariaputrawira/leankit/commit/17a071d78447e3a34dbde5dd484bed9a0b5881a2) (rizariaputrawira): Start requested Goldfish reviews in interactive OMP without a second confirmation or its 60-second timeout. Native Plan Review approval and per-batch confirmation on other hosts are unchanged.
+
 ## 1.1.0
 
 ### Minor Changes
