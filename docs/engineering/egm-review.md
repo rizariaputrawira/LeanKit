@@ -18,7 +18,7 @@ Install `egm-protocol` alongside this skill and provide a readable, nonempty dra
 | `consolidated` | Independent design and implementation lenses run together for one report. |
 | `spec` | Review the design without implementation checks. |
 | `plan` | Review only the implementation plan, including an EGM `Implementation and verification` section. The execution handoff is not sent. |
-| `deep` | Explicit opt-in. Two separately approved batches compare alternatives and test design, implementation readiness, and repository claims on one frozen revision. The private execution handoff is not sent. |
+| `deep` | Explicit opt-in. Two independent batches compare alternatives and test design, implementation readiness, and repository claims on one frozen revision. In OMP the request covers both batches. The private execution handoff is not sent. |
 
 Each report names a byte-exact full draft snapshot and the exact slice seen by each lens. Local linked evidence is shared only under the protocol's workspace rules. External links need permission and an explicit local copy.
 

@@ -6,7 +6,7 @@
 
 Run `/egm-lite <change>` yourself when a small, bounded task needs a little more scrutiny than an immediate edit. For a larger unsettled design, use [egm-brainstorm](./egm-brainstorm.md) instead. The [top-level README](../../README.md) covers installation and Oh My Pi command syntax. Install `egm-protocol` alongside this skill when selecting skills individually.
 
-The optional reviews use the [Goldfish boundary](./egm-protocol.md#the-goldfish-boundary). Checklist authoring and execution do not require a reviewer.
+The optional reviews use the [Goldfish boundary](./egm-protocol.md#the-goldfish-boundary). In OMP, choosing `review checklist` or `review changes` starts that scoped review without another Goldfish confirmation. Checklist authoring and execution do not require a reviewer.
 
 ## The checklist gate
 

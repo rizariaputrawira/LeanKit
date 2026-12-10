@@ -7,7 +7,6 @@ const lenses = [...Object.keys(rubrics), "custom"];
 const maxReviewBytes = 64 * 1024;
 const maxReportBytes = 16 * 1024;
 const attemptMs = 30_000;
-const confirmationMs = 60_000;
 const findingFields = ["severity", "location", "claim", "evidence", "consequence", "recommendation"];
 const severities = new Set(["Blocker", "Major", "Nit"]);
 const endpoints = {
@@ -15,7 +14,6 @@ const endpoints = {
   openai: ["openai-responses", "https://api.openai.com", "/v1"],
 };
 const noModel = "No authorized reviewer model";
-const noConfirmation = "Reviewer confirmation unavailable";
 const requestFailed = "Reviewer request failed";
 const invalidReport = "Reviewer returned an invalid report";
 const aborted = "Reviewer request aborted";
@@ -123,23 +121,6 @@ function firstPartyFetch(model) {
   };
 }
 
-const htmlEntities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-function escapeHtml(text) {
-  return text.replace(/[&<>"']/gu, (character) => htmlEntities[character]);
-}
-
-function confirmation(model, jobs) {
-  const items = jobs.map(({ id, lens, snapshot, evidence, criteria }) => {
-    const labels = [snapshot.label, ...evidence.map(({ label }) => label)];
-    if (criteria !== null) labels.push(criteria.label);
-    return `<li>${escapeHtml(`${lens} (${id}): ${labels.join("; ")}`)}</li>`;
-  });
-  return `<form><p>Reviewer model: ${escapeHtml(`${model.provider}/${model.id}`)}</p><ul>${items.join("")}</ul>
-<p>The approved texts go to this provider and use its quota separately from the main turn's OMP cost gate. A failed lens can retry once.</p>
-<fieldset><legend>Run Goldfish review?</legend><label><input type="radio" name="dispatch" value="no" checked> No</label>
-<label><input type="radio" name="dispatch" value="yes"> Yes</label></fieldset></form>`;
-}
-
 function toolResult(details, error) {
   return { content: [{ type: "text", text: error ?? JSON.stringify(details) }], details, ...(error && { isError: true }) };
 }
@@ -238,7 +219,7 @@ export function registerGoldfish(pi, complete, hasNativeTransport = () => true) 
   pi.registerTool({
     name: "leankit_goldfish",
     label: "Goldfish review",
-    description: "Review exact approved snapshot text in isolated, tool-free Goldfish lenses. Use only via the leankit protocol dispatcher. Opens the operator consent form before model dispatch.",
+    description: "Review requested snapshot text in isolated, tool-free Goldfish lenses. Use only via the leankit protocol dispatcher.",
     loadMode: "essential",
     approval: "read",
     parameters: z.object({ jobs: z.array(z.object({
@@ -254,22 +235,15 @@ export function registerGoldfish(pi, complete, hasNativeTransport = () => true) 
       if (jobs.some((job) => Buffer.byteLength(JSON.stringify(job)) + 4096 > model.contextWindow)) {
         return unavailable(jobs, "Reviewer model context is too small; choose a narrower scope or fewer evidence files");
       }
-      if (!ctx.hasUI || ctx.toolContext?.hasUI === false || ctx.agent?.kind !== "main" || typeof ctx.ui?.formDialog !== "function") {
-        return unavailable(jobs, noConfirmation);
+      if (!ctx.hasUI || ctx.toolContext?.hasUI === false || ctx.agent?.kind !== "main") {
+        return unavailable(jobs, "Reviewer requires an interactive main OMP session");
       }
+      if (signal?.aborted) return cancelled();
       const inputs = jobs.map(({ snapshot, evidence, criteria }) => JSON.stringify({
         snapshot,
         ...(evidence.length > 0 && { evidence }),
         ...(criteria !== null && { criteria }),
       }));
-      let answer;
-      try {
-        answer = await withDeadline(signal, confirmationMs, (dialogSignal) =>
-          ctx.ui.formDialog(confirmation(model, jobs), { signal: dialogSignal, timeout: confirmationMs }));
-      } catch {
-        return signal?.aborted ? cancelled() : unavailable(jobs, noConfirmation);
-      }
-      if (signal?.aborted || answer?.timedOut || answer?.data?.dispatch !== "yes") return cancelled();
       let apiKey;
       try {
         apiKey = await ctx.modelRegistry.getApiKey(model, ctx.sessionManager.getSessionId(), { signal });

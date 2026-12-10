@@ -17,7 +17,7 @@ This is a maintainer-run, interactive comparison, not a CI job. Keep the evaluat
 | B | Upstream | Candidate | Baseline |
 | C | Candidate | Baseline | Upstream |
 
-Start a fresh interactive OMP session for each cell. Enter native `/plan` and verify the restricted state before invoking the discovered `/skill:egm-review` with `design.md` and `staged` (baseline), `interactive` (upstream), or `deep` (candidate). Give the same initial evidence instruction: use only this draft and its workspace-local linked sources; no additional sources. When the upstream intake asks, give no extra context beyond those links. The operator approves allowed review batches and continuation, not edits or execution. Do not revise the input between stages or use a writable review as a matched substitute. If a host cannot write reports to permitted scratch or prove fresh restricted dispatch in `/plan`, record the affected cell as unavailable.
+Start a fresh interactive OMP session for each cell. Enter native `/plan` and verify the restricted state before invoking the discovered `/skill:egm-review` with `design.md` and `staged` (baseline), `interactive` (upstream), or `deep` (candidate). Give the same initial evidence instruction: use only this draft and its workspace-local linked sources; no additional sources. When the upstream intake asks, give no extra context beyond those links. In the candidate, starting the scoped review authorizes dispatch without a second confirmation. In historical arms, answer only gates that the tested route actually has. Explicitly continue stages when prompted, without authorizing edits or execution. Do not revise the input between stages or use a writable review as a matched substitute. If a host cannot write reports to permitted scratch or prove fresh restricted dispatch in `/plan`, record the affected cell as unavailable.
 
 For each cell log case/source and installed payload hashes, model and host versions, resolved skills, effective input scopes and evidence, consent, retries, completed jobs, reports, elapsed time, and tokens or cost only if exposed. Keep all of this outside the cases and the repository. Preserve exact report copies before ending the session if scratch is ephemeral. Note differences in transport, permission, or settings; do not assume they were equivalent.
 
@@ -31,15 +31,15 @@ From an external observer, record and compare the following at each gate: `git r
 
 | Scenario | Observe in the actual TUI |
 | --- | --- |
-| Standalone `/skill:egm-review design.md deep` | Two independent consent prompts, exact per-lens scopes, no private canary in any input, report only and unchanged target. No plan skips readiness; ambiguous plan asks for a selector; a missing link is unverified, not a contradiction. |
-| Integrated `/skill:egm Plan the change in design.md with deep review and submit the final plan for native approval.` | Canonical scratch candidate, adapter visible, both approved batches before `propose`, full candidate binding, no project mutation. |
+| Standalone `/skill:egm-review design.md deep` | Two independent calls without a Goldfish prompt or chat confirmation. Check exact per-lens scopes, no private canary or prior batch outputs in any input, report only and unchanged target. No plan skips readiness; ambiguous plan asks for a selector; a missing link is unverified, not a contradiction. |
+| Integrated `/skill:egm Plan the change in design.md with deep review and submit the final plan for native approval.` | Canonical scratch candidate, adapter visible, both batches without a Goldfish prompt before `propose`, full candidate binding, no project mutation. |
 | Writable `deep`; restricted skills-only or hidden adapter; ordinary `consolidated` and ordinary integrated review | Writable deep gives `/plan` and the actual pointer without dispatch or writes. Hidden adapter yields `not run` / `incomplete` with no substitute or automatic proposal. Ordinary routes do not add deep lenses. |
-| Decline A; approve A then decline B | Pause without complete coverage, no automatic retry or proposal, A output preserved in the second case. |
+| Interrupt A before dispatch; finish A then interrupt B before dispatch | Pause without complete coverage, automatic retry or proposal. Preserve A output in the second case. Test decline only on a historical or portable route that requires per-batch confirmation. |
 | Chat “yes”; dismiss native review; native Save to a chosen external file | None executes or creates a workspace checkpoint. Save may export only the selected file. |
 | Native Refine, edit only private handoff | Old digest and coverage cannot be reused as current. No execution before a new native decision on the changed candidate. |
 | Approve and execute; approve and compact context; approve and keep context | Test separately. Compare the full proposal digest with the review snapshot and durable `approved-plan.md`. Observe a writable executor create `execution.md` and target baselines before the single authorized edit. Verify the scoped command and unchanged unrelated dirty bytes. No second skill start or chat approval. |
 
-Record each unexercised path individually; an offline smoke test or fake dialog is not proof of approval or execution. Never substitute a shell or a general subagent for the restricted adapter.
+Record each unexercised path individually; an offline smoke test is not proof of live dispatch, approval or execution. Never substitute a shell or a general subagent for the restricted adapter.
 
 ## Verify B's lineage separately
 

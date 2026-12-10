@@ -65,7 +65,7 @@ The example fragment follows your selection of the skill or an explicit request 
 | [egm-lite](./docs/engineering/egm-lite.md) | User | Make a checklist for the small filter change. | Scope and acceptance checklist, optional independent review, and a separate execution decision. |
 | [egm-bootstrap](./docs/engineering/egm-bootstrap.md) | User | Preview contract files for the queue subtree. | A preview, then source-backed contracts on approval without replacing human READMEs by default. |
 | [egm-drift-report](./docs/engineering/egm-drift-report.md) | User | Compare the queue contracts with current code. | A discrepancy and coverage report, without changing code or checked-in contracts. |
-| [egm-protocol](./docs/engineering/egm-protocol.md) | User / Model | No standalone request; loaded by an active Elephant-Goldfish workflow. | Shared artifact, dispatch consent, and reviewer coverage rules. |
+| [egm-protocol](./docs/engineering/egm-protocol.md) | User / Model | No standalone request; loaded by an active Elephant-Goldfish workflow. | Shared artifact, host-specific dispatch, and reviewer coverage rules. |
 
 ## Improve the codebase and agent setup
 

@@ -23,7 +23,7 @@ No. It gives you the brief's exact path and can offer the next command; implemen
 ## It's working if
 
 - The brief preserves the constraints you agreed, and labels unresolved questions instead of guessing.
-- No Goldfish review starts before you confirm readiness.
+- In OMP, starting the skill authorizes review of the frozen hypothesis under the [Goldfish boundary](./egm-protocol.md#the-goldfish-boundary). A re-review still needs your request.
 - The report distinguishes an unavailable reviewer from one that found nothing.
 
 ## Where it fits

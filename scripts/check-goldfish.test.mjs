@@ -3,7 +3,6 @@ import { test } from "node:test";
 import { setImmediate } from "node:timers/promises";
 import { registerGoldfish } from "../extensions/goldfish-review.mjs";
 
-const yes = { data: { dispatch: "yes" } };
 const codex = {
   id: "gpt-test", provider: "openai-codex", api: "openai-codex-responses",
   baseUrl: "https://chatgpt.com/backend-api", contextWindow: 128_000,
@@ -57,9 +56,8 @@ function stopped(report) {
   return { stopReason: "stop", content: [{ type: "text", text: JSON.stringify(report) }] };
 }
 
-function fixture({ complete = () => stopped(codeReport), dialog = () => yes, apiKey = "fixture-key", model = codex, native, overrides } = {}) {
+function fixture({ complete = () => stopped(codeReport), apiKey = "fixture-key", model = codex, native, overrides } = {}) {
   const calls = [];
-  const forms = [];
   const credentials = [];
   const schema = { strict: () => schema, regex: () => schema, max: () => schema, min: () => schema, nullable: () => schema };
   let tool;
@@ -70,35 +68,22 @@ function fixture({ complete = () => stopped(codeReport), dialog = () => yes, api
     approvedPlan: "PARENT_PLAN_CANARY", history: ["PARENT_HISTORY_CANARY"], cwd: "/private/parent-path",
     sessionManager: { getSessionId: () => "parent-session" },
     modelRegistry: { getApiKey: (...args) => { credentials.push(args); return apiKey; } },
-    ui: { formDialog: (...args) => { forms.push(args); return dialog(...args); } },
     ...overrides,
   };
-  return { calls, forms, credentials, run: (jobs, signal) => tool.execute("tool-1", { jobs }, signal, undefined, ctx), tool, ctx };
+  return { calls, credentials, run: (jobs, signal) => tool.execute("tool-1", { jobs }, signal, undefined, ctx) };
 }
 
-function assertNoDispatch(run, { forms = 0, credentials = 0 } = {}) {
-  assert.equal(run.forms.length, forms);
-  assert.equal(run.credentials.length, credentials);
+function assertNoDispatch(run) {
+  assert.equal(run.credentials.length, 0);
   assert.equal(run.calls.length, 0);
 }
 
-test("explicit Yes sends two independent, bounded requests and returns ordered findings", async () => {
-  const consent = Promise.withResolvers();
+test("interactive main session without a dialog API starts independent requests and returns ordered findings", async () => {
   const pendingSpec = Promise.withResolvers();
   const run = fixture({
-    dialog: () => consent.promise,
     complete: (_model, context) => context.messages[0].content.includes("SPEC_CANARY") ? pendingSpec.promise : stopped(codeReport),
   });
   const result = run.run([comprehension, codebase]);
-  await setImmediate();
-  assertNoDispatch(run, { forms: 1 });
-  assert.match(run.forms[0][0], /Run Goldfish review\?/);
-  assert.match(run.forms[0][0], /openai-codex\/gpt-test/);
-  assert.match(run.forms[0][0], /value="no" checked/);
-  assert.match(run.forms[0][0], /tree &lt;approved&gt;/);
-  assert.doesNotMatch(run.forms[0][0], /SPEC_CANARY|EVIDENCE_CANARY/);
-  assert.equal(run.forms[0][1].timeout, 60_000);
-  consent.resolve(yes);
   await setImmediate();
   assert.equal(run.calls.length, 2, "codebase starts before the first lens completes");
   assert.equal(run.credentials.length, 1);
@@ -137,50 +122,28 @@ test("explicit Yes sends two independent, bounded requests and returns ordered f
   ] });
 });
 
-test("standalone Batch A asks once and shares only approved items on Yes, none on No", async () => {
+test("standalone Batch A shares only its three scoped inputs", async () => {
   const zoomOut = { id: "overview", lens: "zoom-out", snapshot: alternatives.snapshot, evidence: [], criteria: null };
-  const jobs = [zoomOut, alternatives, comprehension];
-  for (const dispatch of ["yes", "no"]) {
-    const consent = Promise.withResolvers();
-    const run = fixture({
-      dialog: () => consent.promise,
-      complete: (_model, { messages: [{ content }] }) =>
-        stopped(JSON.parse(content).snapshot.label === "snapshot" ? specReport : codeReport),
-    });
-    const pending = run.run(jobs);
-    await setImmediate();
-    assertNoDispatch(run, { forms: 1 });
-    const [[form]] = run.forms;
-    assert.match(form, /Run Goldfish review\?/);
-    assert.match(form, /zoom-out \(overview\): draft\.md, lines 5-6<\/li>/);
-    assert.match(form, /alternatives \(option\): draft\.md, lines 5-6; approved constraints<\/li>/);
-    assert.match(form, /comprehension \(fresh\): snapshot<\/li>/);
-    consent.resolve({ data: { dispatch } });
-    const { details } = await pending;
-    if (dispatch === "no") {
-      assert.equal(details.status, "cancelled");
-      assertNoDispatch(run, { forms: 1 });
-      continue;
-    }
-    assert.equal(run.forms.length, 1);
-    assert.equal(run.credentials.length, 1);
-    assert.deepEqual(details.results.map(({ id, status }) => [id, status]), [
-      ["overview", "completed"], ["option", "completed"], ["fresh", "completed"],
-    ]);
-    assert.equal(new Set(run.calls.map(([, , options]) => options.sessionId)).size, 3);
-    assert.deepEqual(run.calls.map(([, { messages }]) => messages.map(({ role, content }) => [role, JSON.parse(content)])), [
-      [["user", { snapshot: zoomOut.snapshot }]],
-      [["user", { snapshot: alternatives.snapshot, evidence: alternatives.evidence }]],
-      [["user", { snapshot: comprehension.snapshot }]],
-    ]);
-  }
+  const run = fixture({
+    complete: (_model, { messages: [{ content }] }) =>
+      stopped(JSON.parse(content).snapshot.label === "snapshot" ? specReport : codeReport),
+  });
+  const { details } = await run.run([zoomOut, alternatives, comprehension]);
+  assert.equal(run.credentials.length, 1);
+  assert.deepEqual(details.results.map(({ id, status }) => [id, status]), [
+    ["overview", "completed"], ["option", "completed"], ["fresh", "completed"],
+  ]);
+  assert.equal(new Set(run.calls.map(([, , options]) => options.sessionId)).size, 3);
+  assert.deepEqual(run.calls.map(([, { messages }]) => messages.map(({ role, content }) => [role, JSON.parse(content)])), [
+    [["user", { snapshot: zoomOut.snapshot }]],
+    [["user", { snapshot: alternatives.snapshot, evidence: alternatives.evidence }]],
+    [["user", { snapshot: comprehension.snapshot }]],
+  ]);
 });
 
-test("deep lens evidence reaches only its intended fresh reviewer after consent", async () => {
-  const consent = Promise.withResolvers();
+test("deep lens evidence reaches only its intended fresh reviewer", async () => {
   const pendingAlternative = Promise.withResolvers();
   const run = fixture({
-    dialog: () => consent.promise,
     complete: (_model, context) => {
       const { snapshot, evidence } = JSON.parse(context.messages[0].content);
       if (evidence?.[0].label === "approved constraints") return pendingAlternative.promise;
@@ -189,13 +152,6 @@ test("deep lens evidence reaches only its intended fresh reviewer after consent"
   });
   const jobs = [alternatives, revision, comprehension];
   const result = run.run(jobs);
-  await setImmediate();
-  assertNoDispatch(run, { forms: 1 });
-  assert.match(run.forms[0][0], /\balternatives\b/);
-  assert.match(run.forms[0][0], /\brevision-check\b/);
-  assert.match(run.forms[0][0], /\bstructure-style-1-2\b/);
-  assert.doesNotMatch(run.forms[0][0], /CONSTRAINT_CANARY|PRIOR_FINDING_CANARY/);
-  consent.resolve(yes);
   await setImmediate();
   assert.equal(run.calls.length, 3, "later lenses start before the first lens completes");
   const sessions = new Set();
@@ -220,7 +176,7 @@ test("deep lens evidence reaches only its intended fresh reviewer after consent"
   ] });
 });
 
-test("revision check rejects missing or malformed prior findings before consent", async () => {
+test("revision check rejects missing or malformed prior findings before looking up credentials", async () => {
   const result = "Revision check requires a selected prior finding block labeled with its finding ID.";
   for (const evidence of [
     [],
@@ -247,30 +203,17 @@ test("revision check also accepts LF finding blocks without source evidence", as
   assert.deepEqual(JSON.parse(run.calls[0][1].messages[0].content), { snapshot: revision.snapshot, evidence });
 });
 
-test("decline, dismiss and positive timeout never fetch credentials or dispatch", async () => {
-  for (const answer of [{ data: { dispatch: "no" } }, undefined, { ...yes, timedOut: true }]) {
-    for (const jobs of [[codebase], [alternatives, revision, comprehension]]) {
-      const run = fixture({ dialog: () => answer });
-      assert.deepEqual((await run.run(jobs)).details, { status: "cancelled", results: [] });
-      assertNoDispatch(run, { forms: 1 });
-    }
-  }
-});
-
-test("headless, nested and missing/failed form capability never dispatch", async () => {
-  for (const overrides of [{ hasUI: false }, { toolContext: { hasUI: false } }, { agent: { kind: "sub" } }, { ui: {} }]) {
+test("headless tool or session and nested agents never dispatch", async () => {
+  for (const overrides of [{ hasUI: false }, { toolContext: { hasUI: false } }, { agent: { kind: "sub" } }]) {
     const run = fixture({ overrides });
     assert.deepEqual((await run.run([codebase])).details, { status: "unavailable", results: [
-      { id: "source", lens: "codebase", status: "not run", reason: "Reviewer confirmation unavailable" },
+      { id: "source", lens: "codebase", status: "not run", reason: "Reviewer requires an interactive main OMP session" },
     ] });
     assertNoDispatch(run);
   }
-  const run = fixture({ dialog: () => { throw new Error("private UI detail"); } });
-  assert.match((await run.run([codebase])).content[0].text, /Reviewer confirmation unavailable/);
-  assertNoDispatch(run, { forms: 1 });
 });
 
-test("wrong provider/API, gateway, endpoints and context size never reach approval", async () => {
+test("wrong provider/API, gateway, endpoints and context size block credential lookup and dispatch", async () => {
   for (const model of [null, { ...codex, provider: "other" }, { ...openai, api: "openai-completions" },
     { ...openai, transport: "pi-native" }, { ...codex, contextWindow: 4096 }, ...[
       undefined, "https://proxy.example/backend-api", "http://chatgpt.com/backend-api", "https://chatgpt.com/backend-api-test",
@@ -314,7 +257,7 @@ test("missing or failed authorization returns a fixed reason without a request",
   }
 });
 
-test("invalid job shapes and oversized UTF-8 batches fail before consent", async () => {
+test("invalid job shapes and oversized UTF-8 batches fail before credential lookup", async () => {
   const { evidence: _evidence, ...missingEvidence } = comprehension;
   const { criteria: _criteria, ...missingCriteria } = codebase;
   for (const jobs of [[], [...Array(7)].map((_, i) => ({ ...codebase, id: `item-${i}` })), [codebase, codebase],
@@ -350,7 +293,7 @@ test("Lite dispatch conveys changed before/after bytes and absent/empty states t
   assert.deepEqual(result.details.results, [{ id: "change", lens: "change-acceptance", status: "completed", findings: [] }]);
 });
 
-test("Lite preserves whitespace-only file bytes after explicit Yes and sends nothing on No", async () => {
+test("Lite preserves whitespace-only file bytes", async () => {
   const whitespace = {
     ...change,
     evidence: [
@@ -358,18 +301,13 @@ test("Lite preserves whitespace-only file bytes after explicit Yes and sends not
       { label: "after value.txt [present]", text: " \t\r\n" },
     ],
   };
-  const approved = fixture({ complete: () => stopped({ findings: [] }) });
-  const result = await approved.run([whitespace]);
-  assert.equal(approved.forms.length, 1);
-  assert.equal(approved.calls.length, 1);
+  const run = fixture({ complete: () => stopped({ findings: [] }) });
+  const result = await run.run([whitespace]);
+  assert.equal(run.calls.length, 1);
   assert.equal(result.details.results[0].status, "completed");
-  assert.deepEqual(JSON.parse(approved.calls[0][1].messages[0].content), {
+  assert.deepEqual(JSON.parse(run.calls[0][1].messages[0].content), {
     snapshot: whitespace.snapshot, evidence: whitespace.evidence,
   });
-
-  const declined = fixture({ dialog: () => ({ data: { dispatch: "no" } }) });
-  assert.equal((await declined.run([whitespace])).details.status, "cancelled");
-  assertNoDispatch(declined, { forms: 1 });
 });
 
 test("only change-acceptance file contents may be whitespace-only", async () => {
@@ -443,37 +381,38 @@ test("attempt deadline retries only the timed-out lens, even if completion never
   assert.notEqual(run.calls[0][2].sessionId, run.calls[2][2].sessionId);
 });
 
-test("form deadline cancels an unresponsive dialog and late Yes cannot dispatch", async (t) => {
-  t.mock.timers.enable({ apis: ["setTimeout"] });
-  const consent = Promise.withResolvers();
-  const run = fixture({ dialog: () => consent.promise });
-  const result = run.run([codebase]);
-  await setImmediate();
-  t.mock.timers.tick(60_000);
-  assert.deepEqual((await result).details, { status: "cancelled", results: [] });
-  consent.resolve(yes);
-  await setImmediate();
-  assertNoDispatch(run, { forms: 1 });
+test("an already-aborted batch never looks up credentials or dispatches", async () => {
+  const controller = new AbortController();
+  controller.abort();
+  const run = fixture();
+  assert.deepEqual((await run.run([codebase], controller.signal)).details, { status: "cancelled", results: [] });
+  assertNoDispatch(run);
 });
 
-test("aborting the form or a running batch never retries or authorizes a late Yes", async () => {
-  for (const phase of ["form", "review"]) {
-    const controller = new AbortController();
-    const pending = Promise.withResolvers();
-    const run = fixture(phase === "form" ? { dialog: () => pending.promise } : { complete: () => pending.promise });
-    const result = run.run([codebase], controller.signal);
-    await setImmediate();
-    controller.abort();
-    const { details } = await result;
-    if (phase === "form") {
-      assert.deepEqual(details, { status: "cancelled", results: [] });
-      pending.resolve(yes);
-      assertNoDispatch(run, { forms: 1 });
-    } else {
-      assert.equal(details.results[0].reason, "Reviewer request aborted");
-      assert.equal(run.calls.length, 1);
-    }
-  }
+test("aborting a pending credential lookup prevents dispatch even when the lookup resolves", async () => {
+  const controller = new AbortController();
+  const pendingKey = Promise.withResolvers();
+  const run = fixture({ apiKey: pendingKey.promise });
+  const result = run.run([codebase], controller.signal);
+  assert.equal(run.credentials.length, 1);
+  assert.equal(run.credentials[0][2].signal, controller.signal);
+  controller.abort();
+  pendingKey.resolve("fixture-key");
+  assert.deepEqual((await result).details, { status: "cancelled", results: [] });
+  assert.equal(run.calls.length, 0);
+});
+
+test("aborting an in-flight review does not retry", async () => {
+  const controller = new AbortController();
+  const run = fixture({ complete: () => new Promise(() => {}) });
+  const result = run.run([codebase], controller.signal);
+  await setImmediate();
+  assert.equal(run.calls.length, 1);
+  controller.abort();
+  assert.deepEqual((await result).details, { status: "finished", results: [
+    { id: "source", lens: "codebase", status: "not run", reason: "Reviewer request aborted" },
+  ] });
+  assert.equal(run.calls.length, 1);
 });
 
 test("provider failure retries once without leaking transport or credential diagnostics", async () => {

@@ -8,7 +8,7 @@ You invoke `/egm-review-loop` yourself when you want a bounded review with selec
 
 ## Prerequisites
 
-Install `egm-protocol` alongside this skill and provide a readable, nonempty target. Each batch uses the [Goldfish boundary](./egm-protocol.md#the-goldfish-boundary); a request to continue is not dispatch consent.
+Install `egm-protocol` alongside this skill and provide a readable, nonempty target. In OMP, starting the loop or explicitly continuing authorizes the scoped round. Other hosts still require separate confirmation of each batch under the [Goldfish boundary](./egm-protocol.md#the-goldfish-boundary).
 
 ## The sharpening loop
 

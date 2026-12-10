@@ -20,7 +20,7 @@ Create `lite-checklist.md` using the shared artifact location and naming rules. 
 
 ## Optional checklist review
 
-On `review checklist`, freeze the checklist and prepare a full-file `readiness` job through `egm-protocol`'s `REVIEWERS.md`. Use its dispatch gate and status rules. If cancelled, pause at the optional review gate until explicitly reopened or the human chooses a different checklist action. Otherwise present the shared report with status, findings and exact paths, then stop for the user's next instruction. Revise the checklist only as requested.
+On explicit `review checklist`, freeze the checklist and prepare a full-file `readiness` job under `egm-protocol`'s `REVIEWERS.md` host dispatch policy. If interrupted before dispatch, pause until the human explicitly resumes and the prepared revision is rechecked, or the human chooses a different checklist action. Otherwise present the shared report with status, findings and exact paths, then stop for the user's next instruction. Revise the checklist only as requested.
 
 ## Execution
 
@@ -32,6 +32,6 @@ Execute only approved targets and run only scoped checks. If the user requested 
 
 ## Optional change review
 
-On explicit `review changes`, require the frozen checklist and complete before/after coverage of the approved targets. If any baseline or after state cannot be established, do not dispatch. Make explicit review-time copies of both sides under `REVIEWERS.md` and use its dispatcher with the `change-acceptance` lens. Send only the frozen checklist as the full-file snapshot and two evidence items per target, labeled `before <relative-path> [present|empty|absent]` and `after <relative-path> [present|empty|absent]` with the actual state. For nonempty present files use exact text; for `empty` use `File present (0 bytes)`, for `absent` use `File absent`. Existing edits in the baseline are not task changes. On cancellation pause without a verdict; otherwise write a `Resolution: review only` report, even if incomplete. Review never authorizes follow-up changes.
+On explicit `review changes`, require the frozen checklist and complete before/after coverage of the approved targets. If any baseline or after state cannot be established, do not dispatch. Make explicit review-time copies of both sides and dispatch the `change-acceptance` lens under `REVIEWERS.md`'s host policy. Send only the frozen checklist as the full-file snapshot and two evidence items per target, labeled `before <relative-path> [present|empty|absent]` and `after <relative-path> [present|empty|absent]` with the actual state. For nonempty present files use exact text; for `empty` use `File present (0 bytes)`, for `absent` use `File absent`. Existing edits in the baseline are not task changes. On interruption before dispatch pause without a verdict; resume only on explicit instruction after rechecking the prepared revision and evidence. Otherwise write a `Resolution: review only` report, even if incomplete. Review never authorizes follow-up changes.
 
 For a standalone diff bug hunt, recommend native `/review` in OMP or the host's bug-review flow. For a fixed-point Standards and Spec audit, ask the human to run `code-review` using the host's skill command. Neither is an automatic gate.

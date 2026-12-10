@@ -24,7 +24,7 @@ Find level-two `Implementation Plan`, `Detailed Implementation Plan`, `Work Brea
 
 For `deep`, apply these heading and selector rules within the allowed prefix defined by `DEEP-REVIEW.md`. Then run only that companion's standalone route. It reports against the supplied bytes without editing the draft. Use the standalone terminal action below.
 
-Prepare the immutable target snapshot and per-lens inputs, then use `egm-protocol`'s `REVIEWERS.md` dispatcher for each requested batch. Only the dispatch gate there authorizes review. If cancelled, pause without consuming a stage or writing a verdict; wait for explicit instruction to reopen the gate.
+Prepare the immutable target snapshot and per-lens inputs, then dispatch each requested batch under `egm-protocol`'s `REVIEWERS.md` host policy. An interruption before dispatch pauses without consuming a stage or writing a verdict. Resume only on explicit instruction after rechecking the prepared revision.
 
 ## Pipeline
 
