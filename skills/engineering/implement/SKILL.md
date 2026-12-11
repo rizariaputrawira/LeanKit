@@ -22,6 +22,8 @@ Load `tdd` where possible, at pre-agreed seams.
 
 Run checks scoped to the approved changes and their affected callers.
 
+For web UI changes, run the project's relevant browser tests when available and exercise the changed flow in a running browser. In OMP, run `playwright-cli` directly through `bash` when available; it needs no MCP server. Use a named session, check the expected UI state after the interaction, capture screenshots when appearance matters, and close that session. If the CLI is unavailable, use another available browser route. If none can run the flow, report what remains unverified.
+
 Then load `code-review`, passing the starting commit, the explicit design or spec pointer when supplied (or the resolved ticket and its spec), the task target list, and pre-edit and current evidence so its two axes review only this task's changes. Report any inseparable overlap or incomplete review.
 
 Leave all changes uncommitted by default, including during OMP Plan Review execution. In Oh My Pi, tell the user they can run native `/commit` for a selective commit. Elsewhere, commit only if explicitly requested, and include only verified task changes. Never stage unrelated or inseparable user edits; report them instead.

@@ -21,6 +21,8 @@ The question picks the branch, and the branches produce different artifacts:
 
 Both keep state in memory, start with no setup, and show you the full state after every step. The moment you find yourself hardening one (adding a test, wiring the real database, generalising for a case you might want later), you have stopped prototyping.
 
+Before handing over UI variants, the agent can exercise the switcher in a real browser and capture screenshots for comparison. In OMP it can run [Playwright CLI](https://playwright.dev/docs/getting-started-cli) directly through `bash`, without MCP. That checks what renders and how it responds; you still judge which variant works best.
+
 ## The prototype is a primary source
 
 Keep the **answer** (verdict and question) beside an exact locator for the runnable evidence in the agreed prototype workspace. Use a `prototype/<name>` branch only when a commit is explicitly authorized. A tracker update also requires separate authorization and a reachable tracker. The answer can inform later implementation without promoting prototype code.

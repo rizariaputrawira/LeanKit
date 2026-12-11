@@ -32,6 +32,8 @@ For a referenced ticket, open or unknown blockers stop the run before edits; the
 
 A run records the starting commit and target contents before editing, applies [tdd](./tdd.md) at agreed seams, and runs checks scoped to the changes and affected callers. It passes the base, explicit spec when supplied, and before/after evidence to [code-review](./code-review.md).
 
+For web UI changes, scoped verification includes exercising the changed flow in a browser. OMP can run [Playwright CLI](https://playwright.dev/docs/getting-started-cli) directly through its shell without MCP, so it can check the resulting UI state and capture screenshots for visual review.
+
 Existing staged, unstaged, and untracked work stays yours. If overlapping changes cannot be separated, the agent reports that limitation instead of staging them or claiming they belong to the task. On OMP, use native `/commit` when you want a selective commit. On other hosts, request a commit explicitly; only verified task changes may be included.
 
 ## Pre-agreed seams
