@@ -12,7 +12,12 @@ Install `egm-protocol` alongside this skill and provide a readable, nonempty tar
 
 ## The sharpening loop
 
-Each round records a new full snapshot, per-lens scope and append-only decisions in the selected run's `review-loop.md`. To resume, pass the exact run pointer. A clean round requires complete coverage and no open Blocker or Major, including earlier ones not repeated. The loop stops after two successive clean rounds, at your request, or after five rounds. If a fix would undo an earlier agreed fix, you decide what happens next.
+Each round records a new full snapshot, per-lens scope and append-only decisions in `review-loop.md`. The default document and plan reviews both include a separate prose lens. To resume, pass the exact report; resuming does not approve a new round.
+
+Two consecutive rounds with complete coverage and no open Blocker or Major stop the loop. Earlier material findings stay open even if a later reviewer omits them.
+
+- Before round five, explicitly choose whether to continue or finish.
+- Starting at round five, or when a proposed fix would undo an agreed edit, choose whether to finish, run one more round, or return to drafting. The conflicting edit stays unapplied and open.
 
 ## Common questions
 
@@ -22,7 +27,7 @@ The old snapshot is stale. The agent requests a fresh review instead of applying
 
 **Can I recheck a selected finding after a revision?**
 
-Start [deep `egm-review`](./egm-review.md#review-modes) yourself with the target, prior report and finding IDs. The loop does not dispatch the deep `alternatives` or `revision-check` lenses or switch modes for you.
+Start [deep `egm-review`](./egm-review.md#review-modes) yourself with the target, prior report and finding IDs. The loop does not switch modes for you. The alternatives and revision lenses that depend on preset stages or deep review are not configurable loop lenses.
 
 **Can I bring my own rubric?**
 

@@ -10,11 +10,7 @@ Run only from the explicit deep branch of `egm` or `egm-review`. Read the instal
 
 ## Prepare evidence per claim
 
-From the allowed text, list checkable claims about existing commands, interfaces, behavior, and reuse. For each, inspect the smallest directly supporting workspace source that can confirm or contradict it. For `npm run build`, follow the manifest entry to the actual script and any relevant configuration; a mention in the draft is not proof. Resolve links under the reviewer rules. For a `local://` authoring copy, use the exact workspace base identified by the author for its relative links; if it is unknown or ambiguous, ask rather than guessing the base.
-
-Prepare exact copies, labels, locators, and digests using the shared evidence contract. Give `codebase` evidence for the claims it can check and `alternatives` only evidence for the relevant constraints or reuse. Share sources with other lenses only when they directly support that lens's scope. Comprehension gets none. Exclude author history, private handoffs, credentials, and unrelated sources. Present inputs under the shared dispatch policy; if evidence cannot fit, ask for narrower scope or fewer evidence files rather than trimming, paraphrasing or silently dropping it.
-
-Record the affected claim and reason for every missing, unavailable or declined source as unverified, not contradicted. With no checkable existing-repository claim, mark `codebase` not applicable. With claims but no checkable evidence, mark it `not run` and coverage incomplete. If some claims can be checked, preserve the resulting work and report any remaining repository coverage gap separately.
+Use [Inspect local sources per claim](./REVIEWERS.md#inspect-local-sources-per-claim) on the allowed text. Give `codebase` evidence for the claims it can check across both design and implementation, and give `alternatives` only relevant constraints or reuse evidence. Share other directly supporting sources according to the lens scopes below. Apply the shared unverified-claim and coverage rules before checking the proposal predicate.
 
 ## Prepare a targeted revision check
 

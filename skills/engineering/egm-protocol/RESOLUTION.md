@@ -10,16 +10,31 @@ The Elephant evaluates findings in the parent context. This procedure can run wi
 2. Before proposing decisions, verify `Resolution: document`, target and snapshot locators, full `Revision` digest, and exact scope and evidence metadata for the affected lens attributions. Hash the full snapshot and current target by [ARTIFACTS.md](./ARTIFACTS.md); both must equal the recorded revision. Re-resolve each affected scope on the snapshot and current target; both must match its recorded selector and range. Never infer missing scope from legacy reports or apply old line numbers blindly.
 3. Stop without edits if the target is unreadable, either hash differs, or an affected scope is missing or ambiguous. A change outside a scoped lens still makes its report stale. If the exact evidence needed for a contest is missing or no longer matches the recorded copy digest, it cannot support a contest or an edit; escalate the missing basis.
 
+For a recorded prefix-scoped finding, re-resolve the same EOF-or-handoff boundary under the artifact scope rules before resolving the job selector. Keep each proposed replacement within its verified slice; never include private handoff bytes in a replacement.
+
 ## Classify and propose
 
 For each finding choose exactly one:
 
 - **PROPOSE FIX**: Valid issue. Show the exact replacement or deletion and location, not merely a promise to fix it.
-- **CONTEST**: The claim is contradicted by evidence the reviewer could actually read. Cite its document or permitted source anchor and explain the contradiction. Author intent alone is not evidence. Never contest a demonstrated comprehension gap just because the author knows the answer.
+- **CONTEST**: The claim is contradicted by evidence the reviewer could actually read. Cite its document or permitted source anchor and explain the contradiction. Author intent alone is not evidence. A demonstrated comprehension gap is not contestable. A contest appends a decision; it never changes the finding or its severity.
 - **ESCALATE**: A decision, missing human information, or evidence unavailable to that reviewer is needed. State the question and its effect.
 - **DECLINE**: A Nit the human may leave unchanged; preserve the finding and reason. Blockers and Majors cannot be declined under this category.
 
-Present escalations and the exact proposed edits with their IDs. Offer the human the choice to apply selected IDs, apply all proposed fixes, or leave unchanged. Discussion or a request to continue is not edit consent. Use explicit replies or non-timed-out interactive forms. If selected edits overlap, show one combined replacement and ask for explicit approval of it instead of applying an unapproved merge.
+### Offer resolution controls
+
+After verification and classification, show the findings and their IDs, exact proposed edits, contest evidence, and escalation questions. For overlapping edits, show one exact combined replacement with all affected IDs and require separate explicit approval of that replacement before applying it. Never include an unapproved merge in apply-all. In an active loop, run its churn check before offering authorization for any replacement, including changes proposed during this interaction.
+
+Use one OMP `ask` single-choice form when interactive forms are available; otherwise offer the same choices in chat. Default to **Leave unchanged**. Timeout or cancellation does not authorize a write.
+
+| Choice | Action |
+| --- | --- |
+| **Apply all proposed fixes** | Offer only when there are exact, non-overlapping `PROPOSE FIX` replacements ready to apply. An explicit selection approves only those shown replacements, never a contest or escalation. |
+| **Walk through findings** | Work through one ID at a time. Show the exact edit and require explicit approval before including it in the authorized set. |
+| **Comment by finding ID** | Use a native `ask` textarea (or chat reply without forms). Require one clear finding ID per comment, reject unknown or ambiguous IDs, and keep comments as feedback, not approval or report metadata. Reclassify or revise affected proposals as warranted; show the revised exact replacements and obtain affirmative approval before applying them. |
+| **Leave unchanged** | Make no target edit. Leave unsettled IDs open, not accepted risk. |
+
+Ad-hoc questions suspend triage. Answer within existing permissions and return to the same unresolved IDs. Neither a question, a comment nor a request to continue authorizes an edit or dispatch. Collect approval before writing so all approved replacements can be checked against the same reviewed bytes.
 
 ## Apply and record
 

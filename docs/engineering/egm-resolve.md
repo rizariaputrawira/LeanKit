@@ -8,7 +8,12 @@ Run `/egm-resolve <report>` yourself after [egm-review](./egm-review.md) or [egm
 
 ## Finding decisions
 
-A finding can be proposed for a fix, contested with evidence available to its reviewer, escalated for your decision, or declined if it is a Nit. A comprehension gap cannot be contested just because the author knows the missing answer. Decisions append to the selected report revision without changing its original findings.
+A finding can be proposed for a fix, contested with evidence available to its reviewer, escalated for your decision, or declined if it is a Nit. A demonstrated comprehension gap cannot be contested. Decisions append to the selected report revision without changing its original findings or their severity.
+
+- **Apply all proposed fixes** approves the exact replacements shown, not contests or escalations.
+- **Walk through findings** lets you decide one ID at a time.
+- **Comment by finding ID** lets you correct or question a proposal before approving an exact edit. A comment is not permission to write.
+- **Leave unchanged** leaves pending edits unapplied.
 
 ## Common questions
 

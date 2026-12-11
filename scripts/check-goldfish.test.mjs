@@ -48,6 +48,13 @@ const revision = {
   criteria: null,
 };
 const revisionFinding = revision.evidence[0];
+const stageOneBaseline = { label: "stage-1-baseline", text: " \r\nSTAGE_ONE_BASELINE_CANARY: Validate offline.\r\n" };
+const revisionZoomOut = {
+  id: "s4-revision-zoom-out", lens: "revision-zoom-out",
+  snapshot: { label: "draft.md, lines 1-6", text: "REVISED_DRAFT_CANARY: Cache results in a service.\n" },
+  evidence: [stageOneBaseline], criteria: null,
+};
+const planStyle = { id: "s5-style", lens: "style", snapshot: codebase.snapshot, evidence: [], criteria: null };
 const paraphrase = "Requests larger than an unspecified size are rejected.";
 const specReport = { paraphrase, findings: [missingLimit] };
 const codeReport = { findings: [missingHandler] };
@@ -139,6 +146,38 @@ test("standalone Batch A shares only its three scoped inputs", async () => {
     [["user", { snapshot: alternatives.snapshot, evidence: alternatives.evidence }]],
     [["user", { snapshot: comprehension.snapshot }]],
   ]);
+});
+
+test("revision zoom-out, plan style and codebase receive only their own exact inputs", async () => {
+  const run = fixture();
+  const { details } = await run.run([revisionZoomOut, planStyle, codebase]);
+  assert.deepEqual(details.results.map(({ id, status }) => [id, status]), [
+    ["s4-revision-zoom-out", "completed"], ["s5-style", "completed"], ["source", "completed"],
+  ]);
+  assert.deepEqual(run.calls.map(([, { messages }]) => messages.map(({ role, content }) => [role, JSON.parse(content)])), [
+    [["user", { snapshot: revisionZoomOut.snapshot, evidence: [stageOneBaseline] }]],
+    [["user", { snapshot: planStyle.snapshot }]],
+    [["user", { snapshot: codebase.snapshot, evidence: codebase.evidence }]],
+  ]);
+  for (const [, { systemPrompt }] of run.calls) {
+    assert.doesNotMatch(systemPrompt, /STAGE_ONE_BASELINE_CANARY|PLAN_SLICE_CANARY|REVISED_DRAFT_CANARY|EVIDENCE_CANARY/);
+  }
+});
+
+test("invalid revision baseline or style evidence blocks the whole batch before authorization", async () => {
+  const baselineError = "Revision zoom-out requires exactly one evidence item labeled stage-1-baseline.";
+  for (const [invalid, reason] of [
+    [{ ...revisionZoomOut, evidence: [] }, baselineError],
+    [{ ...revisionZoomOut, evidence: [{ ...stageOneBaseline, label: "prior-revision" }] }, baselineError],
+    [{ ...revisionZoomOut, evidence: [stageOneBaseline, revisionFinding] }, baselineError],
+    [{ ...planStyle, evidence: codebase.evidence }, "Style does not accept evidence."],
+  ]) {
+    const run = fixture();
+    const response = await run.run([codebase, invalid]);
+    assert.equal(response.isError, true);
+    assert.equal(response.content[0].text, reason);
+    assertNoDispatch(run);
+  }
 });
 
 test("deep lens evidence reaches only its intended fresh reviewer", async () => {

@@ -84,6 +84,13 @@ function validate(input) {
     if (job.lens === "custom" ? !validInput(job.criteria) : job.criteria !== null) {
       return "Custom requires a valid nonblank criteria label/text pair; built-in lenses require criteria: null.";
     }
+    if (job.lens === "revision-zoom-out" &&
+        (job.evidence.length !== 1 || job.evidence[0].label !== "stage-1-baseline")) {
+      return "Revision zoom-out requires exactly one evidence item labeled stage-1-baseline.";
+    }
+    if (job.lens === "style" && job.evidence.length !== 0) {
+      return "Style does not accept evidence.";
+    }
     if (changeAcceptance && !pairedEvidence(job.evidence)) {
       return "Change acceptance requires matching before and after evidence for each target: nonempty text for [present], 'File present (0 bytes)' for [empty], or 'File absent' for [absent].";
     }

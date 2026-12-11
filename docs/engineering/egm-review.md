@@ -14,13 +14,13 @@ Install `egm-protocol` alongside this skill and provide a readable, nonempty dra
 
 | Mode | What happens |
 | --- | --- |
-| `staged` | Default. Review progresses through checkpoints only when you say so. |
-| `consolidated` | Independent design and implementation lenses run together for one report. |
+| `staged` | Default. Five stages: architecture and alternatives, comprehension, spec, revision comparison, and plan. A strategic Blocker or major comprehension gap pauses progression until a revised draft is rechecked. |
+| `consolidated` | Two independent batches on one revision, with one report and no revision comparison. In OMP you get two dispatch notices, not two approval prompts. |
 | `spec` | Review the design without implementation checks. |
-| `plan` | Review only the implementation plan, including an EGM `Implementation and verification` section. The execution handoff is not sent. |
-| `deep` | Explicit opt-in. Two independent batches compare alternatives and test design, implementation readiness, and repository claims on one frozen revision. In OMP the request covers both batches. The private execution handoff is not sent. |
+| `plan` | Review plan readiness, repository fit and prose, including an EGM `Implementation and verification` section. |
+| `deep` | Explicit opt-in. Two independent batches compare alternatives and test design, implementation readiness, and repository claims on one frozen revision. |
 
-Each report names a byte-exact full draft snapshot and the exact slice seen by each lens. Local linked evidence is shared only under the protocol's workspace rules. External links need permission and an explicit local copy.
+Every mode keeps a byte-exact full draft snapshot for the report but excludes `## Resume execution` and everything after it from reviewer inputs. An edit to that handoff still makes a report stale. For the staged revision comparison, a handoff-only edit does not trigger another review: the allowed text has not changed.
 
 In OMP, enter native `/plan` and start `/skill:egm-review design.md deep`. The reviewer leaves `design.md` unchanged, writes a report in session scratch, and does not submit a plan for approval.
 
@@ -36,7 +36,7 @@ No. You decide what to change and whether to hand off the plan. [egm-resolve](./
 
 **What if the draft has no implementation plan?**
 
-Plan-only review stops. Other applicable modes review the design and mark implementation readiness not applicable.
+Plan-only review stops. Staged and consolidated review the design and mark all three plan checks not applicable.
 
 ## It's working if
 
