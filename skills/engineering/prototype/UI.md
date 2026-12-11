@@ -91,9 +91,11 @@ Behaviour:
 
 Put the switcher in a single shared component so both sub-shapes can reuse it. Locate it wherever shared UI lives in the project.
 
-### 5. Hand it over
+### 5. Exercise it in a browser, then hand it over
 
-Surface the URL (and the `?variant=` keys). The user will flip through whenever they get to it. The interesting feedback is usually **"I want the header from B with the sidebar from C"**, which is the actual design they want.
+Open the running prototype. In OMP, use `playwright-cli` directly through `bash` when available; no MCP server is needed. Open a named session, exercise the switcher, and inspect the rendered variants at the viewport sizes relevant to the design question. Check that clicking or pressing an arrow changes the variant and that reloading preserves the `?variant=` selection. Capture screenshots when they help compare variants, then close the named session. If the CLI is unavailable, use another exposed browser or viewer. If none is available, state what you could not check.
+
+Share the runnable URL and `?variant=` keys, along with any comparison screenshots. Keep this a browser smoke check, not a test suite: the user still decides which design works for them.
 
 ### 6. Capture the answer and clean up
 
