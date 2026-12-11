@@ -42,3 +42,40 @@ jobs:
 
       - name: Check developer skill linker
         run: node --test scripts/check-link-skills.test.mjs
+
+  omp-smoke:
+    name: OMP marketplace smoke
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pin npm
+        run: npm install --global npm@10.9.4
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install OMP 19.4.4
+        run: |
+          omp_dir="$RUNNER_TEMP/leankit-omp"
+          mkdir -p "$omp_dir"
+          curl --fail --silent --show-error --location --output "$omp_dir/omp" \
+            https://github.com/can1357/oh-my-pi/releases/download/v19.4.4/omp-linux-x64
+          printf '%s  %s\n' '4dd0a99606debdb0cc3bf374583ef687216cf977837d06c6d3cc998ce550f9f6' "$omp_dir/omp" | sha256sum --check
+          chmod +x "$omp_dir/omp"
+          printf '%s\n' "$omp_dir" >> "$GITHUB_PATH"
+
+      - name: Smoke test marketplace installation
+        run: |
+          test "$(omp --version)" = omp/19.4.4
+          npm run check-omp

@@ -100,9 +100,13 @@ After review, you can keep the draft, hand its exact accessible path to planning
 | After coding, find newly introduced bugs | Bug-only native OMP `/review`, or a scoped bug-only review in chat if there is no native flow | Findings about newly introduced bugs in the diff. |
 | After coding, check conformance | [code-review](./docs/engineering/code-review.md) **(User / Model)** against a fixed point | Separate Standards and Spec reports. Request Standards-only to omit Spec. If there is no spec, report `no spec available`. An unavailable requested axis is `incomplete`, not a pass or an inline substitute. A local spec or Standards-only review needs no tracker setup. |
 
-None of these reviews requires the others. [egm-protocol](./docs/engineering/egm-protocol.md) **(User / Model)** is a shared reference, not a standalone review. In supported interactive OMP sessions, Goldfish dispatch sends only approved inputs to the active authorized model after confirmation, not the author transcript. Without a proven fresh, input-restricted reviewer, mark the requested lenses `not run` and coverage `incomplete`. Do not substitute same-context analysis.
+None of these reviews requires the others. [egm-protocol](./docs/engineering/egm-protocol.md#the-goldfish-boundary) **(User / Model)** is a shared reference, not a standalone review.
 
-Findings do not authorize edits. Consent to dispatch is separate from task approval and from the native approval and write access required in restricted modes.
+In supported interactive OMP, starting a LeanKit review or explicitly choosing a review step authorizes its scoped batches. The agent gives a nonblocking notice of the scopes, lenses, evidence and separate provider quota use, then dispatches to the active authorized first-party model without asking for a second Goldfish confirmation. No author transcript is sent.
+
+Other hosts follow the linked protocol's fresh reviewer and separate explicit per-batch consent rules. Without a proven fresh, input-restricted reviewer, mark the requested lenses `not run` and coverage `incomplete`. Do not substitute same-context analysis.
+
+Findings do not authorize edits. Dispatch authorization is separate from task approval. In active OMP plan mode, native Plan Review approval and write permission are still required before production edits.
 
 ## Improve the codebase and agent setup
 

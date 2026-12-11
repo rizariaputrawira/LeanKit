@@ -63,10 +63,27 @@ function stopped(report) {
   return { stopReason: "stop", content: [{ type: "text", text: JSON.stringify(report) }] };
 }
 
+function encodeJobs(jobs) {
+  const snapshots = [];
+  const indexes = new Map();
+  return {
+    snapshots,
+    jobs: jobs.map((job) => {
+      const { text, ...snapshot } = job.snapshot;
+      if (!indexes.has(text)) indexes.set(text, snapshots.push(text) - 1);
+      return { ...job, snapshot: { ...snapshot, textIndex: indexes.get(text) } };
+    }),
+  };
+}
+
+function padSnapshot(marker, bytes) {
+  return marker + "x".repeat(bytes - Buffer.byteLength(marker, "utf8"));
+}
+
 function fixture({ complete = () => stopped(codeReport), apiKey = "fixture-key", model = codex, native, overrides } = {}) {
   const calls = [];
   const credentials = [];
-  const schema = { strict: () => schema, regex: () => schema, max: () => schema, min: () => schema, nullable: () => schema };
+  const schema = Object.fromEntries(["strict", "regex", "max", "min", "nullable", "refine", "int"].map((name) => [name, () => schema]));
   let tool;
   registerGoldfish({ zod: new Proxy({}, { get: () => () => schema }), registerTool: (definition) => { tool = definition; } },
     (...args) => { calls.push(args); return complete(...args); }, native);
@@ -77,7 +94,8 @@ function fixture({ complete = () => stopped(codeReport), apiKey = "fixture-key",
     modelRegistry: { getApiKey: (...args) => { credentials.push(args); return apiKey; } },
     ...overrides,
   };
-  return { calls, credentials, run: (jobs, signal) => tool.execute("tool-1", { jobs }, signal, undefined, ctx) };
+  const runInput = (input, signal) => tool.execute("tool-1", input, signal, undefined, ctx);
+  return { calls, credentials, runInput, run: (jobs, signal) => runInput(encodeJobs(jobs), signal) };
 }
 
 function assertNoDispatch(run) {
@@ -129,13 +147,25 @@ test("interactive main session without a dialog API starts independent requests 
   ] });
 });
 
-test("standalone Batch A shares only its three scoped inputs", async () => {
-  const zoomOut = { id: "overview", lens: "zoom-out", snapshot: alternatives.snapshot, evidence: [], criteria: null };
+test("standalone Batch A transports one shared snapshot but dispatches three isolated requests", async () => {
+  const text = ` ${padSnapshot(' \r\n"Shared 界 draft"\r\n', 22 * 1024 - 2)} `;
+  const zoomOut = { id: "overview", lens: "zoom-out", snapshot: { ...alternatives.snapshot, text }, evidence: [], criteria: null };
+  const option = { ...alternatives, snapshot: { label: "draft.md for alternatives, lines 5-6", text } };
+  const fresh = { ...comprehension, snapshot: { ...comprehension.snapshot, text } };
+  const jobs = [zoomOut, option, fresh];
+  const input = encodeJobs(jobs);
+  assert.equal(Buffer.byteLength(text), 22 * 1024);
+  assert.ok(Buffer.byteLength(JSON.stringify(jobs)) > 65536);
+  assert.ok(Buffer.byteLength(JSON.stringify(input)) <= 131072);
+  assert.deepEqual(input.snapshots, [text]);
+  assert.deepEqual(input.jobs.map(({ snapshot }) => snapshot.textIndex), [0, 0, 0]);
   const run = fixture({
     complete: (_model, { messages: [{ content }] }) =>
       stopped(JSON.parse(content).snapshot.label === "snapshot" ? specReport : codeReport),
   });
-  const { details } = await run.run([zoomOut, alternatives, comprehension]);
+  const { details } = await run.runInput(input);
+  assert.equal(details.status, "finished");
+  assert.equal(run.calls.length, 3);
   assert.equal(run.credentials.length, 1);
   assert.deepEqual(details.results.map(({ id, status }) => [id, status]), [
     ["overview", "completed"], ["option", "completed"], ["fresh", "completed"],
@@ -143,9 +173,25 @@ test("standalone Batch A shares only its three scoped inputs", async () => {
   assert.equal(new Set(run.calls.map(([, , options]) => options.sessionId)).size, 3);
   assert.deepEqual(run.calls.map(([, { messages }]) => messages.map(({ role, content }) => [role, JSON.parse(content)])), [
     [["user", { snapshot: zoomOut.snapshot }]],
-    [["user", { snapshot: alternatives.snapshot, evidence: alternatives.evidence }]],
-    [["user", { snapshot: comprehension.snapshot }]],
+    [["user", { snapshot: option.snapshot, evidence: option.evidence }]],
+    [["user", { snapshot: fresh.snapshot }]],
   ]);
+});
+
+test("staged comparison dispatches both exact 32 KiB slices to revision zoom-out", async () => {
+  const text = padSnapshot(' \r\n"CURRENT 界"\r\n', 32 * 1024 - 2) + "\r\n";
+  const baseline = padSnapshot(" \r\nBASELINE\r\n", 32 * 1024 - 1) + "\t";
+  const job = {
+    ...revisionZoomOut, snapshot: { ...revisionZoomOut.snapshot, text },
+    evidence: [{ ...stageOneBaseline, text: baseline }],
+  };
+  assert.equal(Buffer.byteLength(text), 32 * 1024);
+  assert.equal(Buffer.byteLength(baseline), 32 * 1024);
+  const run = fixture();
+  const { details } = await run.run([job]);
+  assert.deepEqual(details.results, [{ id: job.id, lens: job.lens, status: "completed", ...codeReport }]);
+  assert.equal(run.calls.length, 1);
+  assert.deepEqual(JSON.parse(run.calls[0][1].messages[0].content), { snapshot: job.snapshot, evidence: job.evidence });
 });
 
 test("revision zoom-out, plan style and codebase receive only their own exact inputs", async () => {
@@ -252,9 +298,9 @@ test("headless tool or session and nested agents never dispatch", async () => {
   }
 });
 
-test("wrong provider/API, gateway, endpoints and context size block credential lookup and dispatch", async () => {
+test("wrong provider/API, gateway and endpoints block credential lookup and dispatch", async () => {
   for (const model of [null, { ...codex, provider: "other" }, { ...openai, api: "openai-completions" },
-    { ...openai, transport: "pi-native" }, { ...codex, contextWindow: 4096 }, ...[
+    { ...openai, transport: "pi-native" }, ...[
       undefined, "https://proxy.example/backend-api", "http://chatgpt.com/backend-api", "https://chatgpt.com/backend-api-test",
       "https://chatgpt.com/backend-api?secret=1", "https://chatgpt.com/backend-api#", "https://user:pass@chatgpt.com/backend-api",
       "https://chatgpt.com/backend-api/../other", "https://chatgpt.com:444/backend-api", "https://api.openai.com/v1",
@@ -266,6 +312,62 @@ test("wrong provider/API, gateway, endpoints and context size block credential l
   const overridden = fixture({ native: () => false });
   assert.equal((await overridden.run([codebase])).details.status, "unavailable");
   assertNoDispatch(overridden);
+});
+
+test("a 16384-token model accepts 22 KiB of prose but rejects an over-budget lens before credentials", async () => {
+  const contextWindow = 16_384;
+  const model = { ...codex, contextWindow };
+  const sentence = "The service returns the last saved draft when the editor opens the workspace. ";
+  const text = sentence.repeat(Math.ceil(22 * 1024 / sentence.length)).slice(0, 22 * 1024);
+  const prose = { ...comprehension, snapshot: { ...comprehension.snapshot, text } };
+  assert.equal(Buffer.byteLength(text), 22 * 1024);
+  assert.ok(Buffer.byteLength(JSON.stringify(prose)) + 4096 > contextWindow);
+  const fit = fixture({ model, complete: () => stopped(specReport) });
+  assert.equal((await fit.run([prose])).details.results[0].status, "completed");
+  assert.equal(fit.calls.length, 1);
+  assert.deepEqual(JSON.parse(fit.calls[0][1].messages[0].content), { snapshot: prose.snapshot });
+
+  const tooLong = { ...prose, snapshot: { ...prose.snapshot, text: " x".repeat(28_000) } };
+  const jobs = [codebase, tooLong];
+  assert.ok(Buffer.byteLength(JSON.stringify(encodeJobs(jobs))) < 131072);
+  const blocked = fixture({ model });
+  const { details } = await blocked.run(jobs);
+  assert.equal(details.status, "unavailable");
+  assert.deepEqual(details.results.map(({ id, status }) => [id, status]), [
+    [codebase.id, "not run"], [tooLong.id, "not run"],
+  ]);
+  const reason = details.results[1].reason;
+  const match = /^Reviewer model context is too small for job fresh: estimated (\d+) tokens including response allowance; window is 16384 tokens\. Choose a narrower scope or fewer evidence files\.$/u.exec(reason);
+  assert.ok(match, reason);
+  assert.ok(Number(match[1]) > contextWindow);
+  assert.equal(details.results[0].reason, reason);
+  assertNoDispatch(blocked);
+});
+
+test("the prepared rubric and user input plus response allowance fit at the exact estimated boundary", async () => {
+  const job = { ...comprehension, snapshot: { ...comprehension.snapshot, text: ' \r\nCompare "界🌊" and "plain".\t' } };
+  const complete = () => stopped(specReport);
+  const capture = fixture({ complete });
+  await capture.run([job]);
+  const [, { systemPrompt, messages }, options] = capture.calls[0];
+  const estimate = (value) => {
+    const ascii = value.replace(/[^\x00-\x7f]/gu, "").length;
+    return Math.ceil(ascii / 3) + Buffer.byteLength(value) - ascii;
+  };
+  assert.equal(options.maxTokens, 2048);
+  const budget = estimate(systemPrompt) + estimate(messages[0].content) + 64 + 2048;
+  const fit = fixture({ model: { ...codex, contextWindow: budget }, complete });
+  assert.equal((await fit.run([job])).details.results[0].status, "completed");
+  assert.equal(fit.calls.length, 1);
+  assert.equal(fit.calls[0][1].systemPrompt, systemPrompt);
+  assert.equal(fit.calls[0][1].messages[0].content, messages[0].content);
+
+  const blocked = fixture({ model: { ...codex, contextWindow: budget - 1 }, complete });
+  assert.deepEqual((await blocked.run([job])).details, { status: "unavailable", results: [
+    { id: job.id, lens: job.lens, status: "not run",
+      reason: `Reviewer model context is too small for job ${job.id}: estimated ${budget} tokens including response allowance; window is ${budget - 1} tokens. Choose a narrower scope or fewer evidence files.` },
+  ] });
+  assertNoDispatch(blocked);
 });
 
 test("native transport cannot follow a redirect, relay to a proxy, or resend within one attempt", async (t) => {
@@ -296,7 +398,7 @@ test("missing or failed authorization returns a fixed reason without a request",
   }
 });
 
-test("invalid job shapes and oversized UTF-8 batches fail before credential lookup", async () => {
+test("invalid job shapes fail before credential lookup", async () => {
   const { evidence: _evidence, ...missingEvidence } = comprehension;
   const { criteria: _criteria, ...missingCriteria } = codebase;
   for (const jobs of [[], [...Array(7)].map((_, i) => ({ ...codebase, id: `item-${i}` })), [codebase, codebase],
@@ -312,11 +414,59 @@ test("invalid job shapes and oversized UTF-8 batches fail before credential look
     [{ ...codebase, criteria: "not applicable" }],
     [{ ...codebase, criteria: { label: "criteria", text: "extra" } }],
     [{ ...codebase, lens: "custom", criteria: null }],
-    [{ ...comprehension, evidence: revision.evidence }],
-    [codebase, { ...comprehension, snapshot: { label: "snapshot", text: "界".repeat(22_000) } }],
-    [alternatives, { ...revision, evidence: [{ ...revisionFinding, text: revisionFinding.text + "界".repeat(22_000) }] }]]) {
+    [{ ...comprehension, evidence: revision.evidence }]]) {
     const run = fixture();
     assert.equal((await run.run(jobs)).isError, true, JSON.stringify(jobs).slice(0, 250));
+    assertNoDispatch(run);
+  }
+});
+
+test("invalid snapshot tables and references fail before credentials or dispatch", async () => {
+  const input = encodeJobs([codebase]);
+  const [job] = input.jobs;
+  const [text] = input.snapshots;
+  const withSnapshot = (snapshot) => ({ ...input, jobs: [{ ...job, snapshot }] });
+  for (const invalid of [
+    { jobs: [codebase] },
+    { ...input, extra: true },
+    { ...input, snapshots: [] },
+    { ...input, snapshots: Array.from({ length: 7 }, (_, i) => `${i}`) },
+    { ...input, snapshots: [text, text] },
+    { ...input, snapshots: [text, "unreferenced"] },
+    { ...input, snapshots: [null] },
+    withSnapshot({ textIndex: 0 }),
+    withSnapshot({ label: job.snapshot.label }),
+    withSnapshot({ ...job.snapshot, text }),
+    ...[-1, 0.5, 1, "0", Number.MAX_SAFE_INTEGER + 1].map((textIndex) => withSnapshot({ ...job.snapshot, textIndex })),
+  ]) {
+    const run = fixture();
+    assert.equal((await run.runInput(invalid)).isError, true, JSON.stringify(invalid));
+    assertNoDispatch(run);
+  }
+});
+
+test("oversized UTF-8 envelopes report measured job or batch bytes before dispatch", async () => {
+  const text = "界".repeat(44_000);
+  const big = { ...comprehension, snapshot: { ...comprehension.snapshot, text } };
+  const bigEvidence = { ...revision, evidence: [{ ...revisionFinding, text: revisionFinding.text + text }] };
+  const sized = (jobs) => Buffer.byteLength(JSON.stringify(encodeJobs(jobs)), "utf8");
+  const roomy = [codebase, alternatives].map((job, i) => ({
+    ...job, snapshot: { ...job.snapshot, text: `${i}`.repeat(70 * 1024) },
+  }));
+  assert.ok(roomy.every((job) => sized([job]) <= 131072));
+  const suffix = "serialized UTF-8 bytes; limit is 131072 bytes. Choose a narrower scope or fewer evidence files.";
+  for (const [jobs, subject, bytes] of [
+    [[big], `job ${big.id}`, sized([big])],
+    [[codebase, big], `job ${big.id}`, sized([big])],
+    [[alternatives, bigEvidence], `job ${bigEvidence.id}`, sized([bigEvidence])],
+    [roomy, "batch", sized(roomy)],
+  ]) {
+    const run = fixture();
+    assert.ok(bytes > 131072);
+    assert.deepEqual(await run.run(jobs), {
+      content: [{ type: "text", text: `Goldfish ${subject} requires ${bytes} ${suffix}` }],
+      details: undefined, isError: true,
+    });
     assertNoDispatch(run);
   }
 });
@@ -387,6 +537,7 @@ test("tool call blocks and oversized reports cannot complete; retry keeps input 
     const result = await run.run([codebase]);
     assert.equal(run.calls.length, 2);
     assert.equal(run.calls[0][1].messages[0].content, run.calls[1][1].messages[0].content);
+    assert.equal(run.calls[0][1].systemPrompt, run.calls[1][1].systemPrompt);
     assert.notEqual(run.calls[0][2].sessionId, run.calls[1][2].sessionId);
     assert.deepEqual(result.details.results, [{ id: "source", lens: "codebase", status: "completed", ...codeReport }]);
   }
