@@ -20,28 +20,47 @@ Require an explicit readable, nonempty draft path. Ask if missing or ambiguous; 
 
 For `deep` require active native `/plan` in OMP. Open `DEEP-REVIEW.md` relative to the selected installed `egm-protocol/SKILL.md`; stop if missing or unreadable, without downgrading.
 
-Find level-two `Implementation Plan`, `Detailed Implementation Plan`, `Work Breakdown`, `Implementation Steps`, or `Implementation and verification` headings outside code fences. A unique candidate starts the plan scope, ending before the next level-two heading or at EOF. The spec scope is `lines 1-M` before that start. If multiple candidates exist, stop before dispatch and ask for an exact heading or explicit line range; never pick one implicitly. Without a plan heading, plan-only mode stops, staged and consolidated mark both plan lenses not applicable, and spec checks use the full draft. When a selected section is empty, record its lenses as not applicable without sending them.
+For presets, freeze the full bytes and resolve the allowed prefix under **Immutable snapshot and scope** in the installed `ARTIFACTS.md`. Stop without dispatch if the prefix is empty or whitespace-only. Exclude the private suffix from all job snapshots and evidence, including linked or baseline copies. Do not follow links from the suffix. Keep the full immutable copy and digest for lineage and staleness. For `deep`, use the companion's allowed prefix and apply the following heading rules within it.
 
-For `deep`, apply these heading and selector rules within the allowed prefix defined by `DEEP-REVIEW.md`. Then run only that companion's standalone route. It reports against the supplied bytes without editing the draft. Use the standalone terminal action below.
+Find level-two `Implementation Plan`, `Detailed Implementation Plan`, `Work Breakdown`, `Implementation Steps`, or `Implementation and verification` headings outside code fences. A unique candidate starts the plan scope, ending before the next level-two heading or at the end of the prefix. The spec scope precedes that start. If multiple candidates exist, stop before dispatch and ask for an exact heading or explicit line range within the prefix. Without a plan heading, plan-only mode stops; otherwise use the allowed prefix for spec. For presets, an absent or empty plan makes all three stage-5 lenses `not applicable`. Mark any selected scope with an empty body `not applicable` without dispatching its jobs.
 
-Prepare the immutable target snapshot and per-lens inputs, then dispatch each requested batch under `egm-protocol`'s `REVIEWERS.md` host policy. An interruption before dispatch pauses without consuming a stage or writing a verdict. Resume only on explicit instruction after rechecking the prepared revision.
+For `deep`, run only the companion's standalone route, then follow the terminal action below.
 
-## Pipeline
+## Preset jobs
 
 | Stage | Scope | Fresh lenses |
 | --- | --- | --- |
-| 1 | Full draft | `zoom-out` |
-| 2 | Full draft | `comprehension` |
-| 3 | Spec | `design` and `structure-style` in parallel |
-| 4 | Full draft, only if changed since stage 1 | `zoom-out` |
-| 5 | Implementation plan | `readiness` and `codebase` in parallel |
+| 1 | Allowed prefix | `zoom-out`, `alternatives` |
+| 2 | Allowed prefix | `comprehension` |
+| 3 | Spec | `design`, `structure-style`, `style` |
+| 4 | Allowed prefix, compared with stage 1 | `revision-zoom-out` |
+| 5 | Implementation plan | `readiness`, `codebase`, `style` |
 
-- `staged`: run stages in order. Write and present `review-report-stage-<n>.md` after each stage. Wait for explicit continuation, then reread the current full target, re-resolve the headings/scopes, and refresh evidence before presenting the exact next scopes and evidence for dispatch. Reuse the snapshot only if the preceding target bytes are unchanged. At stage 4 compare against the actual stage 1 snapshot, not the preceding stage. If unchanged, mark stage 4 `skipped` and point to stage 1's report and actual status, including any failure. Cancellation does not consume a stage. Preserve all earlier reports and snapshots.
-- `consolidated`: run stages 1, 2, 3 and applicable stage 5 lenses as one independent batch. Write one `review-report.md` with `Scope: per lens` if scopes differ.
-- `spec`: run stages 1, 2 and 3 without intermediate pauses and write `review-report.md`; do not run implementation checks.
-- `plan`: run stage 5 only and write `review-report.md`. Exclude any `## Resume execution` section from both lens inputs, including evidence.
+Use job IDs `s<N>-<lens>`. The Elephant dispatches lenses directly under the installed `REVIEWERS.md` and synthesizes the report. Record exact scope and status per job under the existing report and finding ID contract.
 
-Follow the shared retry, report, and incomplete-coverage rules. Preserve comprehension's paraphrase even without findings. Give the exact report and reviewed snapshot paths and distinguish not-applicable from failed lenses. Do not edit the target. Offer the human the named next action: start `egm-resolve` with the exact report path. Give a command only if verified for the current host; in OMP, offer `/skill:egm-resolve <report-path>` when verified. Never invoke a user-only phase yourself. A report does not approve or execute a plan.
+- Stage 2 gets the exact whole allowed prefix under label `snapshot`, with no evidence. Preserve its paraphrase even without findings.
+- Use **Inspect local sources per claim** in `REVIEWERS.md` for existing-repository constraints or reuse relevant to stage 1 and for current repository claims in the stage-5 plan. Give stage-5 evidence only to `codebase`. Follow the subsection's no-claim, missing-evidence and partial-coverage rules. `style` takes text only; stage 4 takes only the baseline described below.
+
+## Staged
+
+1. Run one batch per applicable stage in order. Verify the full target and snapshot against the digest before and after dispatch. Write and present `review-report-stage-<n>.md` for each attempted or skipped stage. Use the first unused report suffix for repeats, preserving prior reports and snapshots. Explicit continuation from a completed stage starts preparation for the next stage on the current draft. Reread the full target, re-resolve scopes and refresh evidence; reuse the last snapshot only if full bytes match. Between-stage edits are expected, not stale preparation. If interrupted before dispatch, pause without consuming a stage or writing a verdict. Resume that paused preparation only explicitly and after checking its revision.
+2. Gate stage 1 on any Blocker and stage 2 on any Blocker or Major gap in following the stated behavior or steps. Keep all findings at their reported severity; a design or verification objection alone is not a comprehension gate. For a gated stage, show the exact findings and report and offer return to drafting or close with the objection open. If the human revises and explicitly continues this active run, rerun the gated stage before advancing. Compare the allowed bytes, not full hashes: identical allowed bytes cannot lift the gate. A prior objection cannot clear until every lens that raised it completes a recheck on the new allowed bytes without the objection; carry it open when that lens did not complete. Record failed coverage separately, never as a clean gate. For stage 4, retain the last stage-1 attempt that allowed progression, its allowed scope, and both actual lens statuses.
+3. At stage 4, verify that attempt's immutable full snapshot against its recorded digest and re-resolve its recorded allowed prefix and range. Compare its exact allowed bytes with the current allowed bytes. If equal, record `skipped` and cite the stage-1 report and both actual statuses, retaining any coverage gap. If different, copy the verified stage-1 slice as the sole `stage-1-baseline` evidence under `REVIEWERS.md`, preserving original provenance. Send the current allowed prefix as the snapshot. A missing, mismatched or oversized baseline means `not run` and incomplete coverage, not a fresh zoom-out; do not shorten the evidence.
+4. For stages 3 and 5, offer optional human-started `egm-resolve` with the exact stage report. Standalone review does not edit the target, including in `/plan`. If a target moves during a batch, preserve its results as stale and incomplete for the original bytes; require explicit continuation on a freshly verified revision, and never use stale stage-1 output to clear a gate.
+
+## Single-report modes
+
+| Mode | Batch A | Batch B |
+| --- | --- | --- |
+| `consolidated` | Stages 1 + 2 | Stages 3 + 5 (at most six jobs) |
+| `spec` | Stages 1 + 2 | Stage 3 |
+| `plan` | Stage 5 | None |
+
+Use one frozen revision and one `review-report.md`. There is no stage-4 comparison or transfer of findings or paraphrases between batches. In OMP, starting the mode authorizes its prepared batches: give a nonblocking notice per batch, without an intermediate dispatch prompt. Other hosts require verified restricted dispatch and explicit consent for each exact batch. Respect the shared limits; only the human may choose to narrow an input.
+
+Verify the full current target and immutable snapshot against the recorded digest before and after each batch. Advance only with a matching digest and usable, uninterrupted results; an OMP `finished` batch with a `Reviewer request aborted` lens is an interruption. Preserve successful results if other reviewers fail; record their gaps. On validation failure, unavailable dispatch, or unusable results, end progression and mark affected and unstarted jobs `not run`. On interruption or decline, pause, retain preparation and completed outputs, and wait for explicit continuation on the same verified revision. If bytes changed, stop later dispatch and write the original results as stale and incomplete, with undispatched jobs `not run`. Do not start a new revision without an explicit request.
+
+Give the exact report and reviewed snapshot paths and distinguish gaps from not-applicable work. Offer optional `egm-resolve` for document reports with the exact path; in OMP give `/skill:egm-resolve <report-path>` when verified. The human starts that phase. A report does not authorize edits or approve implementation.
 
 ## Standalone terminal action
 

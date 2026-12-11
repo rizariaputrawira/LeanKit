@@ -8,13 +8,13 @@ The agent loads this model-invoked reference when an active Elephant-Goldfish wo
 
 ## The Goldfish boundary
 
-The Elephant keeps the authoring context. Each Goldfish reviews only the approved snapshot scope. Repository-aware lenses may also receive specific evidence; comprehension receives only the selected text. No Goldfish receives the author conversation.
+The Elephant keeps the authoring context. Each Goldfish reviews only the approved snapshot scope. Repository-aware lenses may also receive specific evidence; comprehension and style receive only the selected text. No Goldfish receives the author conversation.
 
 | Host | Dispatch gate |
 | --- | --- |
 | Interactive OMP with the marketplace adapter | Starting a leankit review or choosing a review step authorizes its scoped batches. The agent announces the scopes, lenses, evidence labels and separate use of the active first-party OpenAI or Codex provider's quota, then dispatches without a second confirmation. Host tool permission still applies. |
 | Other hosts | Explicit confirmation of each exact batch, including repeats, then a proven fresh reviewer restricted to the supplied inputs, with no shell, write, history, or nested task access. |
-| OMP rejects the batch before dispatch | Affected lenses are `not run` with the validation reason. The batch ends without a retry or a later deep batch. Start a new run explicitly if needed. |
+| OMP rejects the batch before dispatch | Affected lenses are `not run` with the validation reason. The batch ends without a retry or a later batch. Start a new run explicitly if needed. |
 | OMP dispatch is interrupted before any lens starts | The review pauses without a verdict. Resume explicitly; the target revision must still match. |
 | Skills-only OMP install, hidden adapter, unsupported model, or no proven equivalent on another host | Requested lenses are `not run`; coverage is `incomplete`. |
 
