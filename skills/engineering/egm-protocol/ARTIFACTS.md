@@ -1,6 +1,12 @@
 # Artifacts and gates
 
 > Modified for leankit from the Apache-2.0 Elephant-Goldfish Model. See [SOURCES.md](./SOURCES.md) and [LICENSE.egm](./LICENSE.egm).
+## Flowcharts in plans and design drafts
+
+Include one compact flowchart near the top of a new plan or design draft when it clarifies branching decisions, dependencies, or handoffs. Skip it for short, linear work or when the user asks for text only. Put the diagram inside an existing section (such as `Scope and decisions` or `Design`) so it does not introduce a new top-level boundary.
+
+Use a fenced plain-text flowchart for terminal-first plans or when rendering support is unknown. Use Mermaid when the destination is known to render it. Match the diagram to the written plan, and keep acceptance criteria, verification, and unresolved decisions explicit in prose. Add or edit the diagram before freezing the draft; changes to a reviewed artifact follow the same revision and approval rules as other edits.
+
 
 ## Intake and storage
 
