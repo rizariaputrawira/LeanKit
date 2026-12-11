@@ -18,6 +18,8 @@ The Elephant keeps the authoring context. Each Goldfish reviews only the approve
 | OMP dispatch is interrupted before any lens starts | The review pauses without a verdict. Resume explicitly; the target revision must still match. |
 | Skills-only OMP install, hidden adapter, unsupported model, or no proven equivalent on another host | Requested lenses are `not run`; coverage is `incomplete`. |
 
+In OMP, the 128 KiB serialized limit covers the whole batch, including evidence. Lenses can share identical snapshot text within that limit without sharing each other's evidence or results. Separately, each reviewer request must fit the model's context window by an estimate that includes the rubric and response space. If either limit blocks dispatch, choose a narrower scope or fewer evidence files for a new run.
+
 The OMP smoke check verifies installed adapter bytes, not live provider behavior.
 
 Explicit [deep review](./egm-review.md#review-modes) uses two independent batches against the same frozen revision. After a revision, a targeted recheck shares only the selected exact prior findings and approved supporting sources with the revision reviewer. It reports against the new revision, without closing old IDs or certifying unreviewed areas. Only fresh batches A and B can provide full deep coverage of the new bytes.

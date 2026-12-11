@@ -20,7 +20,7 @@ Install `egm-protocol` alongside this skill and provide a readable, nonempty dra
 | `plan` | Review plan readiness, repository fit and prose, including an EGM `Implementation and verification` section. |
 | `deep` | Explicit opt-in. Two independent batches compare alternatives and test design, implementation readiness, and repository claims on one frozen revision. |
 
-Every mode keeps a byte-exact full draft snapshot for the report but excludes `## Resume execution` and everything after it from reviewer inputs. An edit to that handoff still makes a report stale. For the staged revision comparison, a handoff-only edit does not trigger another review: the allowed text has not changed.
+Every mode keeps a byte-exact full draft snapshot for the report but excludes `## Resume execution` and everything after it from reviewer inputs. An edit to that handoff still makes a report stale. For the staged revision comparison, a handoff-only edit does not trigger another review: the allowed text has not changed. If the current and baseline slices do not fit together, the comparison is `not run` rather than shortened or replaced with a fresh review.
 
 In OMP, enter native `/plan` and start `/skill:egm-review design.md deep`. The reviewer leaves `design.md` unchanged, writes a report in session scratch, and does not submit a plan for approval.
 

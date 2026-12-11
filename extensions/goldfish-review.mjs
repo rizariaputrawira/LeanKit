@@ -4,8 +4,10 @@ import rubricData from "../skills/engineering/egm-protocol/RUBRICS.json" with { 
 
 const { rubrics } = rubricData;
 const lenses = [...Object.keys(rubrics), "custom"];
-const maxReviewBytes = 64 * 1024;
+const maxEnvelopeBytes = 128 * 1024;
 const maxReportBytes = 16 * 1024;
+const responseTokens = 2048;
+const framingTokens = 64;
 const attemptMs = 30_000;
 const findingFields = ["severity", "location", "claim", "evidence", "consequence", "recommendation"];
 const severities = new Set(["Blocker", "Major", "Nit"]);
@@ -30,9 +32,31 @@ function fields(value, required, optional = []) {
     Object.keys(value).every((key) => required.includes(key) || optional.includes(key));
 }
 
+function validLabel(label) {
+  return nonblank(label) && label.length <= 160 && !/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(label);
+}
+
 function validInput(item, allowBlank = false) {
-  return fields(item, ["label", "text"]) && nonblank(item.label) && item.label.length <= 160 &&
-    !/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(item.label) && (allowBlank ? typeof item.text === "string" : nonblank(item.text));
+  return fields(item, ["label", "text"]) && validLabel(item.label) &&
+    (allowBlank ? typeof item.text === "string" : nonblank(item.text));
+}
+
+function validSnapshotTable(snapshots) {
+  const seen = new Set();
+  for (const text of snapshots) {
+    if (!nonblank(text) || seen.has(text)) return false;
+    seen.add(text);
+  }
+  return true;
+}
+
+function usesWholeSnapshotTable({ snapshots, jobs }) {
+  const used = new Set();
+  for (const { snapshot: { textIndex } } of jobs) {
+    if (textIndex >= snapshots.length) return false;
+    used.add(textIndex);
+  }
+  return used.size === snapshots.length;
 }
 
 function pairedEvidence(evidence) {
@@ -60,20 +84,28 @@ function hasPriorFinding(evidence) {
 }
 
 function validate(input) {
-  if (!fields(input, ["jobs"]) || !Array.isArray(input.jobs) || input.jobs.length < 1 || input.jobs.length > 6) {
-    return "Supply an object with only jobs: an array of one to six review jobs.";
+  if (!fields(input, ["snapshots", "jobs"]) || !Array.isArray(input.jobs) || input.jobs.length < 1 || input.jobs.length > 6) {
+    return "Supply only snapshots and jobs, with one to six review jobs.";
+  }
+  const { snapshots, jobs } = input;
+  if (!Array.isArray(snapshots) || snapshots.length < 1 || snapshots.length > 6 || !validSnapshotTable(snapshots)) {
+    return "Supply one to six distinct nonblank snapshot strings.";
   }
   const ids = new Set();
-  for (const job of input.jobs) {
+  for (const job of jobs) {
     if (!fields(job, ["id", "lens", "snapshot", "evidence", "criteria"]) ||
         typeof job.id !== "string" || !/^[a-z0-9-]{1,40}$/u.test(job.id) || !lenses.includes(job.lens)) {
       return "Each job must have exactly id, lens, snapshot, evidence, and criteria; use a supported lens and an id of 1–40 lowercase letters, digits or hyphens.";
     }
     if (ids.has(job.id)) return "Use a unique id for every review job.";
     ids.add(job.id);
+    const { snapshot } = job;
+    if (!fields(snapshot, ["label", "textIndex"]) || !validLabel(snapshot.label) ||
+        !Number.isSafeInteger(snapshot.textIndex) || snapshot.textIndex < 0) {
+      return "Each snapshot reference requires a valid label and a zero-based integer textIndex.";
+    }
     const changeAcceptance = job.lens === "change-acceptance";
-    if (!validInput(job.snapshot) ||
-        !Array.isArray(job.evidence) || job.evidence.length > 16 ||
+    if (!Array.isArray(job.evidence) || job.evidence.length > 16 ||
         !job.evidence.every((item) => validInput(item, changeAcceptance))) {
       return "Supply label/text pairs with control-free nonblank labels of up to 160 characters and at most 16 evidence items per job. Text must be nonblank except for change-acceptance evidence.";
     }
@@ -98,9 +130,28 @@ function validate(input) {
       return "Revision check requires a selected prior finding block labeled with its finding ID.";
     }
   }
-  if (Buffer.byteLength(JSON.stringify(input.jobs)) > maxReviewBytes) {
-    return "Review exceeds 64 KiB of serialized UTF-8 job data; ask the human to choose a narrower scope or fewer evidence files.";
+  if (!usesWholeSnapshotTable(input)) {
+    return "Every snapshot index must be in range and every table entry must be referenced.";
   }
+}
+
+function serializedBytes(input) {
+  return Buffer.byteLength(JSON.stringify(input), "utf8");
+}
+
+function envelopeSizeError(input) {
+  const bytes = serializedBytes(input);
+  if (bytes <= maxEnvelopeBytes) return;
+
+  const limit = `limit is ${maxEnvelopeBytes} bytes. Choose a narrower scope or fewer evidence files.`;
+  for (const job of input.jobs) {
+    const jobBytes = serializedBytes({
+      snapshots: [input.snapshots[job.snapshot.textIndex]],
+      jobs: [{ ...job, snapshot: { label: job.snapshot.label, textIndex: 0 } }],
+    });
+    if (jobBytes > maxEnvelopeBytes) return `Goldfish job ${job.id} requires ${jobBytes} serialized UTF-8 bytes; ${limit}`;
+  }
+  return `Goldfish batch requires ${bytes} serialized UTF-8 bytes; ${limit}`;
 }
 
 function isFirstPartyUrl(value, origin, prefix) {
@@ -190,26 +241,48 @@ async function withDeadline(parentSignal, ms, run) {
   }
 }
 
-async function review(job, input, model, apiKey, complete, batchSignal) {
-  const { lens } = job;
+function prepareRequest({ lens, snapshot, evidence, criteria }, snapshots) {
   const rubric = lens === "custom" ? customRubric : rubrics[lens];
   const paraphrase = lens === "comprehension" ? " The paraphrase field is required even with no findings." : "";
+  return {
+    systemPrompt: `${outputInstructions}${paraphrase}\n\nRubric: ${rubric}`,
+    input: JSON.stringify({
+      snapshot: { label: snapshot.label, text: snapshots[snapshot.textIndex] },
+      ...(evidence.length > 0 && { evidence }),
+      ...(criteria !== null && { criteria }),
+    }),
+  };
+}
+
+function estimateTokens(text) {
+  // A sizing heuristic, not a tokenizer or an upper bound.
+  let asciiBytes = text.length;
+  let nonAsciiBytes = 0;
+  for (const [run] of text.matchAll(/[^\x00-\x7f]+/gu)) {
+    asciiBytes -= run.length;
+    nonAsciiBytes += Buffer.byteLength(run, "utf8");
+  }
+  return Math.ceil(asciiBytes / 3) + nonAsciiBytes;
+}
+
+async function review(job, request, model, apiKey, complete, batchSignal) {
+  const { systemPrompt, input } = request;
   let reason = requestFailed;
   for (let attempt = 0; attempt < 2 && !batchSignal?.aborted; attempt++) {
     try {
       const response = await withDeadline(batchSignal, attemptMs, (signal) => complete(model, {
-        systemPrompt: `${outputInstructions}${paraphrase}\n\nRubric: ${rubric}`,
+        systemPrompt,
         messages: [{ role: "user", content: input, timestamp: Date.now() }],
       }, {
         apiKey, signal, sessionId: randomUUID(), cacheRetention: "none", storeResponses: false,
-        preferWebsockets: false, codexSseMaxAttempts: 1, disableReasoning: true, toolChoice: "none", maxTokens: 2048,
+        preferWebsockets: false, codexSseMaxAttempts: 1, disableReasoning: true, toolChoice: "none", maxTokens: responseTokens,
         fetch: firstPartyFetch(model),
       }));
       if (batchSignal?.aborted) break;
       if (response === undefined) reason = "Reviewer timed out";
       else if (response?.stopReason === "error" || response?.stopReason === "aborted") reason = requestFailed;
       else {
-        const report = parseReport(response, lens);
+        const report = parseReport(response, job.lens);
         if (report) return resultFor(job, "completed", report);
         reason = invalidReport;
       }
@@ -229,28 +302,33 @@ export function registerGoldfish(pi, complete, hasNativeTransport = () => true) 
     description: "Review requested snapshot text in isolated, tool-free Goldfish lenses. Use only via the leankit protocol dispatcher.",
     loadMode: "essential",
     approval: "read",
-    parameters: z.object({ jobs: z.array(z.object({
-      id: z.string().regex(/^[a-z0-9-]{1,40}$/u), lens: z.enum(lenses), snapshot: item,
-      evidence: z.array(item).max(16), criteria: item.nullable(),
-    }).strict()).min(1).max(6) }).strict(),
+    parameters: z.object({
+      snapshots: z.array(z.string()).min(1).max(6).refine(validSnapshotTable, "Supply distinct nonblank snapshot strings."),
+      jobs: z.array(z.object({
+        id: z.string().regex(/^[a-z0-9-]{1,40}$/u), lens: z.enum(lenses),
+        snapshot: z.object({ label: z.string().max(160).refine(validLabel), textIndex: z.number().int().min(0).max(5) }).strict(),
+        evidence: z.array(item).max(16), criteria: item.nullable(),
+      }).strict()).min(1).max(6),
+    }).strict().refine(usesWholeSnapshotTable, "Every snapshot index must be in range and every table entry must be referenced."),
     async execute(_id, input, signal, _onUpdate, ctx) {
-      const error = validate(input);
+      const error = validate(input) ?? envelopeSizeError(input);
       if (error) return toolResult(undefined, error);
-      const { jobs } = input;
+      const { snapshots, jobs } = input;
       const model = ctx.model;
       if (!supportsModel(model, hasNativeTransport)) return unavailable(jobs, noModel);
-      if (jobs.some((job) => Buffer.byteLength(JSON.stringify(job)) + 4096 > model.contextWindow)) {
-        return unavailable(jobs, "Reviewer model context is too small; choose a narrower scope or fewer evidence files");
-      }
       if (!ctx.hasUI || ctx.toolContext?.hasUI === false || ctx.agent?.kind !== "main") {
         return unavailable(jobs, "Reviewer requires an interactive main OMP session");
       }
       if (signal?.aborted) return cancelled();
-      const inputs = jobs.map(({ snapshot, evidence, criteria }) => JSON.stringify({
-        snapshot,
-        ...(evidence.length > 0 && { evidence }),
-        ...(criteria !== null && { criteria }),
-      }));
+      const requests = [];
+      for (const job of jobs) {
+        const request = prepareRequest(job, snapshots);
+        const total = estimateTokens(request.systemPrompt) + estimateTokens(request.input) + framingTokens + responseTokens;
+        if (total > model.contextWindow) {
+          return unavailable(jobs, `Reviewer model context is too small for job ${job.id}: estimated ${total} tokens including response allowance; window is ${model.contextWindow} tokens. Choose a narrower scope or fewer evidence files.`);
+        }
+        requests.push(request);
+      }
       let apiKey;
       try {
         apiKey = await ctx.modelRegistry.getApiKey(model, ctx.sessionManager.getSessionId(), { signal });
@@ -259,7 +337,7 @@ export function registerGoldfish(pi, complete, hasNativeTransport = () => true) 
       }
       if (signal?.aborted) return cancelled();
       if (!nonblank(apiKey) || !supportsModel(model, hasNativeTransport)) return unavailable(jobs, noModel);
-      const results = await Promise.all(jobs.map((job, index) => review(job, inputs[index], model, apiKey, complete, signal)));
+      const results = await Promise.all(jobs.map((job, index) => review(job, requests[index], model, apiKey, complete, signal)));
       return toolResult({ status: "finished", results });
     },
   });
