@@ -1,5 +1,11 @@
 # leankit
 
+## 1.1.2
+
+### Patch Changes
+
+- [5d2894ed8927](https://github.com/rizariaputrawira/leankit/commit/5d2894ed8927cf0bd3ab190ee10f8bcd6a016be5) (rizariaputrawira): Improve EGM review scoping and enforce Goldfish lens input isolation.
+
 ## 1.1.1
 
 ### Patch Changes
