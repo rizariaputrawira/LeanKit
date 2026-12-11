@@ -1,5 +1,11 @@
 # leankit
 
+## 1.1.3
+
+### Patch Changes
+
+- [3d338b3b5f2e](https://github.com/rizariaputrawira/leankit/commit/3d338b3b5f2e997279b080a1ac4e58a8b04d4767) (R Rizky Aria Putra Wirakusumah): Fix Goldfish batch sizing and use token-aware context checks. Add an OMP marketplace smoke check to CI, clarify Goldfish confirmation behavior, and document direct Playwright UI checks in OMP.
+
 ## 1.1.2
 
 ### Patch Changes
