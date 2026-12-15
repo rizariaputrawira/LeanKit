@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { parseDocument } from "yaml";
+import { coreSkills, readSkillMetadata, skillBody } from "./skill-metadata.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const scratch = mkdtempSync(join(tmpdir(), "leankit-omp-"));
@@ -14,15 +14,16 @@ const temp = join(scratch, "tmp");
 const path = (process.env.PATH ?? "").split(":").map((part) => resolve(process.cwd(), part || ".")).join(":");
 const env = { PATH: path, HOME: home, TMPDIR: temp, LC_ALL: "C" };
 
-function run(...args) {
+function runIn(cwd, home, ...args) {
   const command = `omp ${args.join(" ")}`;
-  const result = spawnSync("omp", args, { cwd: project, env, encoding: "utf8", timeout: 15000, maxBuffer: 16 * 1024 * 1024 });
+  const result = spawnSync("omp", args, { cwd, env: { ...env, HOME: home }, encoding: "utf8", timeout: 15000, maxBuffer: 16 * 1024 * 1024 });
   if (result.error?.code === "ENOENT") throw new Error(`${command} failed: omp not found on PATH; install OMP or add it to PATH`);
   if (result.error || result.status !== 0) {
     throw new Error(`${command} failed: ${result.error?.message ?? `exit ${result.status}`}\n${result.stderr || result.stdout || ""}`);
   }
   return result;
 }
+function run(...args) { return runIn(project, home, ...args); }
 function json(...args) {
   const result = run(...args);
   try { return JSON.parse(result.stdout); }
@@ -63,11 +64,7 @@ try {
   const expected = new Map();
   for (const skill of entry.skills) {
     const file = join(root, skill, "SKILL.md");
-    const match = readFileSync(file, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
-    assert(match, `${file}: missing frontmatter`);
-    const doc = parseDocument(match[1], { strict: true, uniqueKeys: true });
-    assert(!doc.errors.length, `${file}: invalid frontmatter`);
-    const data = doc.toJS();
+    const data = readSkillMetadata(file);
     assert(!expected.has(data.name), `Duplicate catalog skill name ${data.name}`);
     expected.set(data.name, { dir: join(cache, skill), hide: data["disable-model-invocation"] === true });
   }
@@ -99,6 +96,8 @@ try {
     assert(bytesEqual(join(source, path), join(cache, path)), `Protocol asset differs: ${asset}`);
     assert(run("read", `skill://egm-protocol/${asset}`).stdout.includes(readFileSync(join(source, path), "utf8").trim()), `Protocol asset URI differs: ${asset}`);
   }
+  const smells = "skills/engineering/code-review/SMELL-BASELINE.md";
+  assert(run("read", "skill://code-review/SMELL-BASELINE.md").stdout.includes(readFileSync(join(source, smells), "utf8").trim()), "Code review smell baseline URI differs");
   for (const [asset, heading] of [["WHOLE-SPEC.md", "# Deliver a whole spec"], ["EXECUTION.md", "# Execute atomic work"]]) {
     const path = `skills/engineering/egm/${asset}`;
     assert(bytesEqual(join(source, path), join(cache, path)), `Installed EGM asset differs: ${asset}`);
@@ -128,9 +127,42 @@ try {
     const result = spawnSync("omp", ["read", uri], { cwd: standalone, env: { ...env, HOME: standaloneHome }, encoding: "utf8", timeout: 15000 });
     assert(result.status === 0 && result.stdout.includes(text), `Standalone linked install failed to read ${uri}: ${result.stderr}`);
   }
+  const coreProject = join(scratch, "core");
+  const coreHome = join(scratch, "core-home");
+  const coreDir = join(coreProject, ".omp", "skills");
+  mkdirSync(coreDir, { recursive: true });
+  mkdirSync(coreHome);
+  const core = new Map();
+  for (const name of coreSkills) {
+    const installed = expected.get(name);
+    assert(installed && !core.has(name), `Unknown or duplicate core skill ${name}`);
+    const dir = join(coreDir, name);
+    const packaged = join(source, relative(cache, installed.dir));
+    symlinkSync(packaged, dir, "dir");
+    core.set(name, { dir, packaged, hide: installed.hide });
+  }
+  const coreResult = runIn(coreProject, coreHome, "skill", "list", "--json");
+  const coreListing = JSON.parse(coreResult.stdout);
+  assert(!coreListing.warnings?.length && !coreResult.stderr.trim(), "Unexpected core discovery warnings");
+  const coreSeen = new Set();
+  for (const { name, hide, filePath } of coreListing.skills) {
+    const want = core.get(name);
+    assert(want && !coreSeen.has(name), `Extra or duplicate core discovery: ${name}`);
+    // OMP builds differ on whether a standalone listing preserves the symlink.
+    assert([want.dir, want.packaged].some((dir) => filePath === join(dir, "SKILL.md")) &&
+      hide === want.hide, `${name}: unexpected core path or visibility: ${filePath}, ${hide}`);
+    coreSeen.add(name);
+    for (const file of skillFiles(want.packaged)) {
+      if (!/\.(md|json)$/.test(file) || file.endsWith("/SKILL.md") || file.endsWith("/SOURCES.md")) continue;
+      const asset = relative(want.packaged, file);
+      const content = readFileSync(file, "utf8").trim();
+      assert(runIn(coreProject, coreHome, "read", `skill://${name}/${asset}`).stdout.includes(content), `Core asset URI differs: ${name}/${asset}`);
+    }
+  }
+  assert(coreSeen.size === core.size, `Missing core skills: ${[...core.keys()].filter((name) => !coreSeen.has(name)).join(", ")}`);
   const collisions = [
-    { name: "egm-review", hide: true, marker: "Upstream public name fixture.", packagedText: "# Review" },
-    { name: "code-review", hide: false, marker: "Foreign model helper fixture.", packagedText: "When a caller supplies a task scope and pre-edit snapshots" },
+    { name: "egm-review", hide: true, marker: "Upstream public name fixture." },
+    { name: "code-review", hide: false, marker: "Foreign model helper fixture." },
   ];
   for (const { name, marker } of collisions) {
     const fixtureDir = join(project, ".omp", "skills", name);
@@ -139,7 +171,7 @@ try {
   }
   const collision = json("skill", "list", "--json");
   assert(collision.warnings?.length, "Expected collision warnings for shared upstream names");
-  for (const { name, hide, marker, packagedText } of collisions) {
+  for (const { name, hide, marker } of collisions) {
     const fixture = join(project, ".omp", "skills", name, "SKILL.md");
     const bare = collision.skills.find((skill) => skill.name === name);
     assert(bare?.hide === false && realpathSync(bare.filePath) === realpathSync(fixture), `The local ${name} did not win the bare name as a model-invoked entry`);
@@ -148,6 +180,7 @@ try {
     assert(installed?.hide === hide, `Installed ${name} alias missing from cache or has the wrong invocation mode`);
     assert(run("read", `skill://${name}`).stdout.includes(marker), `Bare ${name} did not resolve to the local fixture`);
     const viaAlias = run("read", `skill://${installed.name}`).stdout;
+    const packagedText = skillBody(readFileSync(join(expected.get(name).dir, "SKILL.md"), "utf8")).trim();
     assert(viaAlias.includes(packagedText) && !viaAlias.includes(marker), `Installed ${name} alias did not resolve to leankit`);
     rmSync(join(project, ".omp", "skills", name), { recursive: true });
   }
@@ -160,7 +193,7 @@ try {
   assert(run("read", "skill://ask-leankit/PHASE-BOUNDARIES.md").stdout.includes(marker), "Named upgrade did not refresh URI asset");
   assert(bytesEqual(join(source, asset), join(cache, asset)), "Named upgrade did not refresh cached asset bytes");
   const hidden = [...expected.values()].filter((skill) => skill.hide).length;
-  console.log(`${seen.size} skills loaded: ${hidden} user-invoked, ${seen.size - hidden} model-invoked. Same-version refresh passed.`);
+  console.log(`${seen.size} skills loaded: ${hidden} user-invoked, ${seen.size - hidden} model-invoked. Core-only (${coreSeen.size}) and same-version refresh passed.`);
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

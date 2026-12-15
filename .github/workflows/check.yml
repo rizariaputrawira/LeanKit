@@ -31,6 +31,12 @@ jobs:
       - name: Check notices
         run: npm run check-notices
 
+      - name: Check token budget audit
+        run: node --test scripts/check-token-budget.test.mjs
+
+      - name: Enforce shipped token budgets
+        run: npm run audit-token-budget -- --check
+
       - name: Check plugin version
         run: npm run check-plugin-version
 

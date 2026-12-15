@@ -22,6 +22,8 @@ In OMP, the 128 KiB serialized limit covers the whole batch, including evidence.
 
 The OMP smoke check verifies installed adapter bytes, not live provider behavior.
 
+Integrated [egm](./egm.md) can use one fresh reviewer for standard plans when Design and Readiness can see the same exact scope and evidence. The report contains two separately attributed sections from **one** independent reviewer, not two independent opinions. If that job cannot complete, neither axis ran to completion. Other EGM entries retain their own lens choices.
+
 Explicit [deep review](./egm-review.md#review-modes) uses two independent batches against the same frozen revision. After a revision, a targeted recheck shares only the selected exact prior findings and approved supporting sources with the revision reviewer. It reports against the new revision, without closing old IDs or certifying unreviewed areas. Only fresh batches A and B can provide full deep coverage of the new bytes.
 
 For integrated `egm`, the [proposal gate](./egm.md#one-plan-one-loop) also requires exact-revision coverage or an explicit same-revision waiver before proposal and before execution. The targeted report stays separate.

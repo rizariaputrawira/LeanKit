@@ -111,7 +111,9 @@ For separately installed entries, check [single-skill dependencies](./README.md#
 
 ### Single-skill dependencies
 
-Install each listed dependency in the same harness and scope before the corresponding step, recursively applying this table to each dependency. Core means the normal route that reaches that step, not preflight for every input. For selective installs, select dependencies from both engineering and productivity buckets; for separate installs, use the same `--skill=<name>` recipe for each selected entry. Do not assume the installer resolves dependencies automatically.
+For a skills-only selection, start with these 14 core skills: `ask-leankit`, `egm`, `egm-protocol`, `grilling`, `grill-with-docs`, `domain-modeling`, `codebase-design`, `tdd`, `code-review`, `diagnosing-bugs`, `implement`, `pr`, `handoff`, and `setup-leankit`. Extended is every other catalog entry. Use the complete-directory selective install route above; it does not install the OMP Goldfish adapter. Use the full plugin for live Goldfish review. In OMP, `hide: true` excludes a skill from model discovery, not human access.
+
+Install dependencies in the same harness and scope before the branch that needs them. In the table, Core means required on the indicated route, not preflight for every input. Select complete directories from either bucket or repeat the `--skill=<name>` recipe for each. The installer does not resolve dependencies. `research` and `prototype` are conditional additions, not substitutes; `ask-leankit` maps the full catalog and asks for installation only when the recommended branch needs it.
 
 | Entry | Core | Conditional |
 | --- | --- | --- |
@@ -187,7 +189,7 @@ Skills for day-to-day software engineering.
 - **[tdd](./skills/engineering/tdd/SKILL.md)**: Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model: challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
-- **[code-review](./skills/engineering/code-review/SKILL.md)**: Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run in independent sub-agents so neither pollutes the other.
+- **[code-review](./skills/engineering/code-review/SKILL.md)**: Fixed-point Standards and Spec review in fresh children, combined for small text changes and separate when independence is required.
 - **[pr](./skills/engineering/pr/SKILL.md)**: The shape a pull request body should take: a summary as the smallest visual that makes the change clear, before/after evidence that it works, and a merge-danger call (one-way or two-way door, plus blast radius).
 - **[wizard](./skills/engineering/wizard/SKILL.md)**: Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
 

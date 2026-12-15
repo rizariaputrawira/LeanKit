@@ -1,6 +1,6 @@
 ---
 name: egm-draft
-description: Turn a brief or notes into a complete design draft.
+description: Turn notes into a design draft.
 disable-model-invocation: true
 ---
 

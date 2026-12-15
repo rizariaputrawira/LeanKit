@@ -1,6 +1,6 @@
 ---
 name: egm-resolve
-description: Resolve a Goldfish review report with explicit approval for document edits.
+description: Resolve Goldfish findings with approved edits.
 disable-model-invocation: true
 ---
 

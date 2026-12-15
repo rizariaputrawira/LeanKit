@@ -141,9 +141,9 @@ Some user-invoked skills set `disable-model-invocation: true`, so the harness ca
 
 The summaries in the router are for orientation. A past report described a recommendation to skip [to-spec](./to-spec.md) without reading it. The router now explicitly asks the agent to read the skill before describing it or recommending that you skip it. If the trace shows no read, ask it to consult the skill before acting on that advice.
 
-**Why is it prose instead of a numbered checklist?**
+**Why didn't it give me the full sequence?**
 
-It is a fair complaint. An open issue argues that most of the routing is deterministic and that the narrative makes it hard to scan. Nothing stops you asking for the compressed form: "just give me the sequence" gets you the sequence. The prose carries the conditional part: the branches, where a human decision is expected, and where to clear or compact between steps. A flat checklist drops exactly that.
+The router picks the shortest branch and stops. It opens the context decision tree only at a phase boundary, so a finished design can go straight to [egm-review](./egm-review.md), while a bug-only diff goes to OMP's native `/review`. Neither starts automatically. With a selective install, the router asks for a missing skill only when the selected branch needs it.
 
 **Can it route over my own skills, or another author's?**
 
@@ -160,7 +160,7 @@ Check the changelog for a rename before assuming it is gone. `writing-great-skil
 ## It's working if
 
 - It ends by naming what to type and stops there, instead of starting the work itself.
-- The route it gives back mentions where to clear or compact context and where you are expected to review, not just a list of skill names.
+- At a phase boundary it recommends one context action; it does not apply that decision tree mid-phase.
 - Where two skills are close, it says which one and why the other is wrong for you.
 - Any claim it makes about another skill's behaviour shows up in the trace as it reading that skill's `SKILL.md`.
 - You recognise your own situation in what it hands back, rather than the nearest generic scenario.
