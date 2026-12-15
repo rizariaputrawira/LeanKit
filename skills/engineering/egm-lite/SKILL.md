@@ -1,6 +1,6 @@
 ---
 name: egm-lite
-description: Plan, implement and optionally review one small change with explicit gates.
+description: Deliver one small change with explicit gates.
 disable-model-invocation: true
 ---
 
@@ -8,30 +8,32 @@ disable-model-invocation: true
 
 # Small-change checklist
 
-Run this workflow only when the human explicitly starts this named skill. If it was loaded implicitly or by another workflow, recommend it to the human and stop before executing any step.
+Human start only: otherwise recommend `egm-lite` and stop.
 
-Load `egm-protocol` using the active harness. In Oh My Pi, read `skill://egm-protocol`. Otherwise prefer the host's skill loader or exposed installed `SKILL.md` path; if neither is exposed, accept an exact installed `SKILL.md` path supplied by the human. Verify the file's `name` and model-invoked status from metadata and honor known host disables or exclusions. Resolve companions relative to that file and follow its instructions. Never search guessed host directories or silently choose an ambiguous namesake. If missing, inaccessible or ambiguous, name `egm-protocol`, request installation or the intended locator as applicable, and stop before the dependent step. Follow its artifact, reviewer and resolution references. Apply the same loading contract to other named dependencies.
+Load `egm-protocol` via host loader/installed path (OMP: `skill://egm-protocol`, collision alias from `omp skill list --json`); use human-supplied exact installed `SKILL.md` only if neither is exposed. Verify leankit origin, name, model-invoked metadata and host exclusions; resolve assets beside the file. If missing/inaccessible/ambiguous, name it and request installation or locator; stop the dependent step. Follow its artifact, review and resolution rules; use the same loader contract for `tdd`.
 
 ## Critique and checklist
 
-Accept a small change, or ask for it if missing. Inspect the named targets, relevant callers, tests and contracts; challenge scope, assumptions, risks and alternatives. Ask only the questions needed to settle scope. If the change is too large for one small checklist, explain and offer a human-invoked design workflow instead. Do not make production edits during critique.
+Ask for the change if missing; inspect targets/callers/tests/contracts, challenge assumptions, scope, risks and alternatives. Ask only scope-settling questions. Too large for one checklist → explain and offer a human-started design workflow. No production edits.
 
-Create `lite-checklist.md` using the shared artifact location and naming rules. Include the settled scope, acceptance criteria, runnable scoped test commands or an explicit reason none apply, assumptions and unknowns, and each exact file to create, modify or delete. Identify unresolved decisions rather than inventing them. Give the exact path and offer `review checklist`, `revise`, or `proceed`. An explicit reply or non-timed-out form submission is consent; cancellation or timeout leaves the checklist and remains in this phase. Use native `ask` for bounded decisions when available, otherwise chat.
+Write `lite-checklist.md` under artifact rules: settled scope, acceptance criteria, runnable scoped tests (or reason none), assumptions/unknowns, exact creates/edits/deletions. Surface unresolved decisions. Give exact path and offer `review checklist`, `revise`, `proceed`; use native `ask` or chat. Explicit reply or non-timed-out submission counts; cancellation/timeout stays here.
 
 ## Optional checklist review
 
-On explicit `review checklist`, freeze the checklist and prepare a full-file `readiness` job under `egm-protocol`'s `REVIEWERS.md` host dispatch policy. If interrupted before dispatch, pause until the human explicitly resumes and the prepared revision is rechecked, or the human chooses a different checklist action. Otherwise present the shared report with status, findings and exact paths, then stop for the user's next instruction. Revise the checklist only as requested.
+Only on `review checklist`: freeze full checklist and send `readiness` per `REVIEWERS.md`. Pre-dispatch interruption pauses; explicitly resume after revision check or choose another action. Otherwise report actual status, findings and exact paths; wait. Revise only on request.
 
 ## Execution
 
-Only an explicit `proceed` authorizes the task, and only with an existing checklist and settled scope. Task consent does not grant write permission in a restricted host plan or review mode. In active OMP plan mode, follow the Plan Review bridge in `egm-protocol`'s `ARTIFACTS.md`, including native `propose <slug>` and a successful return with approval before production edits. In another host's restricted mode, use its verified native transition and wait for write permission. If none is exposed, hand back the exact accessible checklist pointer, ask the human to return through the host's permitted execution route, and stop before production edits.
+Require explicit `proceed`, existing checklist, settled scope and writable host. OMP `/plan`: use `ARTIFACTS.md` Plan Review bridge, native `propose <slug>` and successful approval before production edits. Else use verified native transition; if unavailable, give accessible checklist locator and stop before edits pending permitted execution.
 
-Once writing is permitted, before the first edit, freeze the approved checklist under the shared snapshot rules. Record the starting Git revision when available and capture the exact initial bytes or explicit absence of every approved target, including staged, unstaged and untracked content. Distinguish zero bytes from absence. Store these task-specific baselines in the run's allowed artifact storage. Do not stage files to capture them. If baseline coverage cannot be recorded, stop before editing.
+Once writable, freeze approved checklist before edits. Record starting Git revision if available; store exact initial bytes or absence for every target (staged/unstaged/untracked; distinguish empty/absent) in allowed run storage without staging. Stop if coverage incomplete.
 
-Execute only approved targets and run only scoped checks. If the user requested test-first work, load `tdd` using the dependency loading contract above before test-first execution. Preserve unrelated user changes, including pre-existing staged and untracked work. Report scope, results and any unverified checks; do not commit, push or close tickets. Offer `review changes` and stop.
+Execute only approved targets/scoped checks; for requested test-first work load `tdd` as above (OMP: `skill://tdd`). Preserve unrelated work including staged/untracked. Report scope, results, unverified checks; no commit, push or ticket closure. Offer `review changes` and stop.
 
 ## Optional change review
 
-On explicit `review changes`, require the frozen checklist and complete before/after coverage of the approved targets. If any baseline or after state cannot be established, do not dispatch. Make explicit review-time copies of both sides and dispatch the `change-acceptance` lens under `REVIEWERS.md`'s host policy. Send only the frozen checklist as the full-file snapshot and two evidence items per target, labeled `before <relative-path> [present|empty|absent]` and `after <relative-path> [present|empty|absent]` with the actual state. For nonempty present files use exact text; for `empty` use `File present (0 bytes)`, for `absent` use `File absent`. Existing edits in the baseline are not task changes. On interruption before dispatch pause without a verdict; resume only on explicit instruction after rechecking the prepared revision and evidence. Otherwise write a `Resolution: review only` report, even if incomplete. Review never authorizes follow-up changes.
+Only on `review changes`: require frozen checklist and complete before/after target coverage; otherwise no dispatch. Copy both sides at review time; send `change-acceptance` per `REVIEWERS.md` with only full frozen checklist and two evidence items per target: `before <relative-path> [present|empty|absent]` and `after <relative-path> [present|empty|absent]` with actual state. Nonempty: exact text; empty: `File present (0 bytes)`; absent: `File absent`. Baseline edits aren't task changes.
 
-For a standalone diff bug hunt, recommend native `/review` in OMP or the host's bug-review flow. For a fixed-point Standards and Spec audit, ask the human to run `code-review` using the host's skill command. Neither is an automatic gate.
+Pre-dispatch interruption pauses without verdict; resume explicitly after rechecking revision and evidence. Otherwise write `Resolution: review only`, even if incomplete; no follow-up edits authorized.
+
+Diff bug hunt → native OMP `/review` or host equivalent; fixed-point Standards/Spec audit → human-started `code-review` via host command. Neither is automatic.

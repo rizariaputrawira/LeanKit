@@ -1,6 +1,6 @@
 ## What it does
 
-`code-review` reviews the diff between your working tree and a fixed point you name (a commit, a branch, a tag, `main`, `HEAD~5`) along two axes. **Standards** asks whether the code follows how this repo writes code. **Spec** asks whether the code does what the originating issue or spec asked for. Each axis runs in its own sub-agent so neither sees the other's reasoning.
+`code-review` reviews changes since a fixed point you name (a commit, branch or tag) along two axes. **Standards** asks whether the code follows the repo's rules. **Spec** asks whether it delivers the agreed requirements. The two sections remain distinct even when one fresh reviewer writes both.
 
 The skill never merges or re-ranks the two axes. The report ends with a worst issue *per axis* and declines to name a single winner across them. A change can pass one axis and fail the other. Code that follows every convention but implements the wrong thing passes Standards and fails Spec. Code that does exactly what the ticket asked but breaks the repo's conventions does the reverse. A blended verdict lets the passing axis hide the failing one.
 
@@ -22,7 +22,7 @@ You must supply the fixed point. If you do not, the skill asks for one rather th
 
 ## Prerequisites
 
-The Standards axis needs nothing. It reads whatever the repo documents (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, and the like) and falls back on a built-in baseline when the repo documents nothing.
+The Standards axis reads the repo's rules (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, and the like) and an installed smell baseline. It is incomplete if that companion is missing. No tracker setup is required for Standards.
 
 The Spec axis needs a spec to exist and be findable. It looks in this order:
 
@@ -44,6 +44,12 @@ Only resolving tracker references requires [setup-leankit](./setup-leankit.md). 
 
 This design exists to avoid a generic review skill that does not know your standards. Such a skill flags what is deliberate in your codebase and misses the invariants your codebase depends on. So the repo's own documentation is the primary source on the Standards axis, and **the repo always overrides**.
 
+| Evidence | Reviewer selection |
+| --- | --- |
+| Both axes, complete text diff of at most 300 added-plus-deleted lines and 5 changed files | One fresh read-only child on the selected diff, with two report sections |
+| Larger, binary or unmeasurable changes, `implement-spec` integration, or an explicit two-axis or independent review request | Separate fresh Standards and Spec reviewers when both axes are available |
+| Standards-only or no spec | Standards only, with Spec `not requested` or `no spec available` |
+
 The **smell baseline** sits under the repo's standards. It is twelve code smells from chapter 3 of Fowler's _Refactoring_: Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, Middle Man, Refused Bequest. Each is a labelled heuristic ("possible Feature Envy"), never a hard violation. Each states what the smell is and how to fix it, so a finding comes with a fix attached rather than only a complaint. Both axes skip anything your linter already enforces.
 
 ## Common questions
@@ -60,11 +66,11 @@ If you deliberately fork and rename the entry, migrate both named callers and th
 
 Each brief now instructs its fresh leaf to work read-only and perform its axis directly without invoking `code-review` or spawning agents. This prompt guard is not access control. In OMP, results can arrive inline or be delivered automatically in the background; the caller does not poll for them.
 
-An axis that cannot start or fails is marked `incomplete` with a reason, not a pass. Hosts limited to one child at a time run the axes serially in separate fresh children. Without fresh children the skill does not substitute an inline review. A completed axis with no findings is different; when no spec exists, the Spec section says `no spec available`.
+An axis that cannot start, fails or is omitted from a combined response is `incomplete` with a reason. Valid sections are kept. When separate reviewers are needed, hosts without parallel dispatch use serial fresh children; no inline review substitutes for a missing reviewer.
 
 **Should I run it in the same session that wrote the code?**
 
-The two axes run in fresh children even when the authoring session calls the skill. A separate session can still help you inspect the results independently.
+Review leaves are fresh even inside the authoring session, with inherited conversation disabled where supported. A combined leaf gives one opinion in two sections. Ask explicitly for independent axes if you need two opinions.
 
 **After every ticket, or once at the end?**
 

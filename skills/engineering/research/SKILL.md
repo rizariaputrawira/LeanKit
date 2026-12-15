@@ -1,6 +1,6 @@
 ---
 name: research
-description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated.
+description: Investigate a topic, docs or API facts from primary sources and record the findings.
 ---
 
 If you are already assigned research as a child, perform the job below directly. Otherwise, if a fresh write-capable child can start and native policy permits one-off delegation, delegate exactly one job to it, preferring background execution when offered. If no such child can start or native policy prohibits one-off delegation, perform the job directly; do not pad a batch.

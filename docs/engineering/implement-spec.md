@@ -30,7 +30,7 @@ Local Markdown spec and ticket files are read from the integration checkout, eve
 
 Conflicts leave the integration branch untouched and the affected worktree available for recovery. Successfully merged worktrees are removed.
 
-The tracker decides whether a pull request exists at all. If your tracker closes work through PRs, or you ask for one, the skill opens a draft PR after the first merge. The final review receives the original base commit and resolved spec. If an axis is incomplete, the branch and recovery evidence remain available, and the run does not mark the PR ready or close tickets. Material fixes require refreshed proof and affected review axes.
+The tracker decides whether a pull request exists at all. If your tracker closes work through PRs, or you ask for one, the skill opens a draft PR after the first merge. The final review receives the original base and resolved spec. Integration always uses separate Standards and Spec reviewers, even for a small diff. If an axis is incomplete, the branch and recovery evidence remain available, and the run does not mark the PR ready or close tickets. Material fixes require refreshed proof and affected review axes.
 
 Implementers talk to the orchestrator through [context pointers](./reference-terms.md#context-pointer) (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries. This keeps each subagent's prompt small and leaves room in the orchestrator's window for the graph.
 
@@ -46,7 +46,7 @@ No, not any more. One user who liked the in-progress version had exactly this co
 
 **Its review and fix loop ran for hours, or kept "fixing" tickets that hadn't been built yet.**
 
-Both happen when `code-review` runs anywhere other than the one point the skill gives it. It compares the code against the whole spec, so it only makes sense once every ticket has landed. If it runs mid-run, every unbuilt ticket reads as a failure. The agent then builds that ticket, and that triggers another review. At the end, the skill runs `code-review` once and sends every finding to one fix subagent, but it doesn't yet say when to stop after that fix. One user reported a five-ticket feature where "the review and fix loop took roughly four hours". If you see a second broad review start, tell it to run focused checks for the fixed findings and stop. Expect that first review to find real problems. The run's output is a draft that the review completes, not something to ship on its own.
+Whole-spec review starts only after all tickets land. Before then, unbuilt tickets read as failures and can trigger unnecessary implementations and review rounds. After a fix, refresh proof and the affected axes against the new revision; do not restart the entire delivery or keep reviewing unchanged axes.
 
 **Does it drive tdd like implement does?**
 

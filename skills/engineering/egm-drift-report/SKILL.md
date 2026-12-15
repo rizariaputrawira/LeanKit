@@ -1,6 +1,6 @@
 ---
 name: egm-drift-report
-description: Compare Markdown contracts with working-tree code in both directions.
+description: Report two-way drift between contracts and code.
 disable-model-invocation: true
 ---
 

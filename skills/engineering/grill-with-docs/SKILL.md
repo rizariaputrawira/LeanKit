@@ -1,11 +1,10 @@
 ---
 name: grill-with-docs
-description: A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.
+description: Sharpen a plan and record domain decisions.
 disable-model-invocation: true
 ---
 
-Run this workflow only when the human explicitly starts this named skill. If it was loaded implicitly or by another workflow, recommend it to the human and stop before executing any step.
+Run only on a human's explicit selection or request by name; otherwise recommend this skill and stop.
 
-Load the named skill using the active harness. In Oh My Pi, read `skill://<name>`. Otherwise prefer the host's skill loader or exposed installed `SKILL.md` path; if neither is exposed, accept an exact installed `SKILL.md` path supplied by the human. Verify the file's `name` and model-invoked status from metadata and honor known host disables or exclusions. Resolve companions relative to that file and follow its instructions. Never search guessed host directories or silently choose an ambiguous namesake. If missing, inaccessible or ambiguous, name the dependency, request installation or the intended locator as applicable, and stop before the dependent step.
-
-Load `grilling`, then `domain-modeling`.
+Load and follow `grilling`, then `domain-modeling`, through the host loader or exposed installed path. In OMP read `skill://<name>` using the actual alias on collision and LeanKit origin from `omp skill list --json`. Require verified LeanKit provenance, expected name and model-invoked metadata; honor host exclusions and resolve companions relative to the installed file.
+Without a loader or exposed path, accept the human's exact installed `SKILL.md` path; never guess. If missing, inaccessible or ambiguous, name the dependency, request installation or the intended locator, and stop only the dependent step.

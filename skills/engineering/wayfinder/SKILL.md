@@ -1,145 +1,101 @@
 ---
 name: wayfinder
-description: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.
+description: Chart and resolve a map of decision tickets.
 disable-model-invocation: true
 ---
 
-Run this workflow only when the human explicitly starts this named skill. If it was loaded implicitly or by another workflow, recommend it to the human and stop before executing any step.
+Run only on a human's explicit selection or request by name; otherwise recommend this skill and stop.
 
-A loose idea has arrived, too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision tickets** (questions whose resolution is a decision, not slices of a build to execute) one at a time until the route is clear.
-
-The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic: engineering work, course content, whatever fits the shape.
+Chart a shared tracker map for an idea too large or uncertain for one session. Its tickets resolve decisions on the way to a destination (a spec, decision, or change), across any domain.
 
 ## Tracker prerequisite
 
-Use the project-provided tracker config pointer when available; otherwise read `<project>/docs/agents/issue-tracker.md`. Read its "Wayfinding operations" section, including for explicitly configured local markdown. Do not infer a tracker from the remote. If the required file is absent or unreadable, or configuration conflicts, report the named file or conflict and stop before accessing or publishing to the tracker. When setup is needed, offer human-started `setup-leankit` using verified current-harness syntax (`/skill:setup-leankit` in Oh My Pi).
+Before tracker access or writes, read the project's tracker pointer or `<project>/docs/agents/issue-tracker.md`, including **Wayfinding operations** for local Markdown too. Never infer a tracker from a remote. Name any missing/unreadable file or conflict and stop tracker work; for setup, offer human-started `setup-leankit` (`/skill:setup-leankit` in OMP; otherwise verify host syntax).
 
 ## Plan, don't do
 
-Wayfinder is **planning** by default: each ticket resolves a decision, and the map is done when the way is clear, with nothing left to decide before someone goes and does the thing. The pull to just do the work is usually the signal you've reached the edge of the map and it's time to hand off. An effort can override this in its **Notes**, carrying execution into the map itself, but absent that, produce decisions, not deliverables.
+Produce decisions, not deliverables, unless map **Notes** explicitly include execution. Hand off when the route is clear.
 
 ## Refer by name
 
-Every map and ticket is an issue, so it has a **name**: its title. In everything the human reads (narration, the map's Decisions-so-far), refer to it by that name, never by a bare id, number, or slug. A wall of `#42, #43, #44` is illegible; names read at a glance. The id and URL don't vanish; a name wraps its link, but they ride _inside_ the name, never stand in for it.
+Use issue titles in human-facing text and pointers, wrapping links in the titles rather than citing bare IDs, numbers, or slugs.
 
 ## The Map
 
-The map is a single issue on this repo's issue tracker, labelled `wayfinder:map`, the canonical artifact. Its tickets are child issues of the map.
-
-The map is an **index**, not a store. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place, its ticket, so the map never restates it, only gists it and links.
-
-The configured tracker determines how to store the map and its child tickets, record blocking, and query the frontier.
+One canonical `wayfinder:map` issue with child tickets, using the configured tracker's storage, blocking and frontier operations. The map indexes answers, which live only on their tickets.
 
 ### The map body
 
-The whole map at low resolution, loaded once per session. Open tickets are **not** listed: they are open child issues, found by query.
+Load this overview once per session; query open children rather than listing them here.
 
 ```markdown
 ## Destination
-
-<what reaching the end of this map looks like: the spec, decision, or change this effort is finding its way to. One or two lines; every session orients to it before choosing a ticket.>
+<spec, decision, or change; one or two lines>
 
 ## Notes
-
-<domain; skills every session should consult; standing preferences for this effort>
+<domain, skills to consult, standing preferences>
 
 ## Decisions so far
-
-<!-- the index: one line per closed ticket, enough to judge relevance, then zoom the link for the detail the ticket holds -->
-
-- [<closed ticket title>](link): <one-line gist of the answer>
+- [<closed ticket title>](link): <one-line answer gist>
 
 ## Not yet specified
-
-<!-- see "Fog of war": in-scope fog you can't ticket yet; graduates as the frontier advances -->
+<in-scope fog>
 
 ## Out of scope
-
-<!-- see "Out of scope": work ruled beyond the destination; closed, never graduates -->
+<ruled-out work>
 ```
 
 ### Tickets
 
-Each ticket is a **child issue** of the map; the tracker's issue id is its identity. Its body is the question, sized to one 100K token agent session:
+One child issue per question, identified by tracker ID and sized to one 100K-token session:
 
 ```markdown
 ## Question
-
-<the decision or investigation this ticket resolves>
+<decision or investigation>
 ```
 
-Each ticket carries a `wayfinder:<type>` label, one of `research`, `prototype`, `grilling`, `task` (see [Ticket Types](#ticket-types)). `wayfinder:` labels are the only labels a map and its tickets carry, never a triage label like `ready-for-agent`: they are decisions, not implementation work.
-
-A session **claims** a ticket by assigning it to the dev driving the map, **first**, before any work, so concurrent sessions skip it. That assignee _is_ the claim: an open, unassigned ticket is unclaimed.
-
-Blocking uses the tracker's **native** dependency relationship: essential because it renders the frontier _visually_ in the tracker's own UI, so the human sees what's takeable without opening the map. Only a tracker that lacks native blocking falls back to a body convention. A ticket is **unblocked** when every ticket blocking it is closed; the **frontier** is the open, unblocked, unclaimed children, the edge of the known.
-
-The answer isn't part of the body; it's recorded on resolution (see [Work through the map](#work-through-the-map)). Assets created while resolving a ticket are linked from the issue, not pasted in.
+Use only `wayfinder:` labels: `wayfinder:<type>` on children, never triage labels such as `ready-for-agent`. Claim via assignment to the driving dev before work (or configured local equivalent). Only use body-based blocking when native, UI-visible dependencies are unavailable. Frontier = open, unassigned/unclaimed children with all blockers closed. Record answers on resolution, linking assets rather than pasting them.
 
 ## Ticket Types
 
-Every ticket is either **HITL** (human in the loop, worked _with_ a human who speaks for themselves) or **AFK**, driven by the agent alone. A HITL ticket only resolves through that live exchange; the agent never stands in for the human's side of it (a grilling agent that answers its own questions has broken this).
+HITL resolves only through live exchange: never answer for the human. AFK is agent-driven.
 
-Load the named skill using the active harness. In Oh My Pi, read `skill://<name>`. Otherwise prefer the host's skill loader or exposed installed `SKILL.md` path; if neither is exposed, accept an exact installed `SKILL.md` path supplied by the human. Verify the file's `name` and model-invoked status from metadata and honor known host disables or exclusions. Resolve companions relative to that file and follow its instructions. Never search guessed host directories or silently choose an ambiguous namesake. If missing, inaccessible or ambiguous, name the dependency, request installation or the intended locator as applicable, and stop before the dependent step. Include these instructions and any human-supplied locator in each research subagent's brief.
+**Load and follow one skill at a time in order.** Use the host loader/installed path; in OMP read `skill://<name>` using the actual alias on collision and LeanKit origin from `omp skill list --json`. Require verified LeanKit provenance, expected name and model-invoked metadata, honor host exclusions, and resolve companions relative to the installed file.
+Without a loader or exposed path, accept the human's exact installed `SKILL.md` path; never guess. Name missing, inaccessible or ambiguous dependencies, request installation or the intended locator, and stop only their dependent steps. Include this contract and any exact locator in research briefs.
 
-- **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Charting delegates newly created frontier research as described below. When working a ticket directly, load `research` and perform it in this session, waiting for the note before resolving. Use when knowledge outside the current working directory is required.
-- **Prototype** (HITL): Load `prototype`. Links the prototype as an asset. Use when "how should it look" or "how should it behave" is the key question.
-- **Grilling** (HITL): Conversation. The default case. Always load `grilling`, then `domain-modeling`.
-- **Task** (HITL or AFK): Manual work that must happen before a _decision_ can be made: nothing to decide, prototype, or research, but the discussion is blocked until it's done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that _does_ rather than decides, and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the human a precise checklist (HITL). Resolved when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later tickets depend on.
+| Type | When and how |
+| --- | --- |
+| `research` · AFK | A decision needs outside knowledge (docs, third-party APIs, knowledge bases). Charting delegates eligible new tickets; otherwise load `research`, work here and wait for its note. |
+| `prototype` · HITL | Appearance or behavior is the question. Load `prototype`; link the asset. |
+| `grilling` · HITL | Default conversation route: load `grilling`, then `domain-modeling`. |
+| `task` · AFK/HITL | Manual prerequisite to a decision, not delivery of the destination (signup for API evaluation, provision access, move data to inspect its shape). Do it if possible, otherwise give the human a precise checklist. Resolve on completion and record actions and downstream facts (credential locations, URLs, counts). |
 
 ## Fog of war
 
-The map is _deliberately_ incomplete: don't chart what you can't yet see. Beyond the live tickets lies the **fog of war**: the dim view of decisions and investigations you can tell are coming but can't yet pin down, because they hang on questions still open. Resolving a ticket clears the fog ahead of it, graduating whatever's now specifiable into fresh tickets, one at a time, until the way to the destination is clear and no tickets remain.
-
-The map's **Not yet specified** section is where that dim view is written down: the suspected question, the area to revisit later. It's the undiscovered frontier _toward_ the destination: everything here is in scope, just not sharp enough to ticket. Write as loosely or as fully as the view allows; it doubles as a signpost for collaborators reading where the effort is headed.
-
-**Fog or ticket?** The test is whether you can state the question precisely now, _not_ whether you can answer it now.
-
-- **Ticket when** the question is already sharp, even if it's blocked and you can't act on it yet.
-- **Not yet specified when** you can't yet phrase it that sharply. Don't pre-slice the fog into ticket-sized pieces: it's coarser than a ticket, and one patch may graduate into several tickets, or none, once the frontier reaches it.
-
-**Not yet specified** excludes what's already decided (Decisions so far), what's already a live ticket, and what's out of scope (the next section).
+If you can state a precise question, create a ticket even if blocked. Otherwise record in-scope uncertainty under **Not yet specified** at its current resolution; don't pre-slice. Resolving tickets can graduate one patch into several tickets or none. Exclude decisions, existing tickets and out-of-scope work.
 
 ## Out of scope
 
-Fog only ever gathers _toward_ the destination. The destination fixes the scope, so work beyond it is **out of scope**: it isn't fog, and it doesn't belong in **Not yet specified**. It gets its own **Out of scope** section on the map: work you've consciously ruled out of _this_ effort. Scope, not sharpness, lands it here.
-
-Out-of-scope work never graduates (the frontier stops at the destination), so it returns only if the destination is redrawn, and then as a fresh effort, not a resumption.
-
-Ruling something out of scope is a scoping act, not a step on the route. When a ticket that already exists turns out to sit past the destination (mis-scoped in while charting, or exposed by a resolution), **close it** (a closed ticket is unambiguously off the frontier) and leave one line in the **Out of scope** section: the gist plus why it's out of scope, linking the closed ticket. It stays out of **Decisions so far**, which records the route actually walked; a scope boundary isn't a step on it.
+Scope is set by the destination, not by how sharp the question is. Out-of-scope work never graduates; a redrawn destination starts a fresh effort. Close any existing mis-scoped ticket and put its linked gist and exclusion reason under **Out of scope**, never **Decisions so far**.
 
 ## Invocation
 
-Two modes. Either way, **never resolve more than one ticket per session**, with the exception of research tickets.
+Resolve at most one ticket per session, except research.
 
 ### Chart the map
 
-User invokes with a loose idea.
-
-1. **Name the destination.** Load `grilling`, then `domain-modeling`, to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it's settled first.
-2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the user how they'd like to proceed.
-3. **Create the map** (label `wayfinder:map`): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
-4. **Create the tickets you can specify now** as child issues of the map, then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Write cross-references in that pass too, with real ids: a placeholder `#<n>` auto-links to an unrelated issue. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
-5. **Dispatch frontier research.** Select only newly created `research` tickets that are unblocked and unclaimed. If no fresh write-capable child can start, leave them open and unclaimed and point the user to **Work through the map**, where research runs directly. Otherwise, the parent claims each ticket using the tracker rules before dispatch, recording the prior local `Status:` or the assignee it adds so it can undo only its own claim. Request a fresh context window for each child and disable inherited conversation where supported. Batch independent children when possible; if only serial children are available, dispatch one at a time.
-
-   Give each leaf its ticket question, source constraints, output path, map and ticket context, and the complete dependency-loading paragraph from **Ticket Types**. Include this exact instruction: “Load research and do the research directly in this session. Do not spawn another agent.” Children write notes only; the parent alone claims, resolves, and edits the tracker and map.
-
-   - **Local Markdown:** Give the child the project-rooted absolute path to `<map-directory>/research/<ticket-filename-stem>.md` and require all note writes to use it. From a ticket under `issues/`, link it as `../research/<ticket-filename-stem>.md`. No remote or Git worktree is required.
-   - **Remote tracker:** Prepare a separate explicit Git worktree for each active child, on a new `research/<ticket-id>-<slug>` branch based on the chart's Git tip. Give the child its absolute worktree path, branch, and the note's absolute path inside that worktree. The child must verify its checkout and branch before writing, use the absolute note path for all note writes, and explicitly select the worktree for every Git command. In Oh My Pi, the task starts in the parent cwd, not the assigned worktree. Stage only the note, commit and push only that branch when publishing is available, and return a stable commit link. Never force-push or open a PR. If the branch cannot be published, leave the ticket unresolved rather than linking an unpublished note.
-
-   In Oh My Pi, use the live `task` schema: prefer one `context` plus `tasks[]` batch with common map references, and give each item its own `solutionSpace` and brief. If batching is unavailable, dispatch flat calls together, or use a one-element `steps` array instead of `task` only when offered by the schema. Omit agent and model overrides unless a specific capability is needed. Consume inline results or automatic background delivery; use `wait` only when blocked and available, otherwise end the turn for delivery. Never poll; `agent://<id>` is for artifact or truncation recovery, not status. On other hosts use their supported result mechanism.
-
-   As results arrive, validate each returned note exists and its link is usable, including a published stable commit link for remote tickets. Then the parent serially records the resolution, closes the ticket, and updates the map pointer. Leave failed or unstarted tickets unresolved and report each ticket and reason, preserving worktrees and other recovery artifacts. Undo only a claim made by this run: remove only its added assignee, or restore the previous local `Status:` only if still claimed by this run. If ownership cannot be verified, report the claim for manual recovery.
-6. Stop after delivered research completions have been handled: charting hand-resolves no nonresearch ticket.
+1. For a loose idea, load `grilling`, then `domain-modeling`, to settle the destination first. Grill breadth-first for decisions and first takeable steps. No fog and one session suffices? Stop and ask how to proceed.
+2. Create the map (`wayfinder:map`) with Destination, Notes, empty Decisions so far, and the fog. Create specifiable children before wiring blockers and cross-references in a second pass with real IDs (`#<n>` placeholders auto-link to unrelated issues).
+3. Delegate only **new, unblocked, unclaimed research**. Without fresh write-capable children, leave them open/unclaimed and point to [Work through the map](#work-through-the-map). Otherwise claim before dispatch; retain the previous local `Status:` or added assignee for recovery.
+4. Give each fresh child (disable inherited conversation where supported) the question, source constraints, map/ticket context, dependency contract above, output path, and exact instruction: “Load research and do the research directly in this session. Do not spawn another agent.” Children write notes only; parent owns tracker/map writes.
+   - **Local:** Give the absolute project path to `<map-directory>/research/<ticket-filename-stem>.md`; write only there. Link from `issues/` as `../research/<ticket-filename-stem>.md`. No remote or worktree needed.
+   - **Remote:** Per active child, create a separate worktree on `research/<ticket-id>-<slug>` from the chart's Git tip. Give absolute worktree and note paths and branch. Child verifies checkout and branch, writes at the absolute path and selects the worktree for every Git command (OMP starts tasks in parent cwd). Stage only the note; commit and push only that branch if publishing is available; return a stable commit link. No force-push or PR; no resolution for unpublished notes.
+   - **Dispatch:** Use host results; batch independent children or run serially if necessary. In OMP use live `task` schema: `context` + `tasks[]`, each with its brief and `solutionSpace`; flat calls together only if offered when batching is unavailable, one-element `steps` instead of `task` only if offered. Omit agent/model overrides absent a specific capability. Use inline/automatic delivery or blocking `wait` if available; otherwise end the turn for delivery. Never poll; `agent://<id>` is for artifact/truncation recovery.
+5. Validate note existence and usable link (published stable commit link on remote), then serially resolve, close and index each success. Report failures/unstarted tickets and reasons; leave unresolved and preserve worktrees/artifacts. Undo only this run's verified claim (remove its added assignee or restore previous local `Status:` if still this run's claim); report unverifiable ownership for manual recovery. Stop after delivered research results; charting resolves no nonresearch tickets.
 
 ### Work through the map
 
-User invokes with a map (URL or number). A ticket is **optional**: without one, you pick the next decision, not the user.
-
-1. Load the **map**: the low-res view, not every ticket body.
-2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: assign it to yourself before any work.
-3. Resolve it as the type its `wayfinder:<type>` label names (see [Ticket Types](#ticket-types)). Read the label, not just the body: the body never states the type. **Zoom as needed**: fetch the full body of any related or closed ticket on demand. For skills named in the `## Notes` block, verify each one's name and invocation status using the dependency contract above before loading it. Load only model-invoked skills; recommend human-only skills to the user to start. If in doubt about the ticket type, load `grilling`, then `domain-modeling`. For research, perform the research directly in this session and wait for its note before proceeding.
-4. Record the resolution: for research, first validate the note exists and its link is usable; for remote notes require a published stable commit link. Post the answer as a **resolution comment**, **close** the issue, and **append a context pointer** to the map's Decisions-so-far. If research fails or cannot be published, leave the ticket unresolved and preserve its artifacts.
-5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
-
-The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.
+1. On map URL/number, load its overview. Use a named ticket or pick first on the frontier in map order; claim it before work.
+2. Use its `wayfinder:<type>` label, not body; if unclear, load `grilling`, then `domain-modeling`. Zoom into related or closed ticket bodies on demand. Apply the dependency contract to Notes skills; recommend human-only skills, never load them as dependencies.
+3. Work the ticket directly. Research must produce a validated note/link as above; on failure or unavailable publishing leave unresolved and preserve artifacts. Otherwise post a resolution comment, close, and append a linked gist using configured tracker operations. If the ticket lies beyond the destination, close/index it under **Out of scope** instead.
+4. Graduate newly specifiable fog (create then wire, remove graduated entries). Rule other mis-scoped tickets out; update or delete tickets invalidated by the decision. Expect concurrent edits from parallel sessions on unblocked tickets.

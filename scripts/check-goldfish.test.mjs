@@ -147,6 +147,62 @@ test("interactive main session without a dialog API starts independent requests 
   ] });
 });
 
+const combined = {
+  id: "standard", lens: "combined", criteria: null,
+  snapshot: { label: "plan.md, lines 1-5", text: "PUBLIC_PLAN_CANARY: Replace queued with waiting.\n" },
+  evidence: [{ label: "status.txt", text: "SHARED_SOURCE_CANARY: queued\n" }],
+};
+const clean = { findings: [] };
+
+test("combined applies both rubrics in one isolated completion and preserves clean axes", async () => {
+  for (const design of [codeReport, clean]) {
+    const report = { design, readiness: clean };
+    const run = fixture({ complete: () => stopped(report) });
+    const result = await run.runInput(encodeJobs([combined]));
+    assert.equal(run.calls.length, 1);
+    const [, context, options] = run.calls[0];
+    assert.deepEqual(JSON.parse(context.messages[0].content), { snapshot: combined.snapshot, evidence: combined.evidence });
+    assert.match(context.systemPrompt, /Challenge interfaces, invariants, contracts/);
+    assert.match(context.systemPrompt, /Require explicit repository-relative write paths/);
+    assert.match(context.systemPrompt, /Apply the Design and Readiness rubrics separately/);
+    assert.match(context.systemPrompt, /\{"design":\{"findings":\[\]\},"readiness":\{"findings":\[\]\}\}/);
+    assert.doesNotMatch(JSON.stringify(context), /PARENT_\w+_CANARY|\/private\/parent-path/);
+    assert.equal(options.toolChoice, "none");
+    assert.deepEqual(result.details, { status: "finished", results: [
+      { id: "standard", lens: "combined", status: "completed", ...report },
+    ] });
+  }
+});
+
+test("malformed combined responses retry only that job and cannot complete either axis", async (t) => {
+  const cases = {
+    "missing axis": { design: clean },
+    "extra top-level key": { design: clean, readiness: clean, findings: [] },
+    "extra section key": { design: { ...clean, paraphrase }, readiness: clean },
+    "invalid severity": { design: { findings: [{ ...missingHandler, severity: "Warning" }] }, readiness: clean },
+    "malformed array": { design: clean, readiness: { findings: {} } },
+    "flat report": clean,
+  };
+  for (const [label, report] of Object.entries(cases)) await t.test(label, async () => {
+    const run = fixture({ complete: (_model, context) =>
+      stopped(context.messages[0].content.includes("PUBLIC_PLAN_CANARY") ? report : specReport),
+    });
+    const result = await run.runInput(encodeJobs([combined, comprehension]));
+    assert.deepEqual(result.details, { status: "finished", results: [
+      { id: "standard", lens: "combined", status: "not run", reason: "Reviewer returned an invalid report" },
+      { id: "fresh", lens: "comprehension", status: "completed", ...specReport },
+    ] });
+    const combinedCalls = run.calls.filter(([, context]) => context.messages[0].content.includes("PUBLIC_PLAN_CANARY"));
+    assert.equal(run.calls.length, 3);
+    assert.equal(combinedCalls.length, 2);
+    const [[, first, firstOptions], [, second, secondOptions]] = combinedCalls;
+    assert.equal(first.systemPrompt, second.systemPrompt);
+    assert.equal(first.messages[0].content, second.messages[0].content);
+    assert.notEqual(firstOptions.sessionId, secondOptions.sessionId);
+    assert.doesNotMatch(JSON.stringify([first, second]), /SPEC_CANARY|PARENT_\w+_CANARY|\/private\/parent-path/);
+  });
+});
+
 test("standalone Batch A transports one shared snapshot but dispatches three isolated requests", async () => {
   const text = ` ${padSnapshot(' \r\n"Shared 界 draft"\r\n', 22 * 1024 - 2)} `;
   const zoomOut = { id: "overview", lens: "zoom-out", snapshot: { ...alternatives.snapshot, text }, evidence: [], criteria: null };

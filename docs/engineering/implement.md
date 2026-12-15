@@ -30,7 +30,7 @@ For a referenced ticket, open or unknown blockers stop the run before edits; the
 
 ## What one run does
 
-A run records the starting commit and target contents before editing, applies [tdd](./tdd.md) at agreed seams, and runs checks scoped to the changes and affected callers. It passes the base, explicit spec when supplied, and before/after evidence to [code-review](./code-review.md).
+A run records the starting commit and target contents before editing, applies [tdd](./tdd.md) at agreed seams, and runs scoped checks. It passes the base, explicit spec when supplied, and target before/after evidence to [code-review](./code-review.md). With both axes available, a complete text change of at most 300 added-plus-deleted lines and 5 files normally uses one fresh child with separate report sections. Larger or unmeasurable changes and explicit independent reviews use separate fresh children.
 
 For web UI changes, scoped verification includes exercising the changed flow in a browser. OMP can run [Playwright CLI](https://playwright.dev/docs/getting-started-cli) directly through its shell without MCP, so it can check the resulting UI state and capture screenshots for visual review.
 
@@ -58,7 +58,7 @@ It does neither by default. OMP users can run native `/commit` selectively; else
 
 **Can I keep the review out of the run?**
 
-Yes. Some people do not want it there, because an agent reviewing the code it just wrote is biased toward its own solution. Running [code-review](./code-review.md) in a fresh session against a fixed point is a valid alternative. The same bias is why that skill runs its two axes in separate sub-agents.
+Yes. You can run [code-review](./code-review.md) from a fresh session against the fixed point instead. The review uses fresh children either way. Ask for independent axes if you want separate reviewers for a small change.
 
 **One ticket burned 150k tokens. Am I using it wrong?**
 
