@@ -16,7 +16,7 @@ The checklist names the intended targets, acceptance criteria, assumptions and s
 - In another host's restricted mode, use its verified native transition and wait for write permission. If none is exposed, the agent gives you the exact accessible checklist pointer and asks you to return through the host's permitted execution route; it stops before production edits.
 - In writable mode, your explicit proceed decision authorizes the task.
 
-After execution you can request a review of the task-specific before and after evidence against the frozen checklist. The baseline includes pre-existing staged and untracked content and distinguishes an absent file, a zero-byte file, and a file that contains only whitespace. A change review reports acceptance findings; it never authorizes follow-up edits.
+Execution stops if the checklist differs from the one you chose to proceed with. After execution you can request a review of the task-specific before and after evidence against that checklist. The baseline includes pre-existing staged and untracked content and distinguishes absence, zero bytes, and whitespace-only text. OMP reports incomplete without dispatch if more than eight targets must be paired or any pair cannot be shared exactly and safely. A change review never authorizes follow-up edits.
 
 ## Common questions
 

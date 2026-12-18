@@ -1,8 +1,8 @@
 ## What it does
 
-`implement-spec` takes a spec and its tickets and lands the whole thing in one run. The orchestrating agent hands each ticket to an implementer subagent working in its own git worktree, merges each finished branch into a single **integration branch**, runs [code-review](./code-review.md) over the result, and resolves the tickets.
+`implement-spec` lands and proves a spec with its tickets on one local **integration branch**. Each ticket runs in its own Git worktree. Only proved commits land; publication and tracker closure require separate authorization.
 
-It reads the tickets as a **task graph**, not a list. Blocking edges decide what can start, so at any moment there is a **frontier** of tickets whose blockers have all landed. Independent tickets can run concurrently when the harness supports it, or serially otherwise. The graph's shape sets the pace, not the tickets' order on the tracker.
+It reads the tickets as a **task graph**, not a list. The **frontier** is the set of tickets whose internal blockers have landed and whose external blockers are verified complete. Independent tickets can run concurrently when the harness supports it, or serially otherwise. The graph's shape sets the pace, not the tickets' order on the tracker.
 
 ## When to reach for it
 
@@ -17,20 +17,23 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 
 ## Prerequisites
 
-- **An issue tracker.** The skill reads the tickets from, and resolves them on, the tracker [setup-leankit](./setup-leankit.md) configured. If none has been configured, it stops and tells you to run that first rather than guessing.
-- **Tickets with blocking edges**, as [to-tickets](./to-tickets.md) writes them. Without edges the graph is flat and all tickets are initially ready.
+- **A configured tracker.** The skill reads tickets from the tracker [setup-leankit](./setup-leankit.md) configured and stops rather than guessing a destination.
+- **A verified graph**, as [to-tickets](./to-tickets.md) writes it. It must be nonempty and acyclic, with unique IDs and explicit blockers or confirmed absence of blockers. Unknown edges are not ready.
+- **An authorized fresh non-default branch and exact base.** The integration checkout starts with a clean index and production tree. Identified uncommitted Local Markdown tracker files stay outside implementation commits.
 - **Fresh write-capable subagents with checkout and Git access.** Each ticket needs a separate explicitly prepared Git worktree. Background execution and harness-managed worktrees are not required, and serial delegation works. If these capabilities are unavailable, the skill stops before creating the integration branch and recommends running [implement](./implement.md) one ticket at a time (in Oh My Pi, `/skill:implement`).
 - **Compatible execution authority.** A native main-only checks contract conflicts with the child red/green loop. Start a normal execution turn without that keyword, or run [implement](./implement.md) on eligible tickets.
 
 ## The integration branch
 
-Everything lands on one branch. Each implementer receives its own newly created worktree and branch based on the integration tip, verifies its assignment, and builds its ticket with [tdd](./tdd.md). A separate fresh merger brings the ticket branch up to the current integration tip and fast-forwards the integration branch. Dependents start only after that merge, not when the implementer finishes.
+Each implementer builds at the explicitly agreed public seam using [tdd](./tdd.md). If integration advances, the merger updates the ticket in its worktree and reruns affected checks on the exact result before fast-forwarding. Dependents start only after verified landing, not when the implementer finishes or a ticket closes.
 
 Local Markdown spec and ticket files are read from the integration checkout, even when they are uncommitted and absent from the ticket worktrees. Each child targets its assigned checkout explicitly; a child starting in the parent directory is not evidence that it is working in the ticket worktree.
 
 Conflicts leave the integration branch untouched and the affected worktree available for recovery. Successfully merged worktrees are removed.
 
-The tracker decides whether a pull request exists at all. If your tracker closes work through PRs, or you ask for one, the skill opens a draft PR after the first merge. The final review receives the original base and resolved spec. Integration always uses separate Standards and Spec reviewers, even for a small diff. If an axis is incomplete, the branch and recovery evidence remain available, and the run does not mark the PR ready or close tickets. Material fixes require refreshed proof and affected review axes.
+After all tickets land, combined checks run before separate Standards and Spec reviews, even for small diffs. The reviews use the original base and resolved spec. Corrections go through the same worktree, landing and proof gates. Incomplete proof or review preserves the branch and recovery evidence and blocks marking ready or closing tickets.
+
+An authorized draft PR may open after the first verified landing. Pushes, draft creation or updates, comments, marking ready and tracker closure each require permission; tracker convention sets the method, not the permission. If publication stops partway through, reconcile the recorded remote state before resuming.
 
 Implementers talk to the orchestrator through [context pointers](./reference-terms.md#context-pointer) (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries. This keeps each subagent's prompt small and leaves room in the orchestrator's window for the graph.
 
@@ -42,15 +45,15 @@ This is the question the skill exists to answer. Before it shipped, people kept 
 
 **Does it need GitHub? I want it to stop at the branch.**
 
-No, not any more. One user who liked the in-progress version had exactly this complaint: "it creates a PR at the end, which requires an online repository like GitHub. I wish it could do the same work offline and stop at the branch where all the work is merged." The run now ends on the integration branch. A PR opens only when the configured tracker closes work through PRs or you ask for one, so on a local markdown tracker the run ends with every ticket resolved and the work merged on the branch.
+No. Local Markdown supports an offline run. Without publication authority, the result stays on the integration branch and pending actions are reported. Withholding a PR does not authorize closing tickets instead.
 
 **Its review and fix loop ran for hours, or kept "fixing" tickets that hadn't been built yet.**
 
-Whole-spec review starts only after all tickets land. Before then, unbuilt tickets read as failures and can trigger unnecessary implementations and review rounds. After a fix, refresh proof and the affected axes against the new revision; do not restart the entire delivery or keep reviewing unchanged axes.
+Whole-spec review starts after all tickets land and the combined checks pass; before then, unbuilt tickets read as failures. Confirmed corrections refresh proof and affected review axes against the new revision, not unrelated review. If the same blocking cause recurs, the run pauses.
 
 **Does it drive tdd like implement does?**
 
-It does now, though it didn't at first. Users running the in-progress version noticed that "the implementer subagents don't inherit the /tdd directive", so red-green stopped as soon as they scaled up from one ticket to a whole spec. Each implementer now builds its ticket with `tdd`. There is still no step where you agree seams interactively, as there is in an `implement` session, so name the seams in the spec or the tickets if you want them pinned.
+Yes. Each implementer loads `tdd` and receives the agreed public seam and what it catches and misses. Prior explicit agreement carries over. A new or changed seam requires agreement before a test is written.
 
 **Two implementers running in parallel collided on the same file, or picked different names for the same thing.**
 
@@ -58,7 +61,7 @@ Worktrees don't remove collisions; they postpone them to merge time. A blocking 
 
 **Blocked tickets never start, even after their blocker has merged.**
 
-This is a known problem on GitHub. The tracker's blocked-by count only drops when a blocker *closes*, and tickets typically close when the PR merges, which is the end of the run. The tracker is the right source for the starting graph but a stale one mid-run. Tell the orchestrator to track which tickets have merged into the integration branch itself and compute the frontier from that.
+Tracker edges still matter, but closure is not the criterion for an internal blocker. Its verified landed commit is. An external blocker must be verifiably complete in the tracker.
 
 **Does this replace Sandcastle or an AFK script?**
 
@@ -71,10 +74,10 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 ## It's working if
 
 - Independent implementers run concurrently when supported, or one at a time in fresh subagents otherwise.
-- A ticket starts as soon as its last blocker lands on the integration branch, not when the whole run ends.
+- Tickets start once their blockers are verified complete, without waiting for the whole run or internal ticket closure.
 - Every ticket's trace shows `tdd` running, with a failing test before the code.
 - Merges into the integration branch are fast-forwards, not conflict resolutions.
-- The run ends on one branch with every ticket resolved, and a PR only if your tracker wanted one.
+- The run reports one proved local tip and distinguishes authorized publication from pending actions.
 
 ## Where it fits
 

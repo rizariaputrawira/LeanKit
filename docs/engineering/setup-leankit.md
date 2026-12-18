@@ -44,7 +44,7 @@ The tracker options:
 | Option | Where issues live | Needs |
 | --- | --- | --- |
 | **GitHub** | the confirmed project's GitHub Issues | authenticated `gh`, a matching remote, and accessible GitHub Issues enabled on that repo |
-| **GitLab** | the repo's GitLab Issues | `glab` resolving the selected project |
+| **GitLab** | the confirmed GitLab project, including host and all subgroups | `glab repo view` resolving that exact project before access and again before the first write |
 | **Local markdown** | files under `.scratch/<feature>/` in this repo | nothing, not even a remote |
 | **Other** | wherever you say | one paragraph from you describing the workflow |
 

@@ -6,7 +6,7 @@ It does not teach from what the model already knows. It treats [parametric knowl
 
 ## When to reach for it
 
-You invoke this by typing `/teach`; the agent won't reach for it on its own.
+You invoke this by typing `/teach`; the agent won't reach for it on its own. See the [top-level README](../../README.md) for installation and Oh My Pi invocation.
 
 Reach for it when the learning is the project: a language, a framework, a codebase you have just joined, yoga, shaders, a certification. It is not the tool for one explanation in passing.
 
@@ -30,12 +30,13 @@ What accumulates in that directory:
 | `MISSION.md` | Why you are learning this. Every other file depends on it. If it is missing, the first thing `teach` does is interview you until it isn't |
 | `RESOURCES.md` | The vetted sources it teaches from, split into Knowledge and Wisdom (communities) |
 | `lessons/*.html` | The numbered lessons: the primary unit of teaching |
-| `reference/*.html` | Compressed cheat-sheets, algorithms, glossaries: the documents you return to |
+| `reference/*.html` | Compressed cheat sheets, algorithms and optional rendered glossaries |
+| `GLOSSARY.md` | Optional canonical teaching vocabulary, limited to terms you have demonstrated |
 | `learning-records/*.md` | ADR-style notes on what you have demonstrably learned, used to decide what to teach next |
 | `assets/*` | Reusable components, starting with a shared stylesheet, so the lessons look like one course |
 | `NOTES.md` | Your stated teaching preferences |
 
-A glossary suits most topics, but the skill's `SKILL.md` does not link to its `GLOSSARY-FORMAT.md`, so ask for a glossary if you want one. The files land in the directory you ran `/teach` in.
+Lessons work without a glossary. If you request one, HTML references use the teaching workspace's canonical definitions. An unrelated project glossary is left alone.
 
 ## Storage strength, not fluency
 
@@ -51,7 +52,7 @@ A **lesson** is one self-contained HTML file, short enough to finish in a sittin
 
 The host may show the lesson in its viewer or as a link. The agent also gives the exact path when a viewer is unavailable.
 
-You rarely go back to a lesson, but you do go back to reference documents. So the short form of a lesson (the syntax table, the algorithm, the pose sequence, the glossary) belongs in `reference/`, not buried in the lesson that introduced it.
+You rarely go back to a lesson, but you do go back to reference documents. The syntax table, algorithm or pose sequence belongs in `reference/`, not buried in the lesson that introduced it.
 
 Lessons are built from **components** in `assets/`: stylesheets, quiz widgets, simulators, diagram helpers. Reuse is the default. The agent reads `assets/` before authoring a lesson and builds from what is there. It writes anything new that a second lesson could use as a component, not inline. The shared stylesheet is the first component in every workspace, and it makes the lessons look like one course instead of many unrelated pages.
 

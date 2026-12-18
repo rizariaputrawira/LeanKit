@@ -49,6 +49,9 @@ jobs:
       - name: Check developer skill linker
         run: node --test scripts/check-link-skills.test.mjs
 
+      - name: Check wizard env updates
+        run: node --test scripts/check-wizard.test.mjs
+
   omp-smoke:
     name: OMP marketplace smoke
     runs-on: ubuntu-latest

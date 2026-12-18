@@ -34,7 +34,7 @@ No. The child brief says to do the research directly and not spawn another agent
 
 **Where should the file live, and should I commit it?**
 
-The skill puts the file where the repo already keeps notes and has no further opinion. The community view is mostly settled: keep ADRs, not research files. One Discord thread on this question put it most clearly: "ADRs yes. Everything else archive or delete after done. It otherwise becomes cruft of work and can poison future repo reads if you've drifted away from the spec/research." A research file records what was true on the day it was written, so a stale one is worse than none. On balance, these files don't belong in git, and there is no standard home for them. People use Obsidian, a separate knowledge repo, or the issue tracker instead.
+An explicit output path wins. Otherwise the skill uses the repo's notes convention, or chooses a suitable path when there is none. That answers where to write the note, not whether to commit, archive or discard it later. A research note records what was true when written; keep it only where future readers can recognize that context.
 
 **What counts as a "high-trust" primary source, and who decides?**
 

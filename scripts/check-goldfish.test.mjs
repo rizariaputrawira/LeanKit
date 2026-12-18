@@ -635,16 +635,46 @@ test("an already-aborted batch never looks up credentials or dispatches", async 
   assertNoDispatch(run);
 });
 
-test("aborting a pending credential lookup prevents dispatch even when the lookup resolves", async () => {
+test("aborting a pending credential lookup settles before a late key and never dispatches", async () => {
   const controller = new AbortController();
   const pendingKey = Promise.withResolvers();
   const run = fixture({ apiKey: pendingKey.promise });
   const result = run.run([codebase], controller.signal);
+  await setImmediate();
   assert.equal(run.credentials.length, 1);
-  assert.equal(run.credentials[0][2].signal, controller.signal);
+  const { signal } = run.credentials[0][2];
+  assert.equal(signal.aborted, false);
   controller.abort();
+  assert.equal(signal.aborted, true);
+  assert.deepEqual(await Promise.race([result.then(({ details }) => details), setImmediate("pending")]),
+    { status: "cancelled", results: [] });
   pendingKey.resolve("fixture-key");
-  assert.deepEqual((await result).details, { status: "cancelled", results: [] });
+  await setImmediate();
+  assert.equal(run.credentials.length, 1);
+  assert.equal(run.calls.length, 0);
+});
+
+test("credential deadline settles a lookup that ignores abort without retry or dispatch", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const pendingKey = Promise.withResolvers();
+  const run = fixture({ apiKey: pendingKey.promise });
+  const result = run.run([codebase, comprehension]);
+  await setImmediate();
+  assert.equal(run.credentials.length, 1);
+  const { signal } = run.credentials[0][2];
+  t.mock.timers.tick(29_999);
+  assert.equal(signal.aborted, false);
+  t.mock.timers.tick(1);
+  assert.equal(signal.aborted, true);
+  assert.deepEqual(await Promise.race([result.then(({ details }) => details), setImmediate("pending")]), {
+    status: "unavailable", results: [
+      { id: "source", lens: "codebase", status: "not run", reason: "No authorized reviewer model" },
+      { id: "fresh", lens: "comprehension", status: "not run", reason: "No authorized reviewer model" },
+    ],
+  });
+  pendingKey.resolve("fixture-key");
+  await setImmediate();
+  assert.equal(run.credentials.length, 1);
   assert.equal(run.calls.length, 0);
 });
 

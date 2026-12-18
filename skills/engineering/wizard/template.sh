@@ -138,16 +138,43 @@ ask_secret() {
 # line) and sets $KEY. Idempotent. Creates ENV_FILE at mode 0600; writes through
 # a symlink and keeps an existing file's mode.
 write_env() {
-  local key="$1" value="$2" tmp sq="'\\''"
-  [[ -e "$ENV_FILE" ]] || (umask 077 && : > "$ENV_FILE")
-  tmp=$(mktemp)
-  grep -vE "^${key}=" "$ENV_FILE" > "$tmp" || true
-  printf "%s='%s'\n" "$key" "${value//\'/$sq}" >> "$tmp"
-  cat "$tmp" > "$ENV_FILE"
-  rm -f "$tmp"
-  printf -v "$key" '%s' "$value"
-  WRITTEN_ENV+=("$key")
-  printf '  %s✓ wrote%s %s → %s\n' "$GREEN" "$RESET" "$key" "$ENV_FILE"
+  (
+    local key="$1" value="$2" target="$ENV_FILE" tmp='' mode=600 status sq="'\\''"
+    trap '
+      status=$?
+      if [[ -n "$tmp" ]]; then rm -f -- "$tmp"; fi
+      if (( status != 0 )); then warn "cannot update $key in $ENV_FILE" >&2; fi
+    ' EXIT
+    [[ "$key" =~ ^[a-zA-Z_][a-zA-Z_0-9]*$ ]] || exit 1
+    [[ "$target" = /* ]] || target="./$target"
+    if [[ -L "$target" ]]; then
+      target=$(realpath -- "$target") && [[ -f "$target" ]] || exit 1
+    fi
+    if [[ -e "$target" ]]; then
+      [[ -f "$target" ]] || exit 1
+      mode=$(stat -c '%a' -- "$target" 2>/dev/null || stat -f '%Lp' "$target") || exit 1
+    fi
+    umask 077
+    trap 'exit 129' HUP
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+    tmp=$(mktemp "${target%/*}/.wizard-env.XXXXXXXX") || exit 1
+    if [[ -f "$target" ]]; then
+      {
+        grep -avE "^${key}=" "$target" || {
+          status=$?
+          (( status == 1 )) || exit "$status"
+        }
+      } > "$tmp" || exit 1
+    fi
+    printf "%s='%s'\n" "$key" "${value//\'/$sq}" >> "$tmp" || exit 1
+    chmod -- "$mode" "$tmp" || exit 1
+    mv -f -- "$tmp" "$target" || exit 1
+    tmp=''
+  ) || return
+  printf -v "$1" '%s' "$2"
+  WRITTEN_ENV+=("$1")
+  printf '  %s✓ wrote%s %s → %s\n' "$GREEN" "$RESET" "$1" "$ENV_FILE"
 }
 
 # set_secret NAME VALUE sets a GitHub Actions repo secret via gh. Falls back

@@ -19,7 +19,10 @@ Teach across sessions. Use the directory from which `/teach` ran as the workspac
 | `./learning-records/0001-<dash-case-name>.md` | Sequential insights, prior knowledge and revisions: [format](./LEARNING-RECORD-FORMAT.md) |
 | `./lessons/0001-<dash-case-name>.html` | Sequential, self-contained lessons, one tightly scoped win each |
 | `./assets/*` | Shared [components](#assets) |
+| `GLOSSARY.md` (when requested) | Canonical teaching vocabulary: [definitions and aliases](./GLOSSARY-FORMAT.md) |
 | `NOTES.md` | Preferences and scratch notes |
+
+Add terms only once the learner has used them correctly. Leave unrelated project glossaries untouched and offer a separate teaching workspace.
 
 ## Philosophy
 
@@ -59,7 +62,7 @@ Try to answer, then point to reputable real-world feedback: forums, subreddits, 
 
 ## Reference Documents
 
-Create printable `./reference/*.html` for reusable units alongside lessons, not just summaries to reread linearly: cheat sheets, syntax/snippets, algorithms/flowcharts, yoga poses/sequences, fitness routines, or glossaries. When a glossary exists, follow it in every lesson ([format](./GLOSSARY-FORMAT.md)).
+Create printable references for reusable knowledge: cheatsheets, snippets, flowcharts, poses or routines. Lessons need no glossary. If one exists, use its terms in lessons and learning records; derive the HTML glossary from the canonical Markdown.
 
 ## `NOTES.md`
 

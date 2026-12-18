@@ -346,7 +346,8 @@ export function registerGoldfish(pi, complete, hasNativeTransport = () => true) 
       }
       let apiKey;
       try {
-        apiKey = await ctx.modelRegistry.getApiKey(model, ctx.sessionManager.getSessionId(), { signal });
+        apiKey = await withDeadline(signal, attemptMs, (lookupSignal) =>
+          ctx.modelRegistry.getApiKey(model, ctx.sessionManager.getSessionId(), { signal: lookupSignal }));
       } catch {
         return signal?.aborted ? cancelled() : unavailable(jobs, noModel);
       }

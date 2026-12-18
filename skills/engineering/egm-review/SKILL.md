@@ -18,10 +18,10 @@ Load `egm-protocol` via the host loader/installed path (OMP: `skill://egm-protoc
 
 Require one explicit readable nonempty draft path (ask if missing/ambiguous; no previous-draft discovery) and one mode: `staged` (default), `consolidated`, `spec`, `plan`, `deep`.
 
-- **Presets:** freeze full bytes and digest for lineage/staleness. Resolve the allowed prefix under **Immutable snapshot and scope** in `ARTIFACTS.md`; stop on empty/whitespace prefix. Never send the private suffix (snapshot, evidence, linked/baseline copies) or follow its links.
-- **Deep:** require native `/plan` in OMP and readable installed `DEEP-REVIEW.md` (no fallback). Use its allowed prefix with the heading rules below; run only its standalone route, then the terminal action.
+- **Presets:** freeze full bytes and digest for lineage/staleness. Resolve the allowed prefix under **Immutable snapshot and scope** in `ARTIFACTS.md`; stop on empty/whitespace prefix. Never send the private suffix (snapshot, evidence, criteria, linked/baseline copies) or follow its links.
+- **Deep:** require native `/plan` in OMP and readable installed `DEEP-REVIEW.md` (no fallback). Apply the heading rules below within its allowed prefix; run only its standalone route, then the terminal action.
 
-Within the prefix find H2 `Implementation Plan`, `Detailed Implementation Plan`, `Work Breakdown`, `Implementation Steps`, or `Implementation and verification` outside fences. One match: plan ends before next H2 or prefix end; spec precedes plan. Multiple: ask for exact heading or inclusive range before dispatch. None: plan-only stops, spec uses full prefix. Absent/empty plan makes all three preset stage-5 lenses `not applicable`; likewise mark any selected empty-body scope without dispatch.
+Within the prefix find H2 `Implementation Plan`, `Detailed Implementation Plan`, `Work Breakdown`, `Implementation Steps`, or `Implementation and verification` outside fences. One match: plan ends before next H2 or prefix end; spec precedes plan. Multiple: ask for exact heading or inclusive range before dispatch; reject ranges crossing the prefix. None: plan-only stops, spec uses full prefix. Absent/empty plan makes all three preset stage-5 lenses `not applicable`; likewise mark any selected empty-body scope without dispatch.
 
 ## Preset jobs
 

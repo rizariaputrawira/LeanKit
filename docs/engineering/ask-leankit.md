@@ -32,7 +32,7 @@ The **flow** is a suggested route, not a mandatory pipeline or permission to inv
 ```mermaid
 flowchart TD
   Router["ask-leankit: verifies, recommends and stops"]
-  Router --> Direct["Resolved, authorized small work: act directly"]
+  Router --> Direct["Recommend direct work for a settled local change"]
   Router --> EGM["egm: goal or exact artifact"]
   Router --> Triage["triage: incoming issues"]
   Router --> Wayfinder["wayfinder: unresolved large effort"]
@@ -41,7 +41,7 @@ flowchart TD
   EGM --> Loop["Frame, Goldfish challenge, approve and execute, prove"]
   Loop -->|explicit whole spec| Slices["Serial eligible slices"]
   Router --> Review["Standalone design or diff review"]
-  Router --> Concurrent["Explicit concurrent delivery: implement-spec"]
+  Router --> Concurrent["Explicit concurrent delivery with compatible worktrees and delegated checks: implement-spec"]
   Router --> Standalone["Standalone skills and context tools"]
 ```
 
