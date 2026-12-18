@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # To Tickets
 
-Run only on a human's explicit selection or request by name; otherwise recommend this skill and stop. Turn a plan, spec or conversation into dependency-ordered tracer-bullet tickets.
+Run only on explicit human selection or request by name; otherwise recommend and stop.
 
-Before tracker access or publication, read the project's tracker pointer or `<project>/docs/agents/issue-tracker.md`; never infer the tracker from a remote. For remote tickets unless opted out of `ready-for-agent`, also read the label pointer or `<project>/docs/agents/triage-labels.md`. Local Markdown uses fixed status. Name any missing/unreadable required file or config conflict and stop tracker work. Offer human-started `setup-leankit` (`/skill:setup-leankit` in OMP).
+Before tracker access, read the project's tracker pointer or `docs/agents/issue-tracker.md`; never infer from remotes. For remote `ready-for-agent` unless opted out, read the label pointer or `docs/agents/triage-labels.md`. Local Markdown uses fixed status. Missing, unreadable or conflicting config: name it, stop tracker work and offer human-started `setup-leankit` (`/skill:setup-leankit` in OMP).
 
 ## Process
 
@@ -18,30 +18,30 @@ Use current conversation; for a supplied spec path, issue number or URL fetch th
 
 ### 2. Explore the codebase (optional)
 
-If not already explored, inspect relevant code. Use glossary terms in titles and descriptions; respect applicable ADRs. Look for prefactoring that makes the change easy.
+If needed, inspect code for prefactoring. Use glossary terms in titles/descriptions and respect ADRs.
 
 ### 3. Draft vertical slices
 
-One narrow complete path through all layers (schema, API, UI, tests), not a layer-only task; demoable/verifiable on its own and sized to one fresh context. Prefactor first. Declare only blockers that must finish for this ticket to start.
+One narrow, demoable path across layers, sized to a fresh context. Prefactor first. Declare only blockers that must finish before work starts. Describe user-visible behavior; inline only attributed, decision-bearing prototype excerpts (e.g. state machine or schema).
 
-**Wide refactor exception:** A mechanical change across many call sites (e.g. column rename or shared retype) that cannot slice green uses **expand–contract**: add compatible new form; migrate in blast-radius batches (package/directory) each blocked by expand, keeping CI green; delete old form only after every batch. If batches can't land green alone, keep the sequence on a shared integration branch and make all block final integrate-and-verify; promise green only there.
+**Wide mechanical refactor:** If vertical slices won't stay green, expand–contract: add compatible form; migrate package/directory batches blocked by expand; delete old form after all batches. If batches can't land green alone, use a shared integration branch; all block final integrate-and-verify, green only there.
 
 ### 4. Quiz the user
 
-Number each proposal with title, blockers and end-to-end behavior. Ask about granularity, actual gating edges, and merges/splits; iterate to approval before publishing.
+Number each proposal with title, blockers and end-to-end behavior. Ask about size, gating edges and merges/splits; require approval of tickets, links, labels and destination before writing.
 
 ### 5. Publish the tickets to the configured tracker
 
-Publish only approved tickets, blockers first:
+Before writing, require unique ticket references, resolve all blockers (including external ones), and reject self-edges, cycles or unknown/conflicting edges. Revalidate after changes. Follow the configured tracker identity checks and publish approved tickets blockers first.
 
 | Tracker | Operation |
 | --- | --- |
-| Local | One file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`; blockers by number/title. |
-| Remote | One issue each; use native edges with real identifiers or the fallback **Blocked by** section. If sourced from an issue, use the configured sub-issue operation. Apply mapped `ready-for-agent` unless opted out. |
+| Local | One new file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`; blockers by number/title. |
+| Remote | One issue each. Use native edges with exact IDs or the tracker's `Blocked by` fallback. For a source issue in the configured tracker, use its parent-link operation or fallback. Apply mapped `ready-for-agent` unless opted out. |
 
-Do not close or modify parent issues. AFK eligibility is the **verified frontier**: all declared blockers verified complete. Exclude parent specs and tickets with open/unknown blockers even if labeled or marked ready; a linear chain proceeds top to bottom.
+Leave parent content and state untouched. AFK eligibility is the **verified frontier**: exclude parent specs and any ticket whose blockers are not all verified complete, regardless of labels or status.
 
-Describe user-visible behavior rather than implementation layers. Avoid paths/snippets except when prototype code precisely encodes a decision (state machine, reducer, schema, type shape); inline only the decision-bearing excerpt and attribute it to the prototype.
+On failed or uncertain write, read back exact state, record confirmed IDs/paths and completed/pending/uncertain links, labels and other operations; stop. Reconcile against the verified tracker before resuming. Confirm remaining approved writes and fill only verified gaps; never recreate confirmed tickets or retry unverifiable creation.
 
 <local-ticket-template>
 
@@ -75,6 +75,6 @@ End-to-end behavior.
 
 ## Blocked by
 
-Blocking ticket references or "None (can start immediately)"; omit with native edges.
+Exact blocker references or "None (can start immediately)"; use tracker syntax and omit with native edges.
 
 </issue-template>

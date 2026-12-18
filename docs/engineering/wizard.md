@@ -6,13 +6,13 @@ The agent writes the script; it never runs it. You do, on your own machine. A wi
 
 ## When to reach for it
 
-You can type `/wizard`, and the agent can also reach for it on its own. When it hits a step you have to take (a key it can't mint, a dashboard it can't click), it builds you a wizard instead of writing the instructions into the chat, where they scroll away.
+You can type `/wizard`, and the agent can also reach for it on its own when a step needs you. See the [top-level README](../../README.md) for installation and Oh My Pi invocation.
 
 Reach for it when the next thing blocking you is a trip through a dashboard:
 
 | Situation | What the wizard does |
 | --- | --- |
-| A new dev needs six services configured before the app boots | Opens each dashboard in order, captures the keys, writes them to `.env` and CI |
+| A new dev needs six services configured before the app boots | Opens each dashboard in order and sends each value only to its agreed destination |
 | A one-off migration needs switches flipped in a specific order | Sequences the irreversible steps behind confirmation gates |
 | A project has to move from state A to state B once | Walks the transition and reports what it could not do |
 | You are about to write those steps into a README | Writes an executable version instead, which fails visibly when a step goes stale |
@@ -27,14 +27,14 @@ None to generate one. The wizard it writes runs on bash, and uses `gh` when a st
 
 A **stage** is one focused task on one screen. The script clears the terminal between stages, so a stage that overflows the screen loses the part that scrolled away. You author stages in dependency order and set `TOTAL_STAGES`, which drives the progress display.
 
-The skill scopes the procedure before it writes any script. It reads the repo instead of asking cold: `.env*`, `docker-compose*`, framework config, and every `secrets.*` / `vars.*` reference in `.github/workflows/`. Each of those references is a value the wizard has to produce. It then shows you the ordered stage list to confirm. Only after you confirm does it map each stage to the exact path a human follows ("Dashboard → Developers → API keys → Reveal test key → copy"). Where it doesn't know the current UI, it asks you or checks the docs rather than inventing clicks.
+The skill scopes the procedure using examples, key names and relevant workflow references, never live values from your populated env files. Host-provided tokens and unrelated workflows are out of scope. You confirm the ordered stages and where each value belongs before the agent maps the steps.
 
 For each captured value, scoping decides where it goes:
 
 | Destination | When |
 | --- | --- |
 | `.env` only | Local dev needs it, CI doesn't |
-| GitHub secret | CI reads it, and it's sensitive |
+| GitHub secret | CI reads it, and it's sensitive. It goes through stdin, not a local env file |
 | GitHub variable | CI reads it, and it's public |
 | Both `.env` and a secret | Local dev and CI both need it |
 | Nowhere | The stage is a pure action: a switch flipped, a plan upgraded |
@@ -50,7 +50,7 @@ The agent that writes a wizard never runs it end to end, because the script open
 | What you have | What to do with the script |
 | --- | --- |
 | A one-off migration, a personal setup, a transition you'll never repeat | Save it to a scratch or `scripts/` path, run it, delete it |
-| A setup path the next person on the repo will also need | Commit it and link it from the README, so they run the script instead of re-asking an agent |
+| A setup path the next person on the repo will also need | Explicitly authorize committing it and linking it from the README |
 
 ## Common questions
 
@@ -64,7 +64,7 @@ Not mid-run. There is no back button. The stages run forward, and a wrong answer
 
 **Does it know what I've already set up?**
 
-Partly, and less than the launch reactions assumed. It reads the repo before it asks (your `.env` files, `docker-compose`, framework config, the `secrets.*` references in CI), so it scopes to values that are missing rather than starting from zero the way a README does. What it doesn't do is check the third-party service. If a key exists in your `.env` the wizard offers it back and Enter keeps it; if you already created the Stripe account but never saved the key, the wizard still sends you to the dashboard for it.
+The script can offer to keep an existing local value at runtime without displaying it. Scoping does not read the value or check the third-party account. An env update replaces the file atomically, preserves its permissions and follows existing links without replacing them. An unusable destination or failed update leaves the original intact.
 
 **Where does it sit in the workflow, after grilling and the spec?**
 

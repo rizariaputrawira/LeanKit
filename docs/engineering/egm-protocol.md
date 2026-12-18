@@ -8,7 +8,7 @@ The agent loads this model-invoked reference when an active Elephant-Goldfish wo
 
 ## The Goldfish boundary
 
-The Elephant keeps the authoring context. Each Goldfish reviews only the approved snapshot scope. Repository-aware lenses may also receive specific evidence; comprehension and style receive only the selected text. No Goldfish receives the author conversation.
+The Elephant keeps the authoring context and the full snapshot. Every lens sees only its approved scope before the first real `## Resume execution` heading outside code fences. Links, criteria and evidence cannot bring private text back into a batch. Comprehension and style receive only selected text; no Goldfish receives the author conversation. A private-only edit still makes the full revision stale.
 
 | Host | Dispatch gate |
 | --- | --- |
@@ -16,7 +16,7 @@ The Elephant keeps the authoring context. Each Goldfish reviews only the approve
 | Other hosts | Explicit confirmation of each exact batch, including repeats, then a proven fresh reviewer restricted to the supplied inputs, with no shell, write, history, or nested task access. |
 | OMP rejects the batch before dispatch | Affected lenses are `not run` with the validation reason. The batch ends without a retry or a later batch. Start a new run explicitly if needed. |
 | OMP dispatch is interrupted before any lens starts | The review pauses without a verdict. Resume explicitly; the target revision must still match. |
-| Skills-only OMP install, hidden adapter, unsupported model, or no proven equivalent on another host | Requested lenses are `not run`; coverage is `incomplete`. |
+| Missing, hidden or incompatible adapter, unavailable reviewer credentials, unsupported model, or no proven restricted route on another host | Requested lenses are `not run`; coverage is `incomplete`. No reviewer is sent the inputs. |
 
 In OMP, the 128 KiB serialized limit covers the whole batch, including evidence. Lenses can share identical snapshot text within that limit without sharing each other's evidence or results. Separately, each reviewer request must fit the model's context window by an estimate that includes the rubric and response space. If either limit blocks dispatch, choose a narrower scope or fewer evidence files for a new run.
 
@@ -26,7 +26,7 @@ Integrated [egm](./egm.md) can use one fresh reviewer for standard plans when De
 
 Explicit [deep review](./egm-review.md#review-modes) uses two independent batches against the same frozen revision. After a revision, a targeted recheck shares only the selected exact prior findings and approved supporting sources with the revision reviewer. It reports against the new revision, without closing old IDs or certifying unreviewed areas. Only fresh batches A and B can provide full deep coverage of the new bytes.
 
-For integrated `egm`, the [proposal gate](./egm.md#one-plan-one-loop) also requires exact-revision coverage or an explicit same-revision waiver before proposal and before execution. The targeted report stays separate.
+For integrated `egm`, the [proposal gate](./egm.md#one-plan-one-loop) requires a reserved report that names the exact plan and records coverage or an explicit same-revision waiver before proposal and before execution. The targeted report stays separate.
 
 ## Common questions
 

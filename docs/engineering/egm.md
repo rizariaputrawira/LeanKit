@@ -24,7 +24,7 @@ For deep review, you can explicitly ask in the same planning session: “Recheck
 
 Before approval, domain edits stay proposals in the plan and research stays in allowed scratch, with key citations in the plan itself. If the plan names the public seam and what the test catches and misses, approving it also approves that seam. A diagnosis without a faithful automated test uses the repeatable original reproduction and reports the test gap.
 
-The plan divides work into numbered, independently proved outcomes. Execution records each outcome and its edits in a private durable checkpoint, so an interrupted run can resume without repeating verified work.
+The plan divides work into numbered, independently proved outcomes. Its private execution handoff is finished before the candidate is frozen but is never sent to reviewers. A durable checkpoint lets execution reconcile an interrupted batch without replaying edits that already landed or repeating verified work.
 
 The `/plan` challenge tests the proposed decision. After implementation and scoped checks, [code-review](./code-review.md) gets the fixed point and approved targets with before/after evidence. A complete text change of at most 300 added-plus-deleted lines in 5 files normally uses one fresh child with two sections; larger or uncertain changes and explicit independent review use separate children. Approval does not trigger a second design batch.
 

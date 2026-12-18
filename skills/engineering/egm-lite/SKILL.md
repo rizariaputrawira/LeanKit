@@ -16,23 +16,23 @@ Load `egm-protocol` via host loader/installed path (OMP: `skill://egm-protocol`,
 
 Ask for the change if missing; inspect targets/callers/tests/contracts, challenge assumptions, scope, risks and alternatives. Ask only scope-settling questions. Too large for one checklist → explain and offer a human-started design workflow. No production edits.
 
-Write `lite-checklist.md` under artifact rules: settled scope, acceptance criteria, runnable scoped tests (or reason none), assumptions/unknowns, exact creates/edits/deletions. Surface unresolved decisions. Give exact path and offer `review checklist`, `revise`, `proceed`; use native `ask` or chat. Explicit reply or non-timed-out submission counts; cancellation/timeout stays here.
+Write `lite-checklist.md` under artifact rules: settled scope, acceptance criteria, runnable scoped tests (or reason none), assumptions/unknowns, exact creates/edits/deletions. Surface unresolved decisions. Record/present exact path and full SHA-256 with `review checklist`, `revise`, `proceed`; use native `ask` or chat. Explicit reply or non-timed-out submission counts; cancellation/timeout stays here.
 
 ## Optional checklist review
 
-Only on `review checklist`: freeze full checklist and send `readiness` per `REVIEWERS.md`. Pre-dispatch interruption pauses; explicitly resume after revision check or choose another action. Otherwise report actual status, findings and exact paths; wait. Revise only on request.
+Only on `review checklist`: freeze full checklist; send `readiness` on its allowed prefix per `ARTIFACTS.md` and `REVIEWERS.md`. Pre-dispatch interruption pauses; explicitly resume after revision check or choose another action. Otherwise report actual status, findings and exact paths; wait. Revise only on request.
 
 ## Execution
 
-Require explicit `proceed`, existing checklist, settled scope and writable host. OMP `/plan`: use `ARTIFACTS.md` Plan Review bridge, native `propose <slug>` and successful approval before production edits. Else use verified native transition; if unavailable, give accessible checklist locator and stop before edits pending permitted execution.
+Require explicit `proceed` and settled scope. Before native submission match exact candidate bytes to full checklist digest presented for `proceed`; missing/mismatch → stop and present current checklist for new decision. OMP `/plan`: use `ARTIFACTS.md` Plan Review bridge, native `propose <slug>` and successful approval. Else require writable mode or verified native transition; without it return checklist locator and stop.
 
-Once writable, freeze approved checklist before edits. Record starting Git revision if available; store exact initial bytes or absence for every target (staged/unstaged/untracked; distinguish empty/absent) in allowed run storage without staging. Stop if coverage incomplete.
+Once writable, freeze before edits; repeat digest gate on candidate and copy before baselines. Record starting Git revision if available; store exact initial bytes or absence for every target (staged/unstaged/untracked; distinguish empty/absent) in allowed run storage without staging. Stop if coverage incomplete.
 
 Execute only approved targets/scoped checks; for requested test-first work load `tdd` as above (OMP: `skill://tdd`). Preserve unrelated work including staged/untracked. Report scope, results, unverified checks; no commit, push or ticket closure. Offer `review changes` and stop.
 
 ## Optional change review
 
-Only on `review changes`: require frozen checklist and complete before/after target coverage; otherwise no dispatch. Copy both sides at review time; send `change-acceptance` per `REVIEWERS.md` with only full frozen checklist and two evidence items per target: `before <relative-path> [present|empty|absent]` and `after <relative-path> [present|empty|absent]` with actual state. Nonempty: exact text; empty: `File present (0 bytes)`; absent: `File absent`. Baseline edits aren't task changes.
+Only on `review changes`: require frozen checklist and complete, permitted before/after pairs. Any missing or unsafe/inexact state, or OMP >8 targets (16 evidence items) → incomplete, no subset or dispatch. Copy both sides at review time; send `change-acceptance` per `REVIEWERS.md` with only checklist allowed prefix and two items per target: `before <relative-path> [present|empty|absent]` and `after <relative-path> [present|empty|absent]` with actual state. Nonempty: exact safe text; empty: `File present (0 bytes)`; absent: `File absent`. Baseline edits aren't task changes.
 
 Pre-dispatch interruption pauses without verdict; resume explicitly after rechecking revision and evidence. Otherwise write `Resolution: review only`, even if incomplete; no follow-up edits authorized.
 

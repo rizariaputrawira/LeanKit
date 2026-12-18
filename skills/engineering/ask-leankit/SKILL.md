@@ -13,7 +13,8 @@ Run only when the human selects or explicitly requests `ask-leankit`; otherwise 
 | Situation | Next action |
 | --- | --- |
 | Resolved, authorized small work | Recommend doing it directly; no workflow or tracker needed. |
-| One integrated design-to-proof loop | `egm` with goal or exact plan, design, ticket or spec pointer. Say explicitly if delivering the whole spec; select `implement-spec` instead for requested concurrent whole-spec delivery with fresh writable children and separate Git checkouts. For a planning turn in OMP the human starts the skill inside native `/plan`. |
+| One integrated design-to-proof loop | `egm` with goal or exact plan, design, ticket or spec pointer. Say explicitly if delivering the whole spec. For a planning turn in OMP the human starts the skill inside native `/plan`. |
+| Explicit concurrent whole-spec delivery | `implement-spec` only with fresh writable children, separate Git worktree access and delegated checks. A main-only checks contract rules it out. If prerequisites aren't established, name what's missing and recommend serial `egm` or `implement` one eligible ticket at a time. |
 | Unclear design that fits one session | `grill-with-docs` in a workspace (glossary and ADRs), `grill-me` for a stateless interview, or `grilling` for the bare interview. |
 | Unclear project too big for one session | `wayfinder` maps and resolves decision tickets, not deliverables. Bring settled decisions and exact artifact to `egm`. |
 | Standalone idea-to-draft chain | `egm-brainstorm` for a confirmed brief, then `egm-draft` for the design. Human starts each phase; integrated `egm` needs neither. |

@@ -12,7 +12,7 @@ Install `egm-protocol` alongside this skill and provide a readable, nonempty tar
 
 ## The sharpening loop
 
-Each round records a new full snapshot, per-lens scope and append-only decisions in `review-loop.md`. The default document and plan reviews both include a separate prose lens. To resume, pass the exact report; resuming does not approve a new round.
+Each round records a new full snapshot, per-lens scope and append-only decisions in `review-loop.md`. Even the default whole-document review excludes the private handoff from the first `## Resume execution` heading outside code fences onward. The default document and plan reviews both include a separate prose lens. To resume, pass the exact report; resuming does not approve a new round.
 
 Two consecutive rounds with complete coverage and no open Blocker or Major stop the loop. Earlier material findings stay open even if a later reviewer omits them.
 
@@ -27,7 +27,7 @@ The old snapshot is stale. The agent requests a fresh review instead of applying
 
 **Can I recheck a selected finding after a revision?**
 
-Start [deep `egm-review`](./egm-review.md#review-modes) yourself with the target, prior report and finding IDs. The loop does not switch modes for you. The alternatives and revision lenses that depend on preset stages or deep review are not configurable loop lenses.
+Start [deep `egm-review`](./egm-review.md#review-modes) yourself with the target, prior report and finding IDs. The loop does not switch modes for you. Neither preset/deep alternatives and revision lenses nor the paired `change-acceptance` lens from [egm-lite](./egm-lite.md) can be selected or resumed in the loop.
 
 **Can I bring my own rubric?**
 

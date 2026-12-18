@@ -30,19 +30,21 @@ Capture settled choices progressively in `## Scope and decisions`, `## Implement
 | Design needs an experiment | `prototype` only in authorized runnable scratch; record runnable evidence and verdict, no production writes. Pause if scratch/execution unavailable. |
 | Hard bug without tight reproduction or causal evidence | `diagnosing-bugs` for diagnosis only: permitted scratch or read-only reproduction and probes, observed redacted failing signal. Put needed instrumentation/test/fix in proposed execution; without a reproducible signal don't propose a conjectural fix. |
 
+### Finish the execution candidate
+
+Name the public test seam and what it catches and misses for each test-first item. Approval of that exact seam satisfies `tdd` pre-agreement; decide changed/unnamed seams before tests. Without a faithful automated seam for a diagnosed bug, record repeatable original reproduction, observed failure, expected after observation and test limit; require fresh after proof, no shallow substitute.
+
+Complete the private `## Resume execution` per [Establish the handoff](./EXECUTION.md#establish-the-handoff) before every integrated freeze, including rechecks and waivers. Never embed the candidate digest. For explicit deep, first record `deep review` in scope and read installed `DEEP-REVIEW.md`; missing/unreadable stops, no downgrade.
+
 ## Goldfish challenge
 
-Explicit deep: record `deep review` in scope. Read installed protocol `DEEP-REVIEW.md`; stop if missing, no downgrade. Before freezing finish the whole candidate, test seams and private handoff below. Run its integrated route, not standalone `egm-review`.
+Deep runs only the companion's integrated route. Otherwise freeze full bytes per installed `ARTIFACTS.md`, even if skipping review. Use the allowed prefix through `## Implementation and verification`; no author chat. Select lenses per `REVIEWERS.md` **Integrated `egm` only**; apply installed `RESOLUTION.md`.
 
-Use installed `ARTIFACTS.md`, `REVIEWERS.md` and `RESOLUTION.md`. Freeze full bytes; standard full scope runs from start through `## Implementation and verification`, excluding private `## Resume execution`. No author chat. After explicit deep, prioritize parallel `design`/`readiness` for high/uncertain risk, public contract, migration, cross-ticket dependency, explicit independence, unequal scope/permissions or separate repository review (`codebase` for specific evidence only). Settled routine work skips unless requested (`readiness` for a checklist). Other material plans or requested standard design and readiness use one `combined` on the same authorized inputs.
-
-Interruption, portable decline or timeout pauses. Unavailable lens/isolation means `not run`, incomplete coverage, no substitute. Resolve material objections before proposing; continuing with coverage gaps needs explicit human choice (deep requires exact-revision waiver). Apply only approved replacements. Any byte change invalidates review and approval. On agreed Refine follow `ARTIFACTS.md` **Standard integrated Refine** or fresh full applicable review. No stale reuse; a report isn't approval.
+Interruption, portable decline or timeout pauses. Unavailable lens/isolation → `not run`, incomplete, no substitute. Resolve material objections; apply only approved replacements. Continuing with gaps needs explicit choice. Byte changes invalidate review and approval. For agreed revisions finish/freeze again, then use eligible **Standard integrated Refine** in `ARTIFACTS.md`, repeat applicable review or obtain explicit waiver for new bytes (deep requires exact-revision waiver).
 
 ## Approve and execute
 
-Name the public test seam and what it catches and misses for each test-first item. Approval of that exact seam satisfies `tdd` pre-agreement; decide changed/unnamed seams before writing tests. If diagnosis found no faithful automated seam, record original repeatable reproduction (human steps if needed), observed failure, expected after observation and regression-test limit. Require fresh observed after proof, no shallow substitute.
-
-Complete the private `## Resume execution` under [EXECUTION.md](./EXECUTION.md) before freezing. For deep, apply the installed `DEEP-REVIEW.md` **Proposal coverage predicate** to the exact candidate and reserved report before proposing or seeking sign-off.
+Before proposal/sign-off, match full candidate and frozen snapshot to prepared digest; drift requires fresh freeze and applicable review or waiver before submission. For deep, enforce installed `DEEP-REVIEW.md` **Proposal coverage predicate** on exact candidate and reserved report. Report isn't approval.
 
 In OMP `/plan` use native `propose <actual-slug>` on canonical `local://<slug>-plan.md`. Only native approval of current bytes plus a writable executor permits execution. Missing/failed `propose`, dismissal, annotation, “Plan ready for review,” Save and chat assent are not approval. Refine returns to planning and a new native decision. The human chooses fresh, compact or keep context; no manual clear, second start or form. Context choice changes neither authority nor isolation.
 

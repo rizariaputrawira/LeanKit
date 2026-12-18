@@ -18,9 +18,9 @@ Install `egm-protocol` alongside this skill and provide a readable, nonempty dra
 | `consolidated` | Two independent batches on one revision, with one report and no revision comparison. In OMP you get two dispatch notices, not two approval prompts. |
 | `spec` | Review the design without implementation checks. |
 | `plan` | Review plan readiness, repository fit and prose, including an EGM `Implementation and verification` section. |
-| `deep` | Explicit opt-in. Two independent batches compare alternatives and test design, implementation readiness, and repository claims on one frozen revision. |
+| `deep` | Explicit opt-in. Two independent batches compare alternatives and test design, implementation readiness, and repository claims on one frozen revision. In OMP one request covers both batches. |
 
-Every mode keeps a byte-exact full draft snapshot for the report but excludes `## Resume execution` and everything after it from reviewer inputs. An edit to that handoff still makes a report stale. For the staged revision comparison, a handoff-only edit does not trigger another review: the allowed text has not changed. If the current and baseline slices do not fit together, the comparison is `not run` rather than shortened or replaced with a fresh review.
+Each report names a byte-exact full draft snapshot and the exact slice seen by each lens. No mode shares the private handoff from the first `## Resume execution` heading outside code fences onward, even through evidence or links. External sources require permission and an approved local copy. A handoff-only edit still makes earlier reports stale, but staged revision comparison skips it because the allowed text is unchanged. If the current and baseline slices do not fit together, the comparison is `not run`, not shortened or replaced.
 
 In OMP, enter native `/plan` and start `/skill:egm-review design.md deep`. The reviewer leaves `design.md` unchanged, writes a report in session scratch, and does not submit a plan for approval.
 
