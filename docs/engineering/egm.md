@@ -54,9 +54,9 @@ No. Local and standalone ticket work stays uncommitted by default. Even in an au
 
 ## It's working if
 
-- You can point to one plan containing the agreed scope, checks, and next execution step.
+- You can point to one plan containing the agreed scope, check directories, commands and expected evidence, and next execution step.
 - Review coverage and unresolved findings are visible, and approval is distinct from review consent.
-- The result names observed checks and review status, or explains what remains incomplete.
+- The result shows what the scoped and combined checks actually covered and reports review status separately. A check that missed or skipped a required case leaves proof incomplete.
 - Whole-spec progress identifies accepted slices and the blockers preventing further work.
 
 ## Where it fits

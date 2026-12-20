@@ -72,7 +72,8 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 
 - The session opens by reading the ticket or spec and restating what it will build, rather than asking you what to build.
 - The trace shows the agent loading `tdd`, not just tests appearing in the diff.
-- Checks cover the changed behavior and affected callers, and the review receives the starting commit and task-specific evidence.
+- Before edits, the agent names the working directory, command and expected result for checks of the change and affected callers. The result shows what actually ran; a passing root command that missed the package or a skipped required test does not count.
+- The review receives the starting commit and task-specific evidence, and its status is reported separately from checks.
 - The run leaves HEAD and unrelated staged work unchanged unless you explicitly arrange a commit.
 - The diff is one ticket's worth of change: a vertical slice through every layer, not several tickets swept together.
 

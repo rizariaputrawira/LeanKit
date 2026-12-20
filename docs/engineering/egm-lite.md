@@ -10,7 +10,7 @@ The optional reviews use the [Goldfish boundary](./egm-protocol.md#the-goldfish-
 
 ## The checklist gate
 
-The checklist names the intended targets, acceptance criteria, assumptions and scoped checks. You can revise it, ask for a fresh readiness review, or proceed. Your decision to proceed does not grant host write permission:
+The checklist names the intended targets, acceptance criteria, assumptions and scoped checks, including where they run and what result counts. If there is no automated check, look for a repeatable inspection rather than an invented test command. A change to an agreed check requires a new decision. You can revise the checklist, ask for a fresh readiness review, or proceed. Your decision to proceed does not grant host write permission:
 
 - In OMP plan mode, proceeding submits a native plan for Plan Review. A successful return and approval are required before production edits.
 - In another host's restricted mode, use its verified native transition and wait for write permission. If none is exposed, the agent gives you the exact accessible checklist pointer and asks you to return through the host's permitted execution route; it stops before production edits.

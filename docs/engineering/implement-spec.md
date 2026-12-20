@@ -31,7 +31,7 @@ Local Markdown spec and ticket files are read from the integration checkout, eve
 
 Conflicts leave the integration branch untouched and the affected worktree available for recovery. Successfully merged worktrees are removed.
 
-After all tickets land, combined checks run before separate Standards and Spec reviews, even for small diffs. The reviews use the original base and resolved spec. Corrections go through the same worktree, landing and proof gates. Incomplete proof or review preserves the branch and recovery evidence and blocks marking ready or closing tickets.
+After all tickets land, combined checks run in the integration checkout at the exact landed tip, before separate Standards and Spec reviews even for small diffs. The reviews use the original base and resolved spec. Corrections go through the same worktree, landing and proof gates. Incomplete proof or review preserves the branch and recovery evidence and blocks marking ready or closing tickets.
 
 An authorized draft PR may open after the first verified landing. Pushes, draft creation or updates, comments, marking ready and tracker closure each require permission; tracker convention sets the method, not the permission. If publication stops partway through, reconcile the recorded remote state before resuming.
 
@@ -69,13 +69,13 @@ No. `implement-spec` puts an agent in charge of orchestration inside one harness
 
 **A ticket's key test was skipped inside its worktree, and it reported green.**
 
-A worktree holds only what git tracks. Tests that read gitignored fixtures, local databases, or credentials can silently skip there. Make the required material available in the assigned worktree without committing secrets, or run [implement](./implement.md) one ticket at a time in a suitable checkout.
+Tests that read gitignored fixtures, local databases, or credentials can silently skip in a fresh worktree. A skipped required case blocks landing even if the command exits zero. Make the required material available in the assigned worktree without committing secrets, or run [implement](./implement.md) one ticket at a time in a suitable checkout.
 
 ## It's working if
 
 - Independent implementers run concurrently when supported, or one at a time in fresh subagents otherwise.
 - Tickets start once their blockers are verified complete, without waiting for the whole run or internal ticket closure.
-- Every ticket's trace shows `tdd` running, with a failing test before the code.
+- Every ticket's trace shows `tdd` running, with a failing test before the code. Final proof names the assigned worktree's check directory, command, actual coverage and proved tip.
 - Merges into the integration branch are fast-forwards, not conflict resolutions.
 - The run reports one proved local tip and distinguishes authorized publication from pending actions.
 
