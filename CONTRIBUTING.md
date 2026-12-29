@@ -20,4 +20,4 @@ Agents are welcome to help, but you post the issue, so you own it:
 - **Short.** If it does not fit on one screen, cut it.
 - **Repro first.** The steps that show the problem come before any analysis.
 - **Describe the problem first.** Give enough context to evaluate it without pasting a full spec or rewritten `SKILL.md`.
-- **Not your project's issues.** Specs and tickets for your project belong in its own tracker. Run `setup-leankit` from your project root; see the [quickstart](./README.md#quickstart).
+- **Not your project's issues.** Specs and tickets for your project belong in its own tracker. Run `setup-leankit` from your project root only if required configuration is missing; see the [quickstart](./README.md#quickstart).

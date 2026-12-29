@@ -12,7 +12,15 @@ The `/name` labels in these guides are shorthand. See the [README quickstart](..
 
 You invoke this by typing `/setup-leankit`; the agent won't reach for it on its own. Its metadata marks it non-invokable on purpose, so no other skill can fire it for you.
 
-Reach for it when the chosen workflow lacks required project configuration. For example, [triage](./triage.md), [to-spec](./to-spec.md), [to-tickets](./to-tickets.md), and [wayfinder](./wayfinder.md) need tracker configuration. You can run it in a repo halfway through a project; it reads what is already there.
+Reach for it only when the chosen workflow lacks usable required configuration. Reuse existing configuration. Local planning and draft review need no tracker.
+
+| Route | Configuration it needs |
+| --- | --- |
+| Incoming [triage](./triage.md) | Tracker and label vocabulary |
+| Generated [tickets](./to-tickets.md) | Tracker; a label mapping only for remote publication with `ready-for-agent` |
+| Durable [spec](./to-spec.md) or decision map | Tracker |
+
+A configured ready label does not prove eligibility. Delivery still verifies declared blockers.
 
 ## Prerequisites
 

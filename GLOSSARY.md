@@ -1,6 +1,6 @@
 # leankit
 
-A collection of agent skills for Oh My Pi and other harnesses. Skills are organized into buckets and read per-repo configuration written by `setup-leankit`.
+A collection of agent skills for Oh My Pi and other harnesses. Tracker-backed workflows use project configuration. Local planning and draft review do not require a tracker.
 
 ## Language
 
@@ -10,18 +10,23 @@ _Avoid_: backlog manager, backlog backend, issue host
 
 **Issue**:
 A single tracked unit of work inside an **Issue tracker**: a bug, task, spec, or slice produced by `to-tickets`.
-_Avoid_: ticket (use only when quoting external systems that call them tickets, or for a **Decision ticket**, see below)
+
+**Implementation ticket**:
+An **Issue** that describes a verifiable slice of work, not a parent spec or a **Decision ticket**.
 
 **Decision ticket**:
 A `wayfinder` unit: a child **Issue** of a `wayfinder:map` holding a *question* whose resolution is a decision, not a slice of a build to execute. The **decision** qualifier is what keeps it distinct from an implementation ticket; `wayfinder` introduces the term, then uses "ticket".
 
-**Triage role**:
-A canonical state-machine label applied to an **Issue** during triage (e.g. `needs-triage`, `ready-for-afk`). Each role maps to a real label string in the **Issue tracker** via `docs/agents/triage-labels.md`.
+**Triage category**:
+The kind of incoming item, such as a bug report or feature request.
+
+**Triage state**:
+The item's status in the triage state machine, such as `needs-triage` or `ready-for-agent`. Each canonical state maps to a real label in the **Issue tracker** via [`docs/agents/triage-labels.md`](./docs/agents/triage-labels.md).
 
 ## Relationships
 
 - An **Issue tracker** holds many **Issues**
-- An **Issue** carries one **Triage role** at a time
+- A triaged item has one **Triage category** and one **Triage state** at a time
 - A **Decision ticket** is an **Issue** (a child of a `wayfinder:map`)
 
 ## Flagged ambiguities

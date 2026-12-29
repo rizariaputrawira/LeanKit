@@ -6,7 +6,7 @@ It will not let the agent form a theory until a **tight** feedback loop exists. 
 
 ## When to reach for it
 
-Type `/diagnosing-bugs`, or the agent reaches for it on its own when a task fits. It is model-invoked, and fires on "diagnose" or "debug this", or on a report that something is broken, throwing, failing, or slow.
+Request `diagnosing-bugs` or let the agent load it when a task fits. See the [README quickstart](../../README.md#quickstart) for host syntax. It is model-invoked, and fires on "diagnose" or "debug this", or on a report that something is broken, throwing, failing, or slow.
 
 Reach for it on the hard ones: a bug you can't solve at first look, an intermittent flake, a regression introduced between two known-good states. It is slow and thorough on purpose, so it is the wrong tool for a question you want answered in one message.
 
@@ -20,6 +20,10 @@ Reach for it on the hard ones: a bug you can't solve at first look, an intermitt
 | Building a planned behaviour test-first | [tdd](./tdd.md) |
 | Asking what would have prevented the bug, once it is fixed | [retro](./retro.md), run in the same session |
 | No good seam exists to lock the bug down | [improve-codebase-architecture](./improve-codebase-architecture.md), which you start yourself |
+
+## Prerequisites
+
+Use a permitted runtime or a reproducible human observation. In standalone writable work, continue to a fix and regression proof only when authorized. In [restricted planning](./egm-protocol.md), use read-only reproduction or permitted scratch for diagnosis, and put any production instrumentation, test or fix in the proposed execution. Stop if the prerequisites or a reproducible failing signal are missing; don't propose a conjectural fix.
 
 ## The tight loop is the skill
 

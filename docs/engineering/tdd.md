@@ -6,14 +6,14 @@ It writes tests only at explicitly agreed public seams. It reuses existing agree
 
 ## When to reach for it
 
-Type `/tdd`, or the agent reaches for it automatically when a task fits: building a feature or fixing a bug test-first, or when you say "red-green-refactor".
+Request `tdd` or let the agent load it when you ask for test-first work. See the [README quickstart](../../README.md#quickstart) for host syntax.
 
 Reach for it when there is a concrete behaviour to build, with an input and an observable output, and you want tests that survive a refactor.
 
 | Your situation | Where to go |
 | --- | --- |
 | A behaviour with defined inputs and outputs (business logic, a request/response contract, a transformation, validation) | `tdd` |
-| The behaviour isn't pinned down yet | [to-spec](./to-spec.md), which also agrees the test seams before any code is written |
+| The behaviour isn't pinned down yet | Settle it in a [plan](./egm-protocol.md) or record settled decisions in a [spec](./to-spec.md) |
 | The question is really the shape of the interface, not the tests | [codebase-design](./codebase-design.md) |
 | You have a spec or tickets and want the whole build run for you | [implement](./implement.md), which drives `tdd` per ticket |
 | Config, wiring, glue, type annotations, straight CRUD delegation | Nothing here fits well; see the open gap below |
@@ -28,7 +28,7 @@ Install [codebase-design](./codebase-design.md) only if the public interface sha
 
 The skill rests on three terms.
 
-**Red-green.** Write the failing test, then only enough code to pass it. Do not write code for the test after next. There is no refactor phase. The skill dropped it in June 2026 because agents almost never performed it, and because review and implementation work better as separate sessions. Refactoring belongs to [code-review](./code-review.md).
+**Red-green.** Observe the new test failing for the intended reason before writing the implementation. Then write only enough code to pass it and observe green before starting the next behaviour. There is no automatic refactor phase.
 
 **Vertical slice.** Write one test at one seam, then the minimal implementation, then repeat. The first cycle is a **tracer bullet** that proves a single path end to end. The opposite is horizontal slicing: all the tests first, then all the code. Tests written in bulk verify *imagined* behaviour. They check the shape of things rather than what a user does, and they commit you to a test structure before you understand the implementation.
 
@@ -48,15 +48,15 @@ Mocks are for system boundaries only: external APIs, time, randomness, sometimes
 
 **Why doesn't it refactor? The description says "red-green-refactor".**
 
-The skill uses a red-green loop, with refactoring in [code-review](./code-review.md). The phrase "red-green-refactor" can still trigger the skill.
+The phrase "red-green-refactor" can still trigger this red-green loop. A read-only [code-review](./code-review.md) can flag refactoring opportunities, but does not implement them.
 
 **It asked me to choose a test seam and I had no idea which to pick.**
 
-The prompt may list candidate seams without explaining what each catches or misses. Ask the agent for the trade-offs before answering: what does the component-level seam miss that the integration seam catches, and how much slower is it? The chain also agrees seams up front in `to-spec`, where you have the whole feature in view.
+The prompt may list candidate seams without explaining what each catches or misses. Ask the agent for the trade-offs before answering: what does the component-level seam miss that the integration seam catches, and how much slower is it? You can also agree seams up front in a plan or spec.
 
 **It wrote the implementation before the test, even though the skill says red first.**
 
-It happens. One user pushed the model on it and got an unusually honest answer: "I knew the skill said 'one test at a time, watch it fail for the right reason'. I read it. I just defaulted to my normal habit." The skill accepts this. No instruction makes an agent comply 100% of the time, and stricter wording restricts the agent's creativity for little gain. The loop is worth running even when the agent does not follow it strictly, because the results are still better overall. If strict adherence matters for a particular slice, watch the run rather than trusting the skill to enforce it.
+That slice did not follow the loop. Look for the observed failure before the implementation and the observed pass after it. Green alone is not evidence that the test went red for the intended reason.
 
 **Should it write browser or end-to-end tests first?**
 
@@ -68,7 +68,7 @@ No. `/tdd` documents the methodology. `/implement` builds and verifies the ticke
 
 **Where did the deep-modules and interface-design guidance go?**
 
-Into [codebase-design](./codebase-design.md) in v1.0, generalised so several skills share one vocabulary. `refactoring.md` left at the same time; refactoring is now [code-review](./code-review.md)'s job, and that skill carries the Fowler smell baseline.
+Into [codebase-design](./codebase-design.md) in v1.0, generalised so several skills share one vocabulary. `refactoring.md` left at the same time. The Fowler smell baseline is now in [code-review](./code-review.md).
 
 **Does it know about my other tickets?**
 
@@ -85,10 +85,4 @@ No. Run against one ticket, it can propose work that belongs to a sibling ticket
 
 ## Where it fits
 
-`tdd` runs inside the build step of the main chain; it is not a step of its own:
-
-```txt
-grill-with-docs → to-spec → to-tickets → implement → code-review → retro
-```
-
-[to-spec](./to-spec.md) agrees the test seams up front, [implement](./implement.md) drives `tdd` per ticket, and [code-review](./code-review.md) checks afterwards that only the agreed seams were used, and owns the refactoring `tdd` no longer does. Its other neighbour is [codebase-design](./codebase-design.md), the shared source of the seam and deep-module vocabulary that `tdd` uses. You can also reach for it on its own, whenever there is a concrete behaviour to build and no full spec in play. When you are unsure which skill fits your situation, [ask-leankit](./ask-leankit.md) routes you.
+Use `tdd` directly for a concrete behaviour or as part of [implement](./implement.md) at agreed seams. [codebase-design](./codebase-design.md) helps when the seam itself is unclear. See the [flow map](./ask-leankit.md#flows-not-skills) for build and review choices.

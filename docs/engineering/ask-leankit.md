@@ -10,7 +10,9 @@ You invoke `/ask-leankit` yourself; the agent won't reach for it on its own. The
 
 | Your situation | What the router gives back |
 | --- | --- |
-| An idea to carry through design, implementation, and proof | Ask for an integrated plan through [engineering planning and review](./egm-protocol.md), with your goal or exact accessible artifact |
+| Settled, authorized spelling fix | Ask “Fix the typo in `README.md`” directly; no workflow or tracker needed. |
+| Planning only | Ask “Plan the API migration with rollback and verification; don't implement yet” through [engineering planning and review](./egm-protocol.md). Entering `/plan` alone does not start the workflow. |
+| An interrupted approved build | “Resume `<exact execution.md path>` within the approved scope.” A recommendation is not write authority. |
 | Bugs and requests arriving from other people | The [triage](./triage.md) on-ramp, and why tickets you generated yourself don't belong on it |
 | Two skills that look interchangeable | The line between them, and it is usually one concrete test rather than a matter of taste. [grill-me](../productivity/grill-me.md) or [grill-with-docs](./grill-with-docs.md) turns on whether you are in a working directory; [grill-with-docs](./grill-with-docs.md) or [wayfinder](./wayfinder.md) turns on whether the effort fits one session |
 | A long session and a decision about the context | The ordered tree over the five options at a phase boundary |
@@ -38,8 +40,8 @@ flowchart TD
   Router --> Wayfinder["wayfinder: unresolved large effort"]
   Triage -->|human requests planning for eligible ticket| Planning
   Wayfinder -->|human requests planning from settled decisions| Planning
-  Planning --> Loop["Frame, challenge when warranted, approve, execute and prove"]
-  Loop -->|explicit serial whole-spec request| Slices["Serial eligible slices"]
+  Planning --> Loop["Frame and challenge when warranted; build and prove only if authorized"]
+  Router --> Slices["Explicit serial whole-spec request: deliver eligible slices"]
   Router --> Review["Standalone design or diff review"]
   Router --> Concurrent["Explicit concurrent delivery with compatible worktrees and delegated checks: implement-spec"]
   Router --> Standalone["Standalone skills and context tools"]
@@ -77,10 +79,10 @@ flowchart LR
   Whole["implement-spec"] -->|inside ticket children| TDD
   Whole --> Review
   Whole -->|authorized PR body only| PRBody["pr"]
-  Implement -->|new material decision| Protocol
+  Implement -->|active OMP Plan Review or new material decision| Protocol
   Whole -->|new material decision in main session| Protocol
-  Spec["to-spec"] -->|draft spec before publication| Protocol
-  Tickets["to-tickets"] -->|concrete slices before publication| Protocol
+  Spec["to-spec"] -->|if challenge required before publication| Protocol
+  Tickets["to-tickets"] -->|if challenge required before publication| Protocol
   TDD -->|interface in question| Design
   Retro["retro"] --> Writing["writing-for-agents"]
 ```
@@ -94,9 +96,11 @@ The model selects [engineering planning and review](./egm-protocol.md#what-to-as
 | Situation | Example request or route |
 | --- | --- |
 | Explore approaches or write up a settled design | “Write a concepts brief for bulk import” or “Write a design draft from `concepts-brief.md`” |
-| Challenge an existing draft | “Independently review `design.md`; don't edit it.” For explicit deep review in OMP, ask from native `/plan`. |
+| Challenge an existing draft | “Review `design.md`.” Staged, report-only by default; continue explicitly. For deep review in OMP, ask “Review `design.md` deeply” from native `/plan`. |
 | Recheck selected findings after a revision | “Run a targeted deep recheck of the selected findings,” with the exact target, prior report and finding IDs |
-| Bounded rounds or finding decisions | “Review `design.md` for up to two rounds using `criteria.md`” or “Help resolve round 2 of `review-loop.md`; propose edits first” |
+| Start or resume bounded review | “Review `design.md` for up to two rounds using `criteria.md`” or “Resume `<exact review-loop.md path>`.” |
+| Resolve findings without authorizing edits | “Help resolve `<exact review-loop.md path>`, round 2; propose edits first.” |
+| Deliver the approved graph without concurrent writers | “Deliver `<spec>` serially.” This is a separate choice, not the next step after an ordinary build. |
 | One small change | “Make a checklist for this local setting rename and wait before implementing” |
 | Document a subtree or check existing contracts | “Preview `EGM.md` contracts for `src/billing/`” or “Write a dated two-way drift report for `src/billing/EGM.md`” |
 | Review implemented changes against Standards + Spec | [code-review](./code-review.md) |
@@ -148,7 +152,7 @@ That advice is often correct, but the edit rarely lasts. Someone asked it how to
 
 **It named a skill I don't have, or missed one I do.**
 
-Check the changelog for a rename before assuming it is gone. `writing-great-skills` became [writing-for-agents](../productivity/writing-for-agents.md) with no alias, `to-prd` became [to-spec](./to-spec.md), and `pathfinder` became [wayfinder](./wayfinder.md). Four skills were retired outright into the skills that absorbed them: `ubiquitous-language`, `design-an-interface`, `qa` and `request-refactor-plan`. If it misses a skill you have, that is the router's own lag, described above.
+For the nine removed Elephant-Goldfish commands, use the [replacement requests](./egm-protocol.md#what-to-ask-for). Check the changelog for other renames before assuming a skill is gone. `writing-great-skills` became [writing-for-agents](../productivity/writing-for-agents.md) with no alias, `to-prd` became [to-spec](./to-spec.md), and `pathfinder` became [wayfinder](./wayfinder.md). Four skills were retired outright into the skills that absorbed them: `ubiquitous-language`, `design-an-interface`, `qa` and `request-refactor-plan`. If it misses a skill you have, that is the router's own lag, described above.
 
 ## It's working if
 

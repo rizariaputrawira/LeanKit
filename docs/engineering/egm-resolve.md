@@ -1,4 +1,4 @@
-> **Archived.** Removed in unreleased. Ask to resolve findings from an exact report and round through [engineering planning and review](./egm-protocol.md#what-to-ask-for). The original workflow guide follows for reference.
+> **Archived.** Removed without an alias in the unreleased workflow cutover. Ask to resolve findings from the exact report through [engineering planning and review](./egm-protocol.md#what-to-ask-for), adding a round number only for a multi-round report. The commands and rules below are historical.
 
 ## What it does
 

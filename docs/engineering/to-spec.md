@@ -1,25 +1,27 @@
 ## What it does
 
-`to-spec` turns the conversation you have just had into a **spec**, and publishes it to your issue tracker as a single issue.
+`to-spec` turns settled decisions into a durable **spec**, then writes the approved spec to the configured tracker as a planning input.
 
 It does not interview you. When you reach for it, the deciding is already done. So it synthesises what is known (from the thread, the codebase, your `GLOSSARY.md` and ADRs) and does not start a new round of questions. The spec records decisions you already made. It is not a place to make new ones.
 
 ## When to reach for it
 
-You invoke this by typing `/to-spec`; the agent won't reach for it on its own.
-
-Reach for it when the build is too big for one agent session and must be split across several. That is the whole trigger:
+You start `/to-spec` by name; see the [README quickstart](../../README.md#quickstart) for host syntax. Use it when decisions need a durable record, often because the work spans sessions.
 
 | Where you are | What to run |
 | --- | --- |
 | You haven't decided anything yet | [grill-with-docs](./grill-with-docs.md) first |
-| Decided, and the work fits one context window | [implement](./implement.md): skip the spec |
-| Decided, and the work spans several sessions | `/to-spec`, then [to-tickets](./to-tickets.md) |
+| One settled, approved task | [implement](./implement.md), without a separate spec |
+| Settled decisions need a durable record | `/to-spec` |
+| Settled inputs need slices, not a separate record | [to-tickets](./to-tickets.md) directly |
 | A [wayfinder](./wayfinder.md) map has cleared | `/to-spec #<map_issue>` |
 
 ## Prerequisites
 
-`to-spec` publishes the spec as an issue, so [setup-leankit](./setup-leankit.md) must first configure the project's tracker. Local Markdown under `.scratch/` is an explicit alternative that does not require a remote.
+Use the project's configured tracker. Start [setup-leankit](./setup-leankit.md) only if that configuration is missing or unusable.
+
+- **Remote:** publish one approved issue on the verified tracker.
+- **Local Markdown:** write the approved `.scratch/<feature-slug>/spec.md`; any implementation tickets go in `issues/<NN>-<slug>.md` under the same feature directory.
 
 ## The spec is a decision record
 
@@ -33,18 +35,18 @@ Before it writes anything, `to-spec` sketches the **seams** where the feature wi
 
 Other skills use those agreed seams later. [tdd](./tdd.md) works only at seams you agreed in advance. [code-review](./code-review.md) reviews the diff against the spec, so a seam nobody agreed to shows up as a review finding. Both connections go through this document. That is why you should take the seam conversation seriously here, and not leave it for implementation.
 
-After the seams are settled, the agent assesses the exact draft at the [proposal gate](./egm-protocol.md#the-goldfish-boundary). A design-only spec gets a design challenge with a reason for omitting readiness. A high-risk spec with concrete rollout, rollback, ordering or verification gets a separate readiness check even if those details are in prose. Incomplete required coverage blocks publication. Changed decisions come back to you; approval to publish the exact issue is separate and does not start implementation.
+After the seams are settled, the agent assesses the exact draft at the [proposal gate](./egm-protocol.md#the-goldfish-boundary). A design-only spec gets a design challenge with a reason for omitting readiness. A high-risk spec with concrete rollout, rollback, ordering or verification gets a separate readiness check even if those details are in prose. Incomplete required coverage blocks publication. Changed decisions come back to you; approval to write the exact draft to the verified destination is separate and does not start implementation.
 
 ## Common questions
 
 **Where did `/to-prd` go?**
-It is this skill, renamed in v1.1. "Spec" is now the one term used throughout, and the old `to-prd` slug no longer works, so reinstall under the new name. The old vocabulary is replaced by the pair *spec* and *tickets*. The spec is the destination and the decisions that fix it. The tickets are the steps that get there. If you change direction, delete the unfinished tickets and keep the spec.
+It is this skill, renamed in v1.1. "Spec" is now the one term used throughout, and the old `to-prd` slug no longer works, so reinstall under the new name. The old vocabulary is replaced by the pair *spec* and *tickets*. The spec is the destination and the decisions that fix it. The tickets are the steps that get there. If direction changes, reconcile the affected tickets with the new decisions.
 
 **Can an AFK agent mistake the parent spec for a ticket?**
 New specs are planning inputs and do not receive `ready-for-agent`. Existing issues are not migrated. An AFK picker must exclude parent specs and verify all declared blockers are complete before selecting an implementation ticket, even if it has that label.
 
 **Why not go straight from grilling to `/to-tickets` and skip the spec?**
-Often you should. The spec is worth its step only on multi-session work. Its value is that the tickets are disposable and the spec is not. Each ticket is sized for one fresh context window and then gets deleted or closed, while the spec stays as the one place that records the reasoning behind them. On a single-session change, that gives you nothing, and you pay for an extra synthesis step where the model can drift. Go from grilling to `/implement`.
+Slice the settled conversation directly if the graph is all you need. A spec is useful when later sessions need a durable record of decisions and exclusions. Neither a settled conversation nor a written spec grants implementation approval.
 
 **I just finished a wayfinder map. What do I feed it?**
 Give it the main map issue, `/to-spec #<map_issue>`, not the individual decision tickets. [wayfinder](./wayfinder.md) produces decisions spread across a map, not deliverables. `to-spec` collapses them into one document you can build from. If you loop the map straight into `/implement`, you lose that step.
@@ -62,7 +64,7 @@ Less well, and this is a known limitation. The template relies heavily on user s
 No to both. It reads and follows the ADRs for the area it touches, but it does not link them. It also does not search the tracker for overlapping issues before it writes, so a spec can duplicate work that someone already filed, and nothing warns you. If the area is busy, search the tracker yourself first.
 
 **`/to-tickets` couldn't read my spec: it kept truncating.**
-A tracker issue may not return a very large spec in full, and there is no local copy to use instead. To fix this, do not clear or compact between `/to-spec` and `/to-tickets`. Run them in the same window, and `/to-tickets` never has to fetch the spec again.
+Large remote issue bodies can be truncated by the reader. Keeping context helps, but `to-tickets` must still read an explicitly supplied spec in full, including its comments. Provide a complete readable source if the fetch cannot return it.
 
 ## It's working if
 
@@ -74,10 +76,4 @@ A tracker issue may not return a very large spec in full, and there is no local 
 
 ## Where it fits
 
-`to-spec` is a step in the main build chain, but only on the multi-session branch of it:
-
-```txt
-grill-with-docs → to-spec → to-tickets → implement → code-review → retro
-```
-
-Upstream, [grill-with-docs](./grill-with-docs.md) makes the decisions that this skill only records, and a finished [wayfinder](./wayfinder.md) map joins the chain here. Downstream, [to-tickets](./to-tickets.md) cuts the spec into tracer-bullet tickets for [implement](./implement.md) to build. When you're unsure which skill or flow fits, [ask-leankit](./ask-leankit.md) routes you.
+`to-spec` preserves settled decisions from a conversation or a cleared [wayfinder](./wayfinder.md) map. [to-tickets](./to-tickets.md) can slice the spec or skip it when the settled inputs suffice. See the [flow map](./ask-leankit.md#flows-not-skills) and [delivery choices](../../AGENT-WORKFLOW.md#work-that-spans-sessions).

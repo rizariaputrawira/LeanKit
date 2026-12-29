@@ -8,7 +8,9 @@ Based on [upstream skills](https://github.com/mattpocock/skills). The root [LICE
 
 ## Quickstart
 
-Pick one installation route per harness. If switching, disable overlapping upstream or copied installs.
+**Breaking change:** The nine named Elephant-Goldfish commands are removed without aliases. Use the [nine replacement requests](./docs/engineering/egm-protocol.md#what-to-ask-for) and remove stale standalone copies when updating. OMP's native `/review` still reviews diffs for introduced bugs.
+
+Choose the [shortest route for your task](#typical-workflow). A settled spelling fix can go straight to work; local planning and draft review need no tracker. For LeanKit skills, pick one installation route per harness and disable overlapping upstream or copied installs if switching.
 
 ### Install in Oh My Pi
 
@@ -46,8 +48,6 @@ After the new install succeeds, disable the old ID with `omp plugin disable skil
 Maintainers: run `npm ci` then `npm run check-omp` with OMP on PATH to verify the marketplace locally (tested baseline: 19.4.4).
 
 ### Set up your project
-
-Ask in plain language: “Plan a backwards-incompatible API migration with rollback and verification,” or “Review `design.md` before coding.” The model can select [engineering planning and review](./docs/engineering/egm-protocol.md) in ordinary chat or native `/plan`; entering plan mode alone doesn't start it. Local work needs no tracker. Ask directly for small, settled work, or start `/skill:ask-leankit` for a recommendation only.
 
 When the chosen workflow lacks required project configuration, run `/skill:setup-leankit` from **your project's root**. Setup recommends GitHub Issues unless the project already has a configured tracker. You can explicitly choose GitLab, local Markdown, or another tracker. Existing repo configuration still works after the command rename.
 
@@ -111,7 +111,7 @@ For separately installed entries, check [single-skill dependencies](./README.md#
 
 ### Single-skill dependencies
 
-For a skills-only selection, start with these 13 core skills: `ask-leankit`, `egm-protocol`, `grilling`, `grill-with-docs`, `domain-modeling`, `codebase-design`, `tdd`, `code-review`, `diagnosing-bugs`, `implement`, `pr`, `handoff`, and `setup-leankit`. Extended is every other catalog entry. Install complete directories. Skills-only installation does not include the OMP Goldfish adapter; use the full plugin for live OMP review, keeping skill and adapter versions matched.
+The 13-skill core is a suggested selection, not a prerequisite: `ask-leankit`, `egm-protocol`, `grilling`, `grill-with-docs`, `domain-modeling`, `codebase-design`, `tdd`, `code-review`, `diagnosing-bugs`, `implement`, `pr`, `handoff`, and `setup-leankit`. Extended is every other catalog entry. Install complete directories and add only the dependencies needed by the branch you choose.
 
 Install dependencies in the same harness and scope before the branch that needs them. In the table, Core means required on the indicated route, not preflight for every input. Select complete directories from either bucket or repeat the `--skill=<name>` recipe for each. The installer does not resolve dependencies. `research` and `prototype` are conditional additions, not substitutes; `ask-leankit` maps the full catalog and asks for installation only when the recommended branch needs it.
 
@@ -131,13 +131,22 @@ Install dependencies in the same harness and scope before the branch that needs 
 
 Start `setup-leankit` and other human-started next steps through the host's mechanism only when the workflow calls for them. `ask-leankit` passively reads the entry it recommends; it does not require installing the entire kit.
 
-The full OMP plugin includes the Goldfish adapter; restart after installation or update. Interactive main OMP announces selected scopes, lenses, evidence labels and separate authorized first-party OpenAI/Codex quota before dispatch. Other hosts require proven isolation and explicit per-batch consent. Missing or incomplete review blocks a required gate; the installation check alone doesn't exercise live dispatch.
-
-**Breaking change:** The nine named Elephant-Goldfish commands are removed, without aliases. Use the [plain-language requests](./docs/engineering/egm-protocol.md) for the same workflows. Remove stale standalone copies when updating. OMP's native `/review` still reviews diffs.
+Only live OMP Goldfish review needs the full plugin with matching skill and adapter versions, an interactive main session, and a permitted first-party OpenAI/Codex reviewer model. Restart after plugin installation or update. The adapter announces scope, lenses, evidence labels and quota use before dispatch. Portable review requires proven isolation and explicit per-batch consent. Missing or incomplete coverage blocks a required gate, not a routine skip.
 
 ## Typical workflow
 
-Ask for a plan with a goal or exact artifact. The agent drafts one plan and challenges material decisions before asking for approval. Findings don't authorize edits; selected replacements are rechecked on new bytes. Unchanged approved work proceeds with scoped checks and conformance; changed scope, tracker or branch writes need separate authorization. Request serial whole-spec delivery explicitly, or choose [implement-spec](./docs/engineering/implement-spec.md) for concurrent ticket workers and serial landings. See the [flow map](./docs/engineering/ask-leankit.md#flows-not-skills) for shorter routes.
+| If you want to… | Start here |
+| --- | --- |
+| Fix settled, authorized small work | Ask directly, e.g. “Fix the spelling in `README.md`.” No workflow or tracker needed. |
+| Get a recommendation only | Start `/skill:ask-leankit`. It recommends a direct request or named skill without running it. |
+| Plan a migration or review a draft | Ask “Plan this API migration with rollback and verification” or “Review `design.md` before coding.” The former challenges design and readiness when required; the latter is staged review only by default. Either can use ordinary chat or native OMP `/plan`; entering `/plan` alone starts neither. |
+| Find introduced bugs in a diff | Run native OMP `/review`. |
+| Check Standards and Spec conformance | Ask for [code-review](./docs/engineering/code-review.md) with a commit, branch, tag or merge-base and the applicable spec. |
+| Build one approved task or eligible ticket | Start `/skill:implement`. |
+| Deliver an approved spec on one branch without concurrent writers | Ask “Deliver `<spec>` serially.” |
+| Deliver an approved spec through ticket worktrees | Start `/skill:implement-spec` when delegated checks are compatible. Eligible tickets can run in parallel; integration is serial. |
+
+See [example requests](./SKILL-USAGE.md) and the [delivery choices](./AGENT-WORKFLOW.md#work-that-spans-sessions).
 
 ## Reference
 
@@ -154,21 +163,21 @@ Skills for day-to-day software engineering.
 
 **User-invoked**
 
-- **[ask-leankit](./skills/engineering/ask-leankit/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
+- **[ask-leankit](./skills/engineering/ask-leankit/SKILL.md)**: Recommend the shortest direct request or named skill without running it.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup-leankit](./skills/engineering/setup-leankit/SKILL.md)**: Configure the issue tracker, triage labels, and domain docs when a chosen workflow lacks required configuration.
-- **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview, just synthesizes what you've already discussed.
-- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, written as text in a local file, or as native blocking links on a real tracker.
-- **[implement](./skills/engineering/implement/SKILL.md)**: Build an approved design, plan, spec, or ticket with scoped checks and `/code-review`, leaving changes uncommitted by default.
-- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
+- **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Synthesize settled decisions into a durable spec and write it to the configured tracker after approval.
+- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Slice settled inputs into tracer-bullet tickets with verified blocking edges on the configured tracker.
+- **[implement](./skills/engineering/implement/SKILL.md)**: Build one approved task or eligible ticket with scoped checks and conformance review, uncommitted by default.
+- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Deliver an approved spec through fresh ticket worktrees, serial landings and final conformance.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.
 - **[retro](./skills/engineering/retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
 
 **Model-invoked**
 
-- **[egm-protocol](./skills/engineering/egm-protocol/SKILL.md)**: Plan work, independently challenge proposals, resolve findings and check code contracts.
+- **[egm-protocol](./skills/engineering/egm-protocol/SKILL.md)**: Plan and review in plain language, resolve findings, execute approved work and check code contracts.
 
 - **[prototype](./skills/engineering/prototype/SKILL.md)**: Build a throwaway prototype to answer a design question, either a single shareable HTML file for state/logic questions, or several radically different UI variations toggleable from one route.
 - **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)**: Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test.
@@ -176,7 +185,7 @@ Skills for day-to-day software engineering.
 - **[tdd](./skills/engineering/tdd/SKILL.md)**: Test-driven development with a red-green loop. Builds features or fixes bugs one vertical slice at a time.
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model: challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
-- **[code-review](./skills/engineering/code-review/SKILL.md)**: Fixed-point Standards and Spec review in fresh children, combined for small text changes and separate when independence is required.
+- **[code-review](./skills/engineering/code-review/SKILL.md)**: Review Standards and Spec conformance against a fixed point, with separate reviewers when independence is required.
 - **[pr](./skills/engineering/pr/SKILL.md)**: The shape a pull request body should take: a summary as the smallest visual that makes the change clear, before/after evidence that it works, and a merge-danger call (one-way or two-way door, plus blast radius).
 - **[wizard](./skills/engineering/wizard/SKILL.md)**: Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
 

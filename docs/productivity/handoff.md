@@ -31,7 +31,9 @@ At a phase boundary, native OMP `/compact` and `/handoff` summarize within the s
 
 The document carries the live thread (what's in flight, why, and what's next) plus a **suggested skills** section. User-invoked skills are suggested to the human to start in the receiving harness, not to its agent. The skill redacts secrets before writing or offering a draft.
 
-It deliberately does not duplicate anything already written down. The document references specs, plans, ADRs, issues, commits and diffs by recipient-accessible path or URL. If a private or host-local locator cannot be replaced with an accessible pointer, it lists what you need to copy or supply.
+It deliberately does not duplicate anything already written down. Reference audience-safe specs, plans, ADRs, issues, commits and diffs by recipient-accessible path or URL. Keep private evidence in its authorized workspace; if it cannot travel, note the access limitation without copying it.
+
+A handoff is not a checkpoint or approval. For authorized recovery, use the [exact operational pointer](../../AGENT-WORKFLOW.md#evidence-and-handoff): the private `execution.md` for integrated execution, the parent checkpoint as well for an interrupted serial slice, or `review-loop.md` for bounded review. Add the round number only when resolving findings from a multi-round report. Verify write authority separately from the summary.
 
 ## Common questions
 

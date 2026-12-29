@@ -1,6 +1,6 @@
 ## What it does
 
-`code-review` reviews changes since a fixed point you name (a commit, branch or tag) along two axes. **Standards** asks whether the code follows the repo's rules. **Spec** asks whether it delivers the agreed requirements. The two sections remain distinct even when one fresh reviewer writes both.
+`code-review` reviews changes since a fixed point you name (a commit, branch, tag or merge-base) along two axes. **Standards** asks whether the code follows the repo's rules. **Spec** asks whether it delivers the agreed requirements. The two sections remain distinct even when one fresh reviewer writes both.
 
 The skill never merges or re-ranks the two axes. The report ends with a worst issue *per axis* and declines to name a single winner across them. A change can pass one axis and fail the other. Code that follows every convention but implements the wrong thing passes Standards and fails Spec. Code that does exactly what the ticket asked but breaks the repo's conventions does the reverse. A blended verdict lets the passing axis hide the failing one.
 
@@ -14,7 +14,7 @@ Select the `code-review` skill using your host's exposed human command, or the a
 | You want newly introduced bugs hunted in an OMP diff or PR | Native `/review`, not this two-axis audit |
 | You want a design or plan challenged before coding | Ask for [independent proposal review](./egm-protocol.md#what-to-ask-for) and give the exact draft path; don't run a conformance review |
 | Nothing is written yet and you want it written test-first | [tdd](./tdd.md) |
-| A whole spec needs building, review included | [implement](./implement.md), which calls this skill itself |
+| An approved whole spec needs building and proving | Choose [serial or worktree delivery](../../AGENT-WORKFLOW.md#work-that-spans-sessions); both include conformance. |
 | The whole codebase has drifted, not one diff | [improve-codebase-architecture](./improve-codebase-architecture.md) |
 | Something is broken and you do not know why | [diagnosing-bugs](./diagnosing-bugs.md) |
 
@@ -31,7 +31,7 @@ The Spec axis needs a spec to exist and be findable. It looks in this order:
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch or feature name.
 4. Asking you.
 
-Only resolving tracker references requires [setup-leankit](./setup-leankit.md). A local design and a Standards-only review need no tracker setup. With no spec, the Spec axis says "no spec available" rather than inventing requirements.
+Tracker references need a configured tracker. Run [setup-leankit](./setup-leankit.md) only when that configuration is missing or unusable. A local design and a Standards-only review need no tracker setup. With no spec, the Spec axis says "no spec available" rather than inventing requirements.
 
 ## The two axes
 
@@ -44,9 +44,11 @@ Only resolving tracker references requires [setup-leankit](./setup-leankit.md). 
 
 This design exists to avoid a generic review skill that does not know your standards. Such a skill flags what is deliberate in your codebase and misses the invariants your codebase depends on. So the repo's own documentation is the primary source on the Standards axis, and **the repo always overrides**.
 
+For task-scoped review, use the caller's selected before/after pairs and intended targets, disclose inseparable overlap, and exclude unrelated dirty work. For default review, use the merge-base diff with staged and unstaged changes, commit history since the fixed point and untracked files. Count added plus deleted lines, not net growth, and distinct changed files; a rename counts once.
+
 | Evidence | Reviewer selection |
 | --- | --- |
-| Both axes, complete text diff of at most 300 added-plus-deleted lines and 5 changed files | One fresh read-only child on the selected diff, with two report sections |
+| Both axes, complete text diff with at most 300 added plus deleted lines and at most 5 changed files, no override | One fresh read-only child on the selected diff, with two report sections |
 | Larger, binary or unmeasurable changes, `implement-spec` integration, or an explicit two-axis or independent review request | Separate fresh Standards and Spec reviewers when both axes are available |
 | Standards-only or no spec | Standards only, with Spec `not requested` or `no spec available` |
 
@@ -56,11 +58,11 @@ The **smell baseline** sits under the repo's standards. It is twelve code smells
 
 **What if another command or skill is also named `code-review`?**
 
-Selecting a human command is separate from preserving the exact catalog identifier `code-review` that [implement](./implement.md) and [implement-spec](./implement-spec.md) load. Confirm that the selected catalog entry is the leankit Standards and Spec skill.
+Selecting a human command is separate from preserving the exact catalog identifier `code-review` that [implement](./implement.md), [implement-spec](./implement-spec.md) and [integrated execution](./egm-protocol.md) load. Confirm that the selected catalog entry is the leankit Standards and Spec skill.
 
 Use the active catalog to select the leankit entry by identity and disable overlapping copies where supported. If identity cannot be established, report the ambiguity rather than assuming precedence.
 
-If you deliberately fork and rename the entry, migrate both named callers and the fork's skill metadata together. Replacing only the managed copy with a renamed fork leaves those callers unable to load `code-review`.
+If you deliberately fork and rename the entry, migrate all named callers and the fork's skill metadata together. Replacing only the managed copy with a renamed fork leaves those callers unable to load `code-review`.
 
 **Its sub-agents keep invoking `/code-review` again and spawn more agents.**
 
@@ -74,7 +76,7 @@ Review leaves are fresh even inside the authoring session, with inherited conver
 
 **After every ticket, or once at the end?**
 
-Both work, and the skill does not decide for you. Per-ticket keeps each diff small enough that the Spec axis has one clear spec to check against, which is the mode `implement` uses. Batching to the end of a branch catches interactions between tickets that the per-ticket passes each miss. If you are unsure, review per ticket and run one final pass against the branch point.
+Match the evidence to the question. `implement` checks one task against its requirements. Whole-spec delivery checks the integration range after combined proof to catch interactions between slices. A standalone review does not require both passes.
 
 **Can I trust the findings?**
 
@@ -98,12 +100,4 @@ Yes. By default it reviews commits, staged and unstaged changes, and untracked f
 
 ## Where it fits
 
-`code-review` is the review step near the tail of the build chain: `grill-with-docs → to-spec → to-tickets → implement → code-review → retro`. It also stands alone on any branch or PR you point it at.
-
-- [implement](./implement.md) drives a build and calls this skill on its task-scoped changes without committing by default. [implement-spec](./implement-spec.md) reviews its integration branch.
-- [retro](./retro.md) comes after it and tunes it. When a session shows the review missing a class of mistake, `retro` proposes the check or the `CODING_STANDARDS.md` rule the Standards axis then reads.
-- [pr](./pr.md) writes the pull request body once the reviewed work goes up.
-- [to-spec](./to-spec.md) and [to-tickets](./to-tickets.md) produce the document the Spec axis checks against, so a vague spec makes that axis vague.
-- [improve-codebase-architecture](./improve-codebase-architecture.md) is the whole-codebase counterpart, because this skill only looks at one diff.
-
-[ask-leankit](./ask-leankit.md) routes across the whole set when you are unsure which skill the situation wants.
+`code-review` is a fixed-point conformance check, used standalone or after delivery checks. [implement](./implement.md) supplies task evidence; [implement-spec](./implement-spec.md) supplies the landed integration range and requires independent axes. See the [flow map](./ask-leankit.md#flows-not-skills) for bug-only diff review and pre-build proposal review.

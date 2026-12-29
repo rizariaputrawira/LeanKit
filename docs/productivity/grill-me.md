@@ -6,7 +6,7 @@ It is **stateless**. It writes no files and leaves no workspace behind. The only
 
 ## When to reach for it
 
-You invoke this by typing `/grill-me`; the agent won't reach for it on its own. Start it in a **fresh conversation**, not on top of a plan you already had an agent write.
+You start `/grill-me` by name; see the [README quickstart](../../README.md#quickstart) for host syntax. Start it in a **fresh conversation**, not on top of a plan you already had an agent write.
 
 Reach for it as soon as you have an idea worth taking seriously (a feature, a product direction, a business call, a piece of writing), and long before you have worked out what it involves. Vagueness is not a reason to wait, because the session exists to remove it. If you can already specify the thing precisely, you don't need to grill it.
 
@@ -40,14 +40,10 @@ Some questions can be answered by talking. Others can't, and no amount of grilli
 
 Sessions grow too long when you try to talk through an ungrillable question. The agent keeps rephrasing, you keep guessing, and the scope grows with the uncertainty.
 
-## It's working if
-
-- You disagree with something. A session with no pushback from you is a session you didn't need.
-- Questions arrive in a few rounds, not one at a time for a long time, and later rounds clearly build on what you said earlier.
-- You end up somewhere you didn't expect, because a question showed you a decision you had been making without noticing.
-- At the end you could defend each choice to someone who wasn't there.
-
 ## Common questions
+
+**What if I want a written concepts brief?**
+Ask explicitly for a [concepts brief](../engineering/egm-protocol.md#what-to-ask-for). `grill-me` gives you an interview, not that artifact. Settled answers are input to planning, not approval to implement.
 
 **How many questions should I expect, and how do I know when it ends?**
 Count rounds, not questions. Forty-six questions across four rounds is an ordinary session. It ends when the frontier is empty: it has visited every branch, and nothing is left as an unstated assumption.
@@ -71,10 +67,17 @@ No. The value of the session is the context you just built. Hand the same conver
 **Does the model matter?**
 More than for most skills. Grilling depends on the model's own knowledge of how systems break, so use your best one. Implementation mostly follows context, so a cheaper model is fine there.
 
+## It's working if
+
+- You disagree with something. A session with no pushback from you is a session you didn't need.
+- Questions arrive in a few rounds, not one at a time for a long time, and later rounds clearly build on what you said earlier.
+- You end up somewhere you didn't expect, because a question showed you a decision you had been making without noticing.
+- At the end you could defend each choice to someone who wasn't there.
+
 ## Where it fits
 
 `grill-me` is a **standalone you can run anywhere, on anything**. Because it is stateless, it is portable. It needs no repo, workspace, or setup, and does not assume the idea is about software. People use it for business decisions, for writing, and for what to do next: anything they cannot think through clearly on their own.
 
 Portability is the only difference from [grill-with-docs](../engineering/grill-with-docs.md). That skill runs the same interview, but reads a codebase to align against and records what it learns as `GLOSSARY.md` and ADRs. Both use the [grilling](./grilling.md) skill underneath. `grill-me` is the user-invoked entry point that keeps no state.
 
-If what you grilled does turn out to be software, you can hand the same conversation to [to-spec](../engineering/to-spec.md) and carry on into the build flow (an option, not the point of the skill). When you're unsure which flow fits, [ask-leankit](../engineering/ask-leankit.md) routes you.
+For software, the settled conversation can feed a plan or a durable [spec](../engineering/to-spec.md). See the [flow map](../engineering/ask-leankit.md#flows-not-skills) for those choices.

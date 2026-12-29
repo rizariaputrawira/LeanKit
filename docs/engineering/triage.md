@@ -2,13 +2,13 @@
 
 `triage` works through the issues on your project's tracker. It moves each one through a small state machine of **triage roles** (a category role and a state role). Each issue ends as an agent-ready brief, a specific question for the reporter, or a closed issue with a recorded reason.
 
-It is only for issues **you didn't create**. That means raw bug reports, incoming feature requests, or an external pull request that arrived unannounced: work that came into the tracker from outside, in whatever shape the reporter left it. Tickets from [to-tickets](./to-tickets.md) are already agent-ready, so if you run `triage` over them, you waste the work. The rule is simple: `/triage` is only for incoming issues, not for issues you created yourself.
+Use it for incoming raw bug reports, feature requests or configured external PRs, not generated [implementation tickets](./to-tickets.md). Generated tickets have already been specified; a ready label or status does not establish blocker completion.
 
 It also differs from labelling by hand because it recommends and then waits. It gives you its category and state call with reasoning, plus what it found in the codebase, and applies nothing until you tell it to.
 
 ## When to reach for it
 
-You invoke this by typing `/triage` and then describing what you want in plain language. The agent won't reach for it on its own. Examples: "Show me anything that needs my attention", "let's look at #42", "move #42 to ready-for-agent".
+You invoke this by typing `/triage` and then describing what you want in plain language. The agent won't reach for it on its own. See the [README quickstart](../../README.md#quickstart) for host syntax. Examples: "Show me anything that needs my attention", "let's look at #42", "move #42 to ready-for-agent".
 
 | What you have | Where to go |
 | --- | --- |
@@ -20,7 +20,7 @@ You invoke this by typing `/triage` and then describing what you want in plain l
 
 ## Prerequisites
 
-`triage` reads and writes your issue tracker, so [setup-leankit](./setup-leankit.md) must first configure the tracker and label vocabulary. The role names below are **canonical**. Setup reuses them unless you select different label strings for your tracker.
+`triage` uses the configured tracker and label vocabulary. Start [setup-leankit](./setup-leankit.md) only if required configuration is missing or unusable. The state names below are **canonical** and can map to different label strings in your tracker.
 
 The tracker config also decides whether external pull requests count as a request surface, and who counts as external. That flag is off by default, and setup no longer asks about it. To bring PRs into scope, turn it on in `docs/agents/issue-tracker.md`.
 

@@ -6,7 +6,7 @@ It changes the environment, not the code. Take the bug the agent shipped, the fi
 
 ## When to reach for it
 
-You invoke this by typing `/retro`, and the agent won't reach for it on its own.
+You start `/retro` by name. See the [README quickstart](../../README.md#quickstart) for host syntax.
 
 Reach for it at the end of a session that was harder than it should have been. For example, the agent searched too long for something, made a mistake a tool could have caught, or needed information it could not get. A smooth session has little to teach, and the findings come from the difficult ones. If you want a verdict on the code the session produced, use [code-review](./code-review.md) instead.
 
@@ -67,15 +67,4 @@ The input is different. [improve-codebase-architecture](./improve-codebase-archi
 
 ## Where it fits
 
-`retro` is the last step of the main chain, where you review how the chain went:
-
-```txt
-grill-with-docs → to-spec → to-tickets → implement → code-review → retro
-```
-
-Run it after a build worth learning from, in the same session or pointed at that session's log. You can skip it after a smooth build.
-
-- [code-review](./code-review.md) is the reviewer agent that `retro` most often tunes. New coding standards go where its Standards axis reads them.
-- [writing-for-agents](../productivity/writing-for-agents.md) sets the writing style for every steering file and skill that `retro` proposes, and `retro` loads it before it starts.
-
-[ask-leankit](./ask-leankit.md) routes across the whole set when you are unsure which skill the situation needs.
+`retro` is optional maintenance after a session worth learning from, not a delivery gate. It can propose a check or a standard that [code-review](./code-review.md) will use later. It loads [writing-for-agents](../productivity/writing-for-agents.md) for agent-facing proposals. See the [flow map](./ask-leankit.md#flows-not-skills).

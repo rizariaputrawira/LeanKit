@@ -42,7 +42,7 @@ Existing staged, unstaged, and untracked work stays yours. If overlapping change
 
 The skill's central idea is the **seam**, the public boundary you observe behaviour at without reaching inside. Tests live at seams. When the seam is agreed before any code exists, the tests last, and you can rewrite the implementation underneath without changing them.
 
-The "pre-agreed" part matters, and it is also the skill's weakest point. Nothing inside `implement` agrees the seams. `tdd` is the skill that asks, and it refuses to write a test at an unconfirmed seam. So in practice the agreement happens either upstream in the spec, or in the first exchange of the run. If it happens nowhere, the run becomes "just write the code" and nothing warns you. Naming the seams in the spec is what stops that.
+Reuse explicit approval of the public seam and what the test catches and misses. A missing or changed seam needs agreement before writing the test. Do not silently switch seams or bypass an approved test-first requirement.
 
 ## Common questions
 
@@ -60,7 +60,11 @@ It does neither by default. OMP users can run native `/commit` selectively; else
 
 **Can I keep the review out of the run?**
 
-Yes. You can run [code-review](./code-review.md) from a fresh session against the fixed point instead. The review uses fresh children either way. Ask for independent axes if you want separate reviewers for a small change.
+No. `implement` calls [code-review](./code-review.md) after scoped checks and reports the review status separately. Standalone review against a fixed point is available independently, not a bypass.
+
+**How do I resume an interrupted build?**
+
+For a direct single task, return with the exact approved task and evidence of what's already done; verify the current scope, checkout and authority before editing. For interrupted integrated execution, give the exact private `execution.md` and follow the [checkpoint resume route](./egm-protocol.md#common-questions) instead of starting `implement` over.
 
 **One ticket burned 150k tokens. Am I using it wrong?**
 
@@ -81,14 +85,4 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 
 ## Where it fits
 
-`implement` is the build step of the main chain:
-
-```txt
-grill-with-docs → to-spec → to-tickets → implement → code-review → retro
-```
-
-Its neighbours are [to-tickets](./to-tickets.md), which produces tickets and their blocking edges; [tdd](./tdd.md), which it drives at agreed seams; and [code-review](./code-review.md), which reviews the task before any optional commit. It trusts the approved scope handed to it.
-
-That trust is why [wayfinder](./wayfinder.md) merges onto the chain at [to-spec](./to-spec.md) rather than looping its map straight into `implement`. Go straight to `implement` from a map only when the effort turned out small.
-
-[ask-leankit](./ask-leankit.md) is the router over the whole set when you are not sure which flow you are in.
+`implement` delivers one approved task, with [tdd](./tdd.md) at agreed seams and [code-review](./code-review.md) after checks. An eligible ticket is one possible input, not a prerequisite. See the [flow map](./ask-leankit.md#flows-not-skills) for local planning and whole-spec alternatives.

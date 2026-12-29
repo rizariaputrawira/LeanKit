@@ -6,12 +6,12 @@ The summary is a visual, not a paragraph. A default PR body describes the diff i
 
 ## When to reach for it
 
-Type `/pr`, or the agent reaches for it automatically whenever it is writing a PR body.
+Request `pr` or let the agent load it when drafting a PR body. See the [README quickstart](../../README.md#quickstart) for host syntax.
 
 | Your situation | Reach for |
 | --- | --- |
 | A branch is ready and needs a body a reviewer can scan | `pr` |
-| The code is written but nobody has reviewed it yet | [code-review](./code-review.md) first, then `pr` |
+| The worktree run has a verified landing ahead of the target but is still in progress | With separate authorization, [implement-spec](./implement-spec.md) can use `pr` for an early draft; label remaining proof as pending. |
 | The PR is open and review comments are coming back | Nothing in this set yet; `pr` only writes the body |
 
 ## The template
@@ -32,7 +32,7 @@ Not blindly, and that is the point of stating it. The agent that wrote the chang
 
 **Does it open the PR for me?**
 
-No. `pr` drafts or revises the body only. [implement](./implement.md) leaves work uncommitted by default. [implement-spec](./implement-spec.md) may use the draft when opening a PR, but only with separate publication authorization.
+No. `pr` drafts or revises the body only. [implement](./implement.md) leaves work uncommitted by default. [implement-spec](./implement-spec.md) can open a separately authorized draft after the first verified landing if the branch is ahead of the target. Marking ready waits for final checks and conformance and needs its own authorization, as does ticket closure.
 
 **Won't it just produce another wall of text and diagrams?**
 
@@ -71,9 +71,4 @@ Not by itself. One user's approach is a standing instruction in the repo's agent
 
 ## Where it fits
 
-`pr` comes between review and retro when the build ships as a pull request: `to-spec → to-tickets → implement → code-review → pr → retro`. It is model-invoked, so it also fires on its own any time the agent writes a PR body outside that chain.
-
-- [code-review](./code-review.md) runs before it, because a PR body should describe a diff that has already been reviewed.
-- [implement](./implement.md) produces the verified changes the body describes.
-
-[ask-leankit](./ask-leankit.md) routes across the whole set when you are unsure which skill the situation wants.
+`pr` is a standalone writing reference for the body, including drafts for [worktree delivery](./implement-spec.md). It reports the proof available at drafting time, not readiness or permission to publish. See the [flow map](./ask-leankit.md#flows-not-skills) for delivery and review choices.
