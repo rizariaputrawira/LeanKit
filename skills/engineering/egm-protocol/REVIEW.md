@@ -44,7 +44,7 @@ The Elephant dispatches directly per `REVIEWERS.md`; synthesize per protocol wit
 | `spec` | Stages 1 + 2 | Stage 3 |
 | `plan` | Stage 5 | None |
 
-One frozen revision and report; no stage 4 or cross-batch findings/paraphrases. In interactive main OMP announce each batch, then dispatch without another prompt. Share wire snapshot for consolidated/spec Batch A. Elsewhere require isolated dispatch and exact-batch consent. Only the human may narrow input.
+One frozen revision/report; no stage 4 or cross-batch findings/paraphrases. Each batch follows [Dispatch](./REVIEWERS.md#dispatch). Share wire snapshot in consolidated/spec Batch A. Only humans narrow input.
 
 Verify full target and snapshot digest before/after each batch; advance only with match and usable uninterrupted results. Keep successful results and record other gaps. Validation failure, unavailable dispatch or unusable results → stop; affected/unstarted jobs `not run`. Interruption (including OMP `finished` with `Reviewer request aborted`) or decline → pause, retain prep/results, continue only explicitly on the same verified revision. Changed bytes → stop, report originals stale/incomplete and undispatched jobs `not run`; new revision requires explicit request.
 

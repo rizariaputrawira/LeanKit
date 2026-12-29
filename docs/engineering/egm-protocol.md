@@ -51,8 +51,9 @@ The Elephant freezes the full artifact and records its SHA-256 revision. Reviewe
 
 | Host or outcome | Dispatch boundary |
 | --- | --- |
-| Interactive main OMP with the matching adapter | The agent announces the scopes, lenses, evidence labels and separate use of your active authorized provider's quota, then dispatches without a second Goldfish confirmation. Host tool permissions still apply. |
-| Other hosts | The agent asks for consent to every exact batch, including rechecks, and needs a proven fresh reviewer with no shell, write, history or nested task access. |
+| Interactive main OMP with the matching, permitted adapter | The agent announces the scopes, lenses, evidence labels and separate use of your active authorized provider's quota, then dispatches without a second Goldfish confirmation. Host tool permissions still apply. |
+| Headless or nested OMP | Affected jobs are `not run` and coverage is incomplete. No portable fallback. Return to an interactive main OMP session with the exact review target. |
+| Non-OMP hosts | The agent asks for consent to every exact batch, including rechecks, and needs a proven fresh reviewer with no shell, write, history or nested task access. |
 | Refusal, interruption or unavailability | The required gate stays blocked. The agent reports what completed, why it stopped and the exact recovery pointer. No same-context critique, alternate provider, shell or general subagent takes its place. |
 
 ## Review is not approval
