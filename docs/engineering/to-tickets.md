@@ -6,21 +6,20 @@ Every ticket is a **tracer bullet**: a narrow but complete path through every la
 
 ## When to reach for it
 
-You invoke this by typing `/to-tickets`. The agent won't reach for it on its own.
+You start `/to-tickets` by name; see the [README quickstart](../../README.md#quickstart) for host syntax.
 
 | Where you are | What to run |
 | --- | --- |
 | You have a spec issue and the build spans several sessions | `/to-tickets`, or `/to-tickets #<spec_issue>` |
-| The plan is only in the conversation, never written up | `/to-tickets` reads the thread directly, no spec needed |
-| The whole change fits in one context window | [implement](./implement.md), skip the tickets |
-| Nothing is decided yet | [grill-with-docs](./grill-with-docs.md), then [to-spec](./to-spec.md) |
-| A [wayfinder](./wayfinder.md) map has cleared | [to-spec](./to-spec.md) first, to collapse the map, then `/to-tickets` |
+| The plan or conversation is settled, with no separate spec | `/to-tickets` can slice it directly |
+| One approved task fits in one context window | [implement](./implement.md), without creating tickets |
+| Decisions are still open | [grill-with-docs](./grill-with-docs.md); record them with [to-spec](./to-spec.md) only if a durable spec helps |
 
 Tickets that `to-tickets` produced are fully specified by construction. Don't run [triage](./triage.md) over them. Selection still requires every declared blocker to be verified complete; an AFK picker must exclude parent specs and open or unknown blockers, not rely on the label alone.
 
 ## Prerequisites
 
-`to-tickets` publishes into the tracker and uses the label vocabulary configured by [setup-leankit](./setup-leankit.md). Explicitly configured local Markdown under `.scratch/` works without a remote.
+Use the configured tracker. Start [setup-leankit](./setup-leankit.md) only if required configuration is missing or unusable. Remote tickets use the configured `ready-for-agent` mapping unless you opt out of the label. Local Markdown uses the fixed `ready-for-agent` status and needs no remote or label mapping.
 
 ## Tracer bullets, not layers
 
@@ -28,7 +27,7 @@ A **horizontal** slice ships one layer of the change. Nothing works until every 
 
 This is the rule people break most often. One team ran a 26-ticket stack sliced by layer (corpus, producer, aggregator, selector) and got roughly twenty agent runs per closed ticket, about three quarters of them rework. Their own post-mortem traced every failure class back to the horizontal slicing rather than to the implementations.
 
-Before publishing, `to-tickets` orders prefactoring first and verifies unique references and resolved, acyclic dependencies. The [proposal gate](./egm-protocol.md#the-goldfish-boundary) assesses the exact slices and edges, including material revisions, even when the input spec was approved. Cross-ticket ordering calls for separate design and readiness checks without a plan heading; if readiness genuinely has no scope, the agent records why. Complete required review before final approval. It grants neither tracker writes nor implementation.
+Before publishing, `to-tickets` orders prefactoring first and verifies unique references and resolved, acyclic dependencies. The [proposal gate](./egm-protocol.md#the-goldfish-boundary) assesses the exact slices and edges, including material revisions, even when the input spec was approved. Cross-ticket ordering calls for separate design and readiness checks without a plan heading; if readiness genuinely has no scope, the agent records why. Complete required review before approval. Separately approve the exact tickets, edges, labels and destination before tracker writes; publication does not authorize implementation.
 
 If publication stops partway through, `to-tickets` retains confirmed ticket IDs and pending links or labels. Reconciliation comes before any retry, so a failed link does not create a duplicate ticket.
 
@@ -36,12 +35,12 @@ If publication stops partway through, `to-tickets` retains confirmed ticket IDs 
 
 The edges are the point of the artifact. They work in two ways, depending on the tracker:
 
-| Tracker | Where the edges live | How you work them |
-| --- | --- | --- |
-| Local markdown | Text in one file per ticket under `.scratch/<feature>/issues/<NN>-<slug>.md`, numbered blockers-first | Top to bottom, by hand |
-| A real tracker (GitHub, Linear) | Native blocking links or explicit text fallback; parent links are separate | A ticket reaches the **frontier** only after all blockers are verified complete |
+| Tracker | Where the edges live |
+| --- | --- |
+| Local Markdown | `Blocked by` in `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, beside the parent `spec.md` when there is one |
+| Remote | Native blocking links or explicit body fallback; parent links are separate |
 
-The edges live in the ticket either way. The tracker only decides whether anything can act on them in parallel. `to-tickets` produces the artifact; running it (one session at a time, or a fleet) is your job, not the skill's.
+Resolve and verify local and remote edges, including external blockers. Numbering or creating tickets blockers first does not make the first ticket eligible. A ready label is not proof; a parent spec is not a ticket. See the [delivery choices](../../AGENT-WORKFLOW.md#work-that-spans-sessions) for how each route verifies completion.
 
 ## The wide-refactor exception
 
@@ -73,29 +72,23 @@ GitHub supports native blocking relationships: `gh issue create --blocked-by 12,
 They did, and that was a bug. A single shared file also caused race conditions when parallel agents wrote to it. Local mode now writes one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, in dependency order, matching the layout the local tracker template already described. The `NN` prefix is a real ticket ID, so `/implement 03` works instead of retyping a long title.
 
 **It kept truncating when it tried to read my spec.**
-A very large spec can outgrow what a tracker issue serves back cleanly. There is no local copy to fall back on, so the agent spends tool calls fetching chunks again and never reaches the end. Don't clear or compact between `/to-spec` and `/to-tickets`. Run them in the same context window and the agent never has to fetch the spec back.
+A large remote issue can be truncated. Preserving useful context helps, but when you explicitly supply a spec the agent still reads the full body and comments. Give it a complete readable source if the remote fetch falls short.
 
 **The acceptance criteria graded nothing: some passed before any work was done.**
 The template asks for criteria and says nothing about whether they can fail, so this happens. Three shapes recur: a criterion already true at the base commit, a criterion that only work in another ticket can satisfy, and one that restates the request rather than deriving from the artifact. Vertical slicing prevents most of it, because a slice that delivers new behaviour fails at the base commit by construction. The check is still worth doing by hand. For each criterion, name the observation that would show it false, and confirm it fails at the commit the implementer starts from.
 
 **The tickets are published. How do I actually run them?**
-The skill stops at the artifact, and there is no auto-dispatch mode. Dispatch is manual: look at the board, count the tickets with no open blockers, and open that many agent sessions. Give each ticket a fresh context, and clear between them. [implement](./implement.md) does not reliably close or check off the ticket when it finishes, on GitHub or in local markdown, so you update the ticket's state yourself.
+This skill stops after publication. Choose [one approved ticket, serial spec delivery, or worktree delivery](../../AGENT-WORKFLOW.md#work-that-spans-sessions) separately.
 
 ## It's working if
 
 - Every ticket has an answer to "what can I demo when this is done?", and the answer is behaviour, not a layer.
 - The list comes back to you numbered, with a "Blocked by" line on each, before anything is published.
-- The ticket at the top has no blockers and can be started immediately.
+- Every blocker, including an external one, has an exact verified reference. An open blocker still holds its dependent.
 - Nothing in a ticket body is a file path or a line number, except a snippet a prototype produced.
 - Each ticket reads like something a fresh session could finish without you in the room.
 - Prefactoring, where it found any, is at the front of the order rather than mixed into feature tickets.
 
 ## Where it fits
 
-`to-tickets` is a step in the main build chain:
-
-```txt
-grill-with-docs → to-spec → to-tickets → implement → code-review → retro
-```
-
-Upstream is [to-spec](./to-spec.md), which hands it a settled spec to slice against. Keep both in one context window, with no clear between them. Downstream is [implement](./implement.md), which builds one ticket per fresh session, driving [tdd](./tdd.md) for the tests and closing with [code-review](./code-review.md). [implement-spec](./implement-spec.md) is the other way down. It reads the same blocking edges as a task graph and builds every ready ticket in parallel on one integration branch. When you're unsure which skill or flow fits, [ask-leankit](./ask-leankit.md) routes you.
+`to-tickets` makes the graph from a [durable spec](./to-spec.md) or directly from settled inputs. It does not run the graph. See the [flow map](./ask-leankit.md#flows-not-skills) for drafting and delivery choices.

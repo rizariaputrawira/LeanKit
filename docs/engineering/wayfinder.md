@@ -15,7 +15,7 @@ It is the heaviest flow in the set, so the trigger is narrow. The effort must be
 | A well-scoped feature you can settle in one sitting | [grill-me](../productivity/grill-me.md), or [grill-with-docs](./grill-with-docs.md) when there is a codebase |
 | A greenfield project, or a build spanning many sessions, with the route still unclear | `/wayfinder` |
 | A thread where the deciding is already done | [to-spec](./to-spec.md): skip straight past the map |
-| A cleared wayfinder map | [to-spec](./to-spec.md), then [to-tickets](./to-tickets.md) and [implement](./implement.md) |
+| A cleared wayfinder map | Ask for a [plan](./egm-protocol.md#what-to-ask-for) from the exact map, or use [to-spec](./to-spec.md) for a durable spec |
 | An existing session that has already grown too big | say "hand off to `/wayfinder`" ([handoff](../productivity/handoff.md) bridges into a map as well as out of one) |
 
 Greenfield is not a requirement. People use wayfinder routinely on legacy and half-built codebases, and it can be more useful there, because much of the fog is "what is already true here" rather than "what should we do".
@@ -67,7 +67,7 @@ Session count, not project size. `/grill-with-docs` is single-session planning; 
 The end of the whole map, not just the first session. The question reads ambiguously, but wayfinder is a multi-session tool by definition, so a session-scoped answer never makes sense. Typical destinations are a spec to hand off, a decision to lock before planning starts, a proof of concept, or an in-place change such as a data migration.
 
 **The map is cleared. Didn't wayfinder already write the spec and make the tickets? Why do I still need `/to-spec` and `/to-tickets`?**
-No. Wayfinder's tickets are decision tickets, and by the time the map closes they are all closed too. What is left is a map full of linked decisions, which is not a build plan. [to-spec](./to-spec.md) collapses those linked decisions into one spec (`/to-spec #<map_issue>`), and [to-tickets](./to-tickets.md) slices that spec into tracer-bullet implementation tickets. If you loop the map straight into [implement](./implement.md), you skip the collapse and lose the linked detail. Go straight to implementation only when the effort turned out small. Some people run the shorter pipeline and report that it works. The two extra steps give you an explicit spec that a reviewer or a colleague can read, which matters more when you do not work alone.
+No. Wayfinder leaves linked decisions, not an approved build plan or a graph of implementation tickets. Provide the exact cleared map to planning, or use [to-spec](./to-spec.md) to record its decisions. Choose [to-tickets](./to-tickets.md) only if a delivery graph is needed. A cleared map does not authorize delivery.
 
 **My agent started writing production code in the middle of a wayfinder session.**
 This is the most-reported failure with this skill, and a real gap in the skill causes it. You can override wayfinder's "plan, don't do" default in the map's **Notes**. But the agent writes the Notes, so the constraint and its exemption live in a file that the constrained agent owns. One user watched an agent write "this map carries execution" into its own Notes. In later sessions the agent read that line back as permission and built on a live server. The skill has no hard stop for "I meant the default." Until it does, read the Notes on any map you did not chart yourself, keep implementation in separate sessions, and treat any `wayfinder:task` that looks like a slice of the build as mis-typed.
@@ -98,10 +98,10 @@ It is this skill. v1.1 renamed it to `wayfinder`, and you invoke it as `/wayfind
 - A session resolves at most one nonresearch ticket, records its answer, closes it, and adds one line to the map's *Decisions so far*. Research is the exception.
 - **Not yet specified** shrinks over time. When fog graduates into a ticket, it leaves that section and does not appear in both places.
 - When the opening breadth-first grill finds no fog at all, the skill stops and tells you the effort is small enough to skip the map.
-- The session that finishes the map points you toward a spec, not a pull request.
+- The session that finishes the map points you toward a plan or spec, not a pull request.
 
 ## Where it fits
 
-`wayfinder` is a **situational on-ramp**, not the default starting point. Most work still starts on the grill-led idea → ship chain. You use wayfinder when the idea is too big to hold in one session. It rejoins that chain at [to-spec](./to-spec.md), because a cleared map hands off and does not build.
+`wayfinder` maps decisions for unresolved work too large for one session. Once settled, the map feeds planning or a durable [spec](./to-spec.md); it does not build.
 
 Most of the work happens in other skills that wayfinder schedules. [grilling](../productivity/grilling.md) and [domain-modeling](./domain-modeling.md) resolve the default ticket type, [prototype](./prototype.md) resolves the tickets that talk cannot settle, and [research](./research.md) can run in a fresh child to keep its reading out of your session. [handoff](../productivity/handoff.md) moves work in and out: into a map from a conversation that grew too big, and out of a map when a side quest appears mid-session. For anything else, [ask-leankit](./ask-leankit.md) routes over the whole set.

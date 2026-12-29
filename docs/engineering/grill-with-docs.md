@@ -6,7 +6,7 @@ It is **stateful**. Every other grilling skill leaves the session in your head; 
 
 ## When to reach for it
 
-You invoke this by typing `/grill-with-docs`, and the agent won't reach for it on its own.
+You start `/grill-with-docs` by name; see the [README quickstart](../../README.md#quickstart) for host syntax. For an explicitly written concepts brief rather than this interview, [ask for the brief](./egm-protocol.md#what-to-ask-for).
 
 Reach for it at the start of a change, in a repo, when the plan is still fuzzy and the words for the thing are not settled yet. It is the single-session tool. Which grilling skill you want depends on what is in front of you:
 
@@ -58,7 +58,7 @@ Into the conversation only. This is the most serious open complaint about the sk
 Yes. This is the right skill for a codebase with no ADRs, no domain language and no design principles: invoke it and say "help me document my repo". Users often pair it with [improve-codebase-architecture](./improve-codebase-architecture.md) for building or repairing a `GLOSSARY.md`. Expect to steer it. It reads code and asks you about what it finds, and you decide which of the words already in the codebase are the right ones.
 
 **What should I do when the session ends?**
-The skill's closing message is often open-ended, which is a known problem. In the main flow the answer is [to-spec](./to-spec.md), in the same conversation. If the change is small enough to build immediately, go straight to [implement](./implement.md) instead.
+Settled choices are not implementation approval. Ask for a plan if the work needs approval, or use [to-spec](./to-spec.md) if the decisions need a durable record. A small task can proceed directly once authorized.
 
 **Why is it called that?**
 Nobody is happy with the name. There is an open suggestion to rename it `grill-domain-model`, which describes the behaviour more accurately. Nothing has moved on it. If a rename ever lands, the docs page moves with it and the URL changes.
@@ -73,10 +73,4 @@ Nobody is happy with the name. There is an open suggestion to rename it `grill-d
 
 ## Where it fits
 
-`grill-with-docs` is the head of the main build chain:
-
-```txt
-grill-with-docs → to-spec → to-tickets → implement → code-review → retro
-```
-
-It comes before anything is written down as a spec. It produces the shared understanding and settled vocabulary that [to-spec](./to-spec.md) then synthesises without interviewing you again. Its close neighbours are [grill-me](../productivity/grill-me.md), the same interview with no repo and no files, and [domain-modeling](./domain-modeling.md), the glossary-and-ADR discipline it drives; both use the [grilling](../productivity/grilling.md) primitive for the interview. Upstream of it, [wayfinder](./wayfinder.md) charts efforts too large for one session and can hand parts of the map back down to it. When you're unsure which skill or flow fits, [ask-leankit](./ask-leankit.md) routes you.
+`grill-with-docs` is a repo-based interview that uses [domain-modeling](./domain-modeling.md) to record vocabulary and durable decisions. [grill-me](../productivity/grill-me.md) is the stateless alternative. See the [flow map](./ask-leankit.md#flows-not-skills) for planning from settled decisions.

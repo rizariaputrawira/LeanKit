@@ -18,7 +18,7 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 
 ## Prerequisites
 
-- **A configured tracker.** The skill reads tickets from the tracker [setup-leankit](./setup-leankit.md) configured and stops rather than guessing a destination.
+- **A configured tracker.** Reuse existing configuration, including Local Markdown. Start [setup-leankit](./setup-leankit.md) only if required configuration is missing or unusable.
 - **A verified graph**, as [to-tickets](./to-tickets.md) writes it. It must be nonempty and acyclic, with unique IDs and explicit blockers or confirmed absence of blockers. Unknown edges are not ready.
 - **An authorized fresh non-default branch and exact base.** The integration checkout starts with a clean index and production tree. Identified uncommitted Local Markdown tracker files stay outside implementation commits.
 - **Fresh write-capable subagents with checkout and Git access.** Each ticket needs a separate explicitly prepared Git worktree. Background execution and harness-managed worktrees are not required, and serial delegation works. If these capabilities are unavailable, the skill stops before creating the integration branch and recommends running [implement](./implement.md) one ticket at a time (in Oh My Pi, `/skill:implement`).
@@ -30,17 +30,17 @@ Each implementer builds at the explicitly agreed public seam using [tdd](./tdd.m
 
 Local Markdown spec and ticket files are read from the integration checkout, even when they are uncommitted and absent from the ticket worktrees. Each child targets its assigned checkout explicitly; a child starting in the parent directory is not evidence that it is working in the ticket worktree.
 
-Conflicts leave the integration branch untouched and the affected worktree available for recovery. Successfully merged worktrees are removed.
+A conflict, failed landing or missing proof is not a decision pause. Report the failure and next action, preserve the affected checkout and hold its dependents. Remove a worktree only after verifying and recording its landing.
 
 The main session tracks tickets as **pending**, **in flight** (including proof waiting to land), **paused**, or **landed**. Only pending tickets with verified blockers are dispatched. An assignment stays attached through landing; duplicate completed returns are ignored, conflicting evidence stops the run.
 
 Unchanged approved tickets need no design round. A material contradiction pauses the affected ticket before it commits the change. Main retains its worktree, tip, pending changes and evidence, and owns the [proposal gate](./egm-protocol.md#review-is-not-approval). It dispatches, collects and serially lands eligible independent work before asking a blocking decision question. If required review or authorized private scratch outside the checkouts is unavailable, only the affected path is held. If nothing can advance, main reports paused tickets, blocked edges and recovery pointers.
 
-After required review and approval for changed scope or checks, main verifies the retained assignment and resumes it once in the existing worktree. It reconciles with integration, refreshes affected proof and verifies the fast-forward before releasing dependents.
+For example, A and B can start while C is blocked by A. If A pauses for a decision, keep A's checkout, prove and land B, then ask about A. After required review and approval, main verifies A's assignment and resumes it once in the same worktree. Reconcile with the new integration tip, refresh affected proof and verify A's fast-forward before starting C.
 
-After all tickets land, combined checks run in the integration checkout at the exact landed tip, before separate Standards and Spec reviews even for small diffs. The reviews use the original base and resolved spec. Corrections go through the same worktree, landing and proof gates. Incomplete proof or review preserves the branch and recovery evidence and blocks marking ready or closing tickets.
+After all tickets land, combined checks run in the integration checkout at the exact landed tip, before separate Standards and Spec reviews even for small diffs. Reviewers get the original base, exact spec and scoped before/after evidence from the landed range, not unrelated dirty tracker files. Corrections go through the same worktree, landing and proof gates. Incomplete proof or review preserves the branch and recovery evidence and blocks marking ready or closing tickets.
 
-An authorized draft PR may open after the first verified landing. Pushes, draft creation or updates, comments, marking ready and tracker closure each require permission; tracker convention sets the method, not the permission. If publication stops partway through, reconcile the recorded remote state before resuming.
+An early draft PR may open with separate authorization after the first verified landing, when the branch is ahead of the target. A draft is not approval to mark it ready or close tickets; both also require final proof and conformance. Pushes, draft creation or updates, comments, marking ready and tracker closure each require permission; tracker convention sets the method, not the permission. If publication stops partway through, reconcile the recorded remote state before resuming.
 
 Implementers talk to the orchestrator through [context pointers](./reference-terms.md#context-pointer) (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries. This keeps each subagent's prompt small and leaves room in the orchestrator's window for the graph.
 
@@ -49,6 +49,10 @@ Implementers talk to the orchestrator through [context pointers](./reference-ter
 **How is this different from running `/implement` on each ticket myself?**
 
 This is the question the skill exists to answer. Before it shipped, people kept building their own versions, and one user described the need: they wanted "subagents implement the tickets" instead of having "to individually create new session and tell them to implement a ticket one by one, when a spec may contain over 5 tickets." With `implement` you are the dispatcher: one session per ticket, clearing in between, and keeping track yourself of which tickets are unblocked. `implement-spec` hands that job to one orchestrating session. The price is that you no longer read each ticket's work as it lands; you review the integration branch at the end. To start a run, clear the context and type `/implement-spec` with a pointer to the spec (an issue number or a file path). For a small change with no real graph, skip it and use `implement` directly.
+
+**How do I recover a paused ticket?**
+
+Keep its exact assignment, worktree, branch, tip, pending changes and evidence. After main gets required review and approval for the decision, it rechecks authority, the graph, retained checkout and agreed checks. Resume once in that same worktree with a fresh dispatch ID; don't recreate the checkout or replay work already done. Reconcile with integration and refresh affected proof before landing. A failed check or merge needs its own resolution and proof, not approval of a design decision.
 
 **Does it need GitHub? I want it to stop at the branch.**
 
@@ -88,10 +92,4 @@ Tests that read gitignored fixtures, local databases, or credentials can silentl
 
 ## Where it fits
 
-`implement-spec` is the build step of the main chain, as the parallel alternative to running [implement](./implement.md) once per ticket:
-
-```txt
-grill-with-docs → to-spec → to-tickets → implement-spec → retro
-```
-
-Its neighbours are [to-tickets](./to-tickets.md), which declares the blocking edges it reads as a task graph, and [code-review](./code-review.md), which it runs over the integration branch before closing out. [ask-leankit](./ask-leankit.md) is the router over the whole set when you are not sure which flow you are in.
+`implement-spec` is the worktree-based delivery route for an approved graph. [to-tickets](./to-tickets.md) can draft that graph and [code-review](./code-review.md) checks the landed scope after combined proof. See the [flow map](./ask-leankit.md#flows-not-skills) for single-task and serial whole-spec alternatives.

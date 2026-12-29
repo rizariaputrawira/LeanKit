@@ -1,12 +1,12 @@
 ## What it does
 
-`research` answers a question by reading the sources that own the answer, then leaves a cited Markdown file in the repo. It works only from **primary sources**: official docs, source code, specs, first-party APIs. It follows every claim back to the source that owns it, so it will not repeat a blog post's account of an API when the API's own docs are reachable.
+`research` answers a question by reading the sources that own the answer, then leaves a cited Markdown note. It works only from **primary sources**: official docs, source code, specs, first-party APIs. It follows every claim back to the source that owns it, so it will not repeat a blog post's account of an API when the API's own docs are reachable.
 
-It does not answer you in the conversation. The output is a file, written where the repo already keeps such notes, with a link on each claim. You get a document you can react to, hand to another agent, or throw away, rather than an answer that is gone when the session ends.
+It does not answer you in the conversation. The output is a file, with a link on each claim, written to the project's notes location or to permitted planning scratch. You get a document you can react to, hand to another agent, or throw away, rather than an answer that is gone when the session ends.
 
 ## When to reach for it
 
-Type `/research`, or the agent reaches for it automatically when a task turns into reading legwork.
+Request `research` or let the agent load it when a task needs primary-source reading. See the [README quickstart](../../README.md#quickstart) for host syntax.
 
 Reach for it when the next step is *finding something out* from outside the working directory (how a third-party API behaves, what a spec says, whether a version claim holds), and you'd rather not stall your own thread doing the reading. What you need decides which skill:
 
@@ -24,7 +24,7 @@ The line between `research` and `grill-with-docs` is the **shelf life of what co
 
 The reading can run in a fresh write-capable subagent, in the background when the host supports it. If delegation is unavailable or native policy prohibits one-off delegation, or research is already running in a child, the same job runs directly. Either way it writes one cited Markdown file. Research is legwork, not a decision you outsource.
 
-The caller can supply the path. Otherwise the repo decides where the file goes: the skill follows its notes convention, or picks a sensible place and tells you where.
+In standalone use, the caller can supply the path; otherwise use the repo's notes convention. In [planning](./egm-protocol.md), write the cited note to exact permitted scratch (`local://` planning storage in OMP `/plan`), then verify the file before carrying claims into the plan. If there is no authorized destination, pause on the question. A citation in a plan does not mean a repo note was written.
 
 ## Common questions
 

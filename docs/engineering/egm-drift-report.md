@@ -1,4 +1,4 @@
-> **Archived.** Removed in unreleased. Ask for a contract drift report through [engineering planning and review](./egm-protocol.md#what-to-ask-for). The original workflow guide follows for reference.
+> **Archived.** Removed without an alias in the unreleased workflow cutover. Ask for a contract drift report through [engineering planning and review](./egm-protocol.md#what-to-ask-for). The commands and rules below are historical.
 
 ## What it does
 
