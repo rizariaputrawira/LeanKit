@@ -19,7 +19,7 @@ Tickets that `to-tickets` produced are fully specified by construction. Don't ru
 
 ## Prerequisites
 
-Use the configured tracker. Start [setup-leankit](./setup-leankit.md) only if required configuration is missing or unusable. Remote tickets use the configured `ready-for-agent` mapping unless you opt out of the label. Local Markdown uses the fixed `ready-for-agent` status and needs no remote or label mapping.
+Use the configured tracker. Start [setup-mykit](./setup-mykit.md) only if required configuration is missing or unusable. Remote tickets use the configured `ready-for-agent` mapping unless you opt out of the label. Local Markdown uses the fixed `ready-for-agent` status and needs no remote or label mapping.
 
 ## Tracer bullets, not layers
 
@@ -63,7 +63,7 @@ Over-decomposition is the most reported problem with this skill, and many users 
 This is the failure the vertical-slice rule is written against, and the skill still produces it sometimes. Catch it at the quiz step by asking one question per ticket: what can I demo when this is done? A ticket with no answer is a horizontal slice. Some people add a "demo path" line to each ticket for this reason, and report that it pushes the model toward vertical slices.
 
 **On GitHub the tickets weren't created as sub-issues of the spec issue.**
-`to-tickets` makes each ticket a sub-issue of its source issue, and the GitHub tracker template gives the command (`gh issue create --parent <n>`, `gh` 2.94+). Re-run [setup-leankit](./setup-leankit.md) to refresh an older `docs/agents/issue-tracker.md`.
+`to-tickets` makes each ticket a sub-issue of its source issue, and the GitHub tracker template gives the command (`gh issue create --parent <n>`, `gh` 2.94+). Re-run [setup-mykit](./setup-mykit.md) to refresh an older `docs/agents/issue-tracker.md`.
 
 **"Blocked by" was written into the issue body instead of a real blocking link.**
 GitHub supports native blocking relationships: `gh issue create --blocked-by 12,15`. Because the skill publishes blockers first, their numbers are available at creation time. Body text is a fallback for trackers with no native edge; the ticket template omits `## Blocked by` when the edges are native.
@@ -91,4 +91,4 @@ This skill stops after publication. Choose [one approved ticket, serial spec del
 
 ## Where it fits
 
-`to-tickets` makes the graph from a [durable spec](./to-spec.md) or directly from settled inputs. It does not run the graph. See the [flow map](./ask-leankit.md#flows-not-skills) for drafting and delivery choices.
+`to-tickets` makes the graph from a [durable spec](./to-spec.md) or directly from settled inputs. It does not run the graph. See the [flow map](./ask-mykit.md#flows-not-skills) for drafting and delivery choices.

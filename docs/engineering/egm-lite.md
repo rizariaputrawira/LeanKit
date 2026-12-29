@@ -38,4 +38,4 @@ No. For introduced bugs, use OMP's native `/review` or your host's equivalent. F
 
 ## Where it fits
 
-This is a reach-for-it-anytime short loop. [egm-review](./egm-review.md) is for a design draft before coding; [code-review](./code-review.md) audits implemented work against Standards and Spec. [ask-leankit](./ask-leankit.md) routes the wider set.
+This is a reach-for-it-anytime short loop. [egm-review](./egm-review.md) is for a design draft before coding; [code-review](./code-review.md) audits implemented work against Standards and Spec. [ask-mykit](./ask-mykit.md) routes the wider set.

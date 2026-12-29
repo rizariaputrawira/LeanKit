@@ -63,4 +63,4 @@ No. Local and standalone ticket work stays uncommitted by default. Even in an au
 
 ## Where it fits
 
-`egm` is the default **integrated engineering loop**. It reaches clarification, research, test-first work, and conformance review when the work calls for them; the individual skills remain available independently. [egm-protocol](./egm-protocol.md) defines the shared review boundary, and [ask-leankit](./ask-leankit.md) maps the wider set of routes.
+`egm` is the default **integrated engineering loop**. It reaches clarification, research, test-first work, and conformance review when the work calls for them; the individual skills remain available independently. [egm-protocol](./egm-protocol.md) defines the shared review boundary, and [ask-mykit](./ask-mykit.md) maps the wider set of routes.

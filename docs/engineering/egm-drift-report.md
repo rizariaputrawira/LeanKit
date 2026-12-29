@@ -30,4 +30,4 @@ No. The skill stops without a report when it finds no contracts to check.
 
 ## Where it fits
 
-This is periodic maintenance for an existing contract. [egm-bootstrap](./egm-bootstrap.md) creates subtree contracts; [egm-review](./egm-review.md) challenges a proposed design before coding. [ask-leankit](./ask-leankit.md) maps the wider set.
+This is periodic maintenance for an existing contract. [egm-bootstrap](./egm-bootstrap.md) creates subtree contracts; [egm-review](./egm-review.md) challenges a proposed design before coding. [ask-mykit](./ask-mykit.md) maps the wider set.

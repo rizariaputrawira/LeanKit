@@ -31,7 +31,7 @@ function stageDependencies(scratch) {
 let scratch;
 let template;
 before(() => {
-  scratch = mkdtempSync(join(tmpdir(), "leankit-budget-"));
+  scratch = mkdtempSync(join(tmpdir(), "mykit-budget-"));
   template = join(scratch, "template");
   stageDependencies(scratch);
   const rootMarkdown = readdirSync(repo, { withFileTypes: true })

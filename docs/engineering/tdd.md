@@ -85,4 +85,4 @@ No. Run against one ticket, it can propose work that belongs to a sibling ticket
 
 ## Where it fits
 
-Use `tdd` directly for a concrete behaviour or as part of [implement](./implement.md) at agreed seams. [codebase-design](./codebase-design.md) helps when the seam itself is unclear. See the [flow map](./ask-leankit.md#flows-not-skills) for build and review choices.
+Use `tdd` directly for a concrete behaviour or as part of [implement](./implement.md) at agreed seams. [codebase-design](./codebase-design.md) helps when the seam itself is unclear. See the [flow map](./ask-mykit.md#flows-not-skills) for build and review choices.

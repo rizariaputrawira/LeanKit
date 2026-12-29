@@ -1,12 +1,12 @@
 ---
-name: ask-leankit
-description: Find the shortest LeanKit workflow.
+name: ask-mykit
+description: Find the shortest myKit workflow.
 disable-model-invocation: true
 ---
 
-# Ask LeanKit
+# Ask myKit
 
-Run only when the human selects or explicitly requests `ask-leankit`; otherwise recommend it and stop. Give the shortest applicable recommendation, never start it.
+Run only when the human selects or explicitly requests `ask-mykit`; otherwise recommend it and stop. Give the shortest applicable recommendation, never start it.
 
 ## Choose the shortest route
 
@@ -36,10 +36,10 @@ Run only when the human selects or explicitly requests `ask-leankit`; otherwise 
 | Skills or agent instructions | `writing-for-agents`. |
 | New phase or porting context | At the boundary only, consult [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered choice. `handoff` writes the portable file; native OMP `/handoff` compacts in place. Mid-phase continue or split off a contained task. |
 
-For the plain-language engineering routes, verify the installed `egm-protocol` entry and applicable sibling passively, then recommend the exact request and available input pointer. Don't invoke it or preflight unused helpers. A local design or Standards-only review needs no tracker. At a tracker-backed branch read the configured tracker pointer or `<project>/docs/agents/issue-tracker.md` (and configured labels pointer or `docs/agents/triage-labels.md` where required), never infer from a remote. Missing, unreadable or conflicting config stops tracker access; offer human-started `setup-leankit`.
+For the plain-language engineering routes, verify the installed `egm-protocol` entry and applicable sibling passively, then recommend the exact request and available input pointer. Don't invoke it or preflight unused helpers. A local design or Standards-only review needs no tracker. At a tracker-backed branch read the configured tracker pointer or `<project>/docs/agents/issue-tracker.md` (and configured labels pointer or `docs/agents/triage-labels.md` where required), never infer from a remote. Missing, unreadable or conflicting config stops tracker access; offer human-started `setup-mykit`.
 
 ## Verify and stop
 
-Before asserting a skill's behavior, recommending it or suggesting skipping it, passively read its installed `SKILL.md`. Verify leankit origin, `name`, invocation metadata and host exclusions; resolve any assets relative to that file. In OMP inspect `omp skill list --json` for `name`, `filePath` and `hide`: hidden is not missing, and a bare name may be shadowed. Use only the verified actual alias (`/skill:<alias>` for the human, `skill://<alias>` for model dependencies) or an exact exposed path for passive reads; never guess or substitute. On another host use its exposed locator; when unavailable or ambiguous ask for the human's exact installed `SKILL.md` path. Do not bypass exclusion.
+Before asserting a skill's behavior, recommending it or suggesting skipping it, passively read its installed `SKILL.md`. Verify myKit origin, `name`, invocation metadata and host exclusions; resolve any assets relative to that file. In OMP inspect `omp skill list --json` for `name`, `filePath` and `hide`: hidden is not missing, and a bare name may be shadowed. Use only the verified actual alias (`/skill:<alias>` for the human, `skill://<alias>` for model dependencies) or an exact exposed path for passive reads; never guess or substitute. On another host use its exposed locator; when unavailable or ambiguous ask for the human's exact installed `SKILL.md` path. Do not bypass exclusion.
 
 Give verified syntax or describe the action without inventing commands. If a needed entry is confirmed missing, name it and ask the human to install it; if unverified, say so and request its exact locator before asserting behavior. Stop only the branch needing it. An incomplete injected list does not prove absence. Recommend any next phase or native command with the exact accessible artifact pointer and stop, including after a tracker or context decision.

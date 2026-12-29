@@ -15,7 +15,7 @@ const sourceDirs = ['skills/engineering/tdd', 'skills/productivity/grilling'];
 const sentinel = 'independent work\n';
 
 function fixture(t) {
-  const root = mkdtempSync(join(tmpdir(), 'leankit-link-'));
+  const root = mkdtempSync(join(tmpdir(), 'mykit-link-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const home = join(root, 'home');
   mkdirSync(home);

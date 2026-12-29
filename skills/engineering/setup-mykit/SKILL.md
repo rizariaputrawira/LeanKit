@@ -1,10 +1,10 @@
 ---
-name: setup-leankit
+name: setup-mykit
 description: Configure tracker, labels and domain docs.
 disable-model-invocation: true
 ---
 
-# Setup LeanKit
+# Setup myKit
 
 Run only on explicit human selection or request by name; otherwise recommend and stop.
 

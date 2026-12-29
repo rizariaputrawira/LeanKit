@@ -23,7 +23,7 @@ Use actual diffs, not display truncation, net growth, file size or estimates. Fo
 Explicit Standards-only: skip discovery; Spec `not requested`. Otherwise prefer, in order:
 
 1. Supplied local spec/design or resolved issue body.
-2. Issue refs in commit messages. Before fetching read the project tracker pointer or `<project>/docs/agents/issue-tracker.md`; never infer tracker from remote. Missing/unreadable/conflicting config → report and stop tracker access, offer human-started `setup-leankit` with verified syntax, continue local fallback and Standards.
+2. Issue refs in commit messages. Before fetching read the project tracker pointer or `<project>/docs/agents/issue-tracker.md`; never infer tracker from remote. Missing/unreadable/conflicting config → report and stop tracker access, offer human-started `setup-mykit` with verified syntax, continue local fallback and Standards.
 3. Matching branch/feature spec under `docs/`, `specs/` or `.scratch/`.
 4. Ask where the spec is; if none, mark Spec `no spec available`, don't start it.
 

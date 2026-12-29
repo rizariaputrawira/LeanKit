@@ -1,4 +1,4 @@
-# leankit Skill Usage
+# myKit Skill Usage
 
 [Quickstart](./README.md#quickstart) · [How agents work](./AGENT-WORKFLOW.md)
 
@@ -8,11 +8,11 @@ What should I ask for, and what will I get? These hypothetical examples use an i
 
 - Small, settled and authorized work: ask directly.
 - Integrated design through verification: ask for a plan with your goal or exact artifact. Local work needs no tracker.
-- Unsure which skill fits: start [ask-leankit](./docs/engineering/ask-leankit.md). It recommends and stops.
+- Unsure which skill fits: start [ask-mykit](./docs/engineering/ask-mykit.md). It recommends and stops.
 - For standalone clarification, start [grill-with-docs](./docs/engineering/grill-with-docs.md) in a repo, or [grill-me](./docs/productivity/grill-me.md) without one.
-- A known workflow needs tracker configuration and it is missing: start [setup-leankit](./docs/engineering/setup-leankit.md) in the consuming repo.
+- A known workflow needs tracker configuration and it is missing: start [setup-mykit](./docs/engineering/setup-mykit.md) in the consuming repo.
 
-This is not a required chain. In OMP, start the router with `/skill:ask-leankit`. A host-neutral explicit request is “Use `<skill-name>` to …”. See the [Quickstart](./README.md#quickstart) for host commands.
+This is not a required chain. Select the skill by name in your harness or ask “Use `<skill-name>` to …”. See the [Quickstart](./README.md#quickstart) for installation and host-specific details.
 
 In the tables, **User** means only you explicitly start the named skill; a recommendation is not a start. **User / Model** means you can request it or the agent can load it when relevant and available. Host metadata can hide a skill from discovery without uninstalling it. Skills do not supply missing tools or grant new permissions. See the [invocation rules](./README.md#reference).
 
@@ -22,8 +22,8 @@ For User routes, select the named skill first. The model can select [egm-protoco
 
 | Skill | Start | Example request | What you get |
 | --- | --- | --- | --- |
-| [ask-leankit](./docs/engineering/ask-leankit.md) | User | Which skill fits an undecided assignment rule? | A recommendation, not execution. |
-| [setup-leankit](./docs/engineering/setup-leankit.md) | User | Propose project settings for tracking queue work. | Tracker, labels where needed, and domain-doc locations; approval before applying. |
+| [ask-mykit](./docs/engineering/ask-mykit.md) | User | Which skill fits an undecided assignment rule? | A recommendation, not execution. |
+| [setup-mykit](./docs/engineering/setup-mykit.md) | User | Propose project settings for tracking queue work. | Tracker, labels where needed, and domain-doc locations; approval before applying. |
 | [grill-me](./docs/productivity/grill-me.md) | User | Challenge my priority policy without saving project docs. | A stateless interview. |
 | [grill-with-docs](./docs/engineering/grill-with-docs.md) | User | Work through what “assigned” means in this repo. | Decisions and an evolving glossary or decision records where applicable. |
 | [grilling](./docs/productivity/grilling.md) | User / Model | Ask me the questions that change who can reassign a request. | An interview without a wrapper or assumption that the agent decides. |

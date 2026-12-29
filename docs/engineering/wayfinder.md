@@ -22,7 +22,7 @@ Greenfield is not a requirement. People use wayfinder routinely on legacy and ha
 
 ## Prerequisites
 
-The map and its tickets live on the repo's issue tracker. [Setup](./setup-leankit.md) records the tracker and its "Wayfinding operations" for GitHub, GitLab, or explicitly chosen local markdown. Wayfinder follows the pointer in your root instruction file to find that doc. Without a configured tracker, it asks you to run setup and waits before creating a map or tickets.
+The map and its tickets live on the repo's issue tracker. [Setup](./setup-mykit.md) records the tracker and its "Wayfinding operations" for GitHub, GitLab, or explicitly chosen local markdown. Wayfinder follows the pointer in your root instruction file to find that doc. Without a configured tracker, it asks you to run setup and waits before creating a map or tickets.
 
 The tracker does real work. Its native blocking links show the frontier in the tracker's own UI. On a tracker without native dependency links (a self-hosted Gitea, say), wayfinder infers blockers from the map text. That works, but you must supervise it more closely.
 
@@ -104,4 +104,4 @@ It is this skill. v1.1 renamed it to `wayfinder`, and you invoke it as `/wayfind
 
 `wayfinder` maps decisions for unresolved work too large for one session. Once settled, the map feeds planning or a durable [spec](./to-spec.md); it does not build.
 
-Most of the work happens in other skills that wayfinder schedules. [grilling](../productivity/grilling.md) and [domain-modeling](./domain-modeling.md) resolve the default ticket type, [prototype](./prototype.md) resolves the tickets that talk cannot settle, and [research](./research.md) can run in a fresh child to keep its reading out of your session. [handoff](../productivity/handoff.md) moves work in and out: into a map from a conversation that grew too big, and out of a map when a side quest appears mid-session. For anything else, [ask-leankit](./ask-leankit.md) routes over the whole set.
+Most of the work happens in other skills that wayfinder schedules. [grilling](../productivity/grilling.md) and [domain-modeling](./domain-modeling.md) resolve the default ticket type, [prototype](./prototype.md) resolves the tickets that talk cannot settle, and [research](./research.md) can run in a fresh child to keep its reading out of your session. [handoff](../productivity/handoff.md) moves work in and out: into a map from a conversation that grew too big, and out of a map when a side quest appears mid-session. For anything else, [ask-mykit](./ask-mykit.md) routes over the whole set.

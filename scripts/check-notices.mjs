@@ -58,8 +58,8 @@ try {
   const pkg = JSON.parse(regularFile(packagePath));
   const lock = JSON.parse(regularFile(lockPath));
   const { plugins } = JSON.parse(regularFile(catalogPath)) ?? {};
-  if (!Array.isArray(plugins) || plugins.length !== 1 || plugins[0]?.name !== "leankit" || plugins[0]?.source !== "./") {
-    fail(catalogPath, 'expected exactly one plugin named leankit with source "./"');
+  if (!Array.isArray(plugins) || plugins.length !== 1 || plugins[0]?.name !== "mykit" || plugins[0]?.source !== "./") {
+    fail(catalogPath, 'expected exactly one plugin named mykit with source "./"');
   }
   const { license: pluginLicense, skills } = plugins[0];
   if (!Array.isArray(skills)) fail(catalogPath, "expected plugins[0].skills array");
@@ -104,9 +104,9 @@ try {
           } catch {
             fail(path, "invalid JSON");
           }
-          hasNotice = typeof rubric?.notice === "string" && rubric.notice.startsWith("Modified for leankit from");
+          hasNotice = typeof rubric?.notice === "string" && rubric.notice.startsWith("Modified for myKit from");
         } else {
-          hasNotice = text.split("\n", 12).some(line => line.startsWith("> Modified for leankit from"));
+          hasNotice = text.split("\n", 12).some(line => line.startsWith("> Modified for myKit from"));
         }
         if (!hasNotice) fail(path, "missing prominent Elephant-Goldfish modification notice");
       }

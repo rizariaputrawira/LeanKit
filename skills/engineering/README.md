@@ -6,11 +6,11 @@ Skills I use daily for code work.
 
 Start these by selecting the named skill or explicitly asking to run it by name. An automatic match or another skill's recommendation is not a human start. Claude Code and OMP use `disable-model-invocation: true`; Codex uses `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. These host-specific discovery policies are not universal execution gates, and other hosts may still expose the descriptions.
 
-- **[ask-leankit](./ask-leankit/SKILL.md)**: Recommend the shortest direct request or named skill without running it.
+- **[ask-mykit](./ask-mykit/SKILL.md)**: Recommend the shortest direct request or named skill without running it.
 - **[grill-with-docs](./grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
 - **[triage](./triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
-- **[setup-leankit](./setup-leankit/SKILL.md)**: Configure the issue tracker, triage labels, and domain docs when a chosen workflow lacks required configuration.
+- **[setup-mykit](./setup-mykit/SKILL.md)**: Configure the issue tracker, triage labels, and domain docs when a chosen workflow lacks required configuration.
 - **[to-spec](./to-spec/SKILL.md)**: Synthesize settled decisions into a durable spec and write it to the configured tracker after approval.
 - **[to-tickets](./to-tickets/SKILL.md)**: Slice settled inputs into tracer-bullet tickets with verified blocking edges on the configured tracker.
 - **[implement](./implement/SKILL.md)**: Build one approved task or eligible ticket with scoped checks and conformance review, uncommitted by default.

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { coreSkills, readSkillMetadata, skillBody } from "./skill-metadata.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const scratch = mkdtempSync(join(tmpdir(), "leankit-omp-"));
+const scratch = mkdtempSync(join(tmpdir(), "mykit-omp-"));
 const source = join(scratch, "source");
 const home = join(scratch, "home");
 const project = join(scratch, "project");
@@ -55,16 +55,16 @@ try {
   }
   console.log(run("--version").stdout.trim());
   run("plugin", "marketplace", "add", source);
-  run("plugin", "install", "leankit@rizariaputrawira");
+  run("plugin", "install", "mykit@rizariaputrawira");
   const plugins = json("plugin", "list", "--json");
-  const plugin = plugins.marketplace.filter((item) => item.id === "leankit@rizariaputrawira");
-  assert(plugin.length === 1 && plugin[0].entries.length === 1 && plugin[0].entries[0].scope === "user", "Expected exactly one user-scoped leankit installation");
+  const plugin = plugins.marketplace.filter((item) => item.id === "mykit@rizariaputrawira");
+  assert(plugin.length === 1 && plugin[0].entries.length === 1 && plugin[0].entries[0].scope === "user", "Expected exactly one user-scoped mykit installation");
   const cache = realpathSync(plugin[0].entries[0].installPath);
   assert(inside(realpathSync(home), cache), `Cache is outside scratch HOME: ${cache}`);
   const catalogPath = ".omp-plugin/marketplace.json";
   const { plugins: entries } = JSON.parse(readFileSync(join(source, catalogPath), "utf8"));
   const [entry] = entries;
-  assert(entries.length === 1 && entry.name === "leankit" && entry.source === "./", `${catalogPath}: expected the sole leankit root entry`);
+  assert(entries.length === 1 && entry.name === "mykit" && entry.source === "./", `${catalogPath}: expected the sole mykit root entry`);
   assert(plugin[0].entries[0].version === entry.version, `Installed version ${plugin[0].entries[0].version} differs from catalog version ${entry.version}`);
   assert(bytesEqual(join(source, catalogPath), join(cache, catalogPath)), "Installed marketplace catalog differs");
   const expected = new Map();
@@ -109,7 +109,7 @@ try {
       assert(bytesEqual(file, join(cache, item)), `Installed skill file differs: ${item}`);
     }
   }
-  for (const [uri, text] of [["skill://ask-leankit", "# Ask LeanKit"], ["skill://setup-leankit", "# Setup LeanKit"], ["skill://tdd", "# Test-Driven Development"], ["skill://ask-leankit/PHASE-BOUNDARIES.md", "# Phase boundaries"]]) {
+  for (const [uri, text] of [["skill://ask-mykit", "# Ask myKit"], ["skill://setup-mykit", "# Setup myKit"], ["skill://tdd", "# Test-Driven Development"], ["skill://ask-mykit/PHASE-BOUNDARIES.md", "# Phase boundaries"]]) {
     assert(run("read", uri).stdout.includes(text), `${uri}: expected ${text}`);
   }
   const standalone = join(scratch, "standalone");
@@ -181,16 +181,16 @@ try {
     assert(run("read", `skill://${name}`).stdout.includes(marker), `Bare ${name} did not resolve to the local fixture`);
     const viaAlias = run("read", `skill://${installed.name}`).stdout;
     const packagedText = skillBody(readFileSync(join(expected.get(name).dir, "SKILL.md"), "utf8")).trim();
-    assert(viaAlias.includes(packagedText) && !viaAlias.includes(marker), `Installed ${name} alias did not resolve to leankit`);
+    assert(viaAlias.includes(packagedText) && !viaAlias.includes(marker), `Installed ${name} alias did not resolve to mykit`);
     rmSync(join(project, ".omp", "skills", name), { recursive: true });
   }
-  const asset = "skills/engineering/ask-leankit/PHASE-BOUNDARIES.md";
-  const marker = "LeanKit same-version refresh probe.";
+  const asset = "skills/engineering/ask-mykit/PHASE-BOUNDARIES.md";
+  const marker = "myKit same-version refresh probe.";
   appendFileSync(join(source, asset), `\n${marker}\n`);
   run("plugin", "marketplace", "update", "rizariaputrawira");
   assert(!readFileSync(join(cache, asset), "utf8").includes(marker), "Catalog update unexpectedly changed cached asset");
-  run("plugin", "upgrade", "leankit@rizariaputrawira");
-  assert(run("read", "skill://ask-leankit/PHASE-BOUNDARIES.md").stdout.includes(marker), "Named upgrade did not refresh URI asset");
+  run("plugin", "upgrade", "mykit@rizariaputrawira");
+  assert(run("read", "skill://ask-mykit/PHASE-BOUNDARIES.md").stdout.includes(marker), "Named upgrade did not refresh URI asset");
   assert(bytesEqual(join(source, asset), join(cache, asset)), "Named upgrade did not refresh cached asset bytes");
   const hidden = [...expected.values()].filter((skill) => skill.hide).length;
   console.log(`${seen.size} skills loaded: ${hidden} user-invoked, ${seen.size - hidden} model-invoked. Core-only (${coreSeen.size}) and same-version refresh passed.`);

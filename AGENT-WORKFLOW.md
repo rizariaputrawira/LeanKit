@@ -1,8 +1,8 @@
-# How Agents Work in leankit
+# How Agents Work in myKit
 
 [Quickstart](./README.md#quickstart) · [Skill usage](./SKILL-USAGE.md)
 
-leankit supplies skills; the harness, the app running the agent, supplies tools, permissions and any delegation. OMP is the default tested path, not proof that every capability is installed or available. A skill, a subagent role or a native keyword is not execution permission. See the [reference terms](./docs/engineering/reference-terms.md) for vocabulary.
+myKit supplies skills; your harness supplies tools, permissions and any delegation. Use the capabilities available in your session. A skill, a subagent role or a native keyword is not execution permission. See the [reference terms](./docs/engineering/reference-terms.md) for vocabulary.
 
 ## Who can start each skill
 
@@ -17,7 +17,7 @@ Arrows show possible next steps, not automatic starts, required phases or approv
 
 | Situation | What to do | What you should see |
 | --- | --- | --- |
-| You don't know which route fits | Start [ask-leankit](./docs/engineering/ask-leankit.md) **(User)**. Skip it when you know the next step. | The router recommends a route and stops without starting it. |
+| You don't know which route fits | Start [ask-mykit](./docs/engineering/ask-mykit.md) **(User)**. Skip it when you know the next step. | The router recommends a route and stops without starting it. |
 | Clear local fix | Ask directly and verify the changed behavior. No workflow or tracker setup is required. | A local change and relevant verification. |
 | Integrated design through proof | Ask “Plan the API migration with rollback and verification” or supply an exact artifact. [Engineering planning and review](./docs/engineering/egm-protocol.md) is model-invoked. | One plan, challenge when material, your approval, scoped execution and conformance proof. No tracker needed for local work. |
 | Settled work needs approval | Ask for a plan from the exact settled artifact. | No production edits during planning. In OMP `/plan`, approve through successful native Plan Review, not Save or chat assent. |
@@ -60,7 +60,7 @@ For a clear local fix, you can ask:
 | “Deliver `<spec>` serially” | Explicitly request it and approve the exact spec, graph and applicable writes. Main delivers serial slices on one integration branch, without concurrent writers. | An internal dependent needs both a verified landed commit and its matching parent acceptance checkpoint. Resume from the exact parent, plus the private execution checkpoint for an interrupted slice. Leave tickets open. |
 | [implement-spec](./docs/engineering/implement-spec.md) **(User)** | Explicitly start it with the approved spec and graph, fresh writable children, separate Git worktrees and compatible delegated checks. Run ready tickets concurrently where possible or dispatch serially; always land serially. | Only verified integration commits release internal dependents. Retain a paused decision's assignment and checkout; land independent proved work before a blocking question. Combined checks and separate Standards and Spec reviewers gate completion. |
 
-Both whole-spec routes require tracker-proven completion of external blockers, not a label or a worker's return. Use the configured tracker, including Local Markdown where configured; never infer it from a Git remote. Start [setup-leankit](./docs/engineering/setup-leankit.md) **(User)** only if required configuration is missing or unusable. Push, PR actions and closure need separate authorization.
+Both whole-spec routes require tracker-proven completion of external blockers, not a label or a worker's return. Use the configured tracker, including Local Markdown where configured; never infer it from a Git remote. Start [setup-mykit](./docs/engineering/setup-mykit.md) **(User)** only if required configuration is missing or unusable. Push, PR actions and closure need separate authorization.
 
 If the host reserves checks for main, `implement-spec` stops before branching. Use a compatible execution turn, explicitly request serial delivery, or explicitly start `implement` per eligible ticket. None of those alternatives starts itself.
 
@@ -133,7 +133,7 @@ Keep the exact recovery pointer that matches the job:
 - **Serial whole-spec delivery:** exact parent checkpoint and the private `execution.md` for an interrupted slice.
 - **Paused worktree assignment:** use the [retained assignment and checkout](./docs/engineering/implement-spec.md), not a new run.
 
-A portable handoff, checkpoint, native Save or chat assent in restricted mode never grants execution authority. Keep private recovery material private. Native OMP `/handoff` compacts the current session; `/skill:handoff` writes portable Markdown. See [the phase boundary](./docs/engineering/ask-leankit.md#the-phase-boundary).
+A portable handoff, checkpoint, native Save or chat assent in restricted mode never grants execution authority. Keep private recovery material private. Native OMP `/handoff` compacts the current session; `/skill:handoff` writes portable Markdown. See [the phase boundary](./docs/engineering/ask-mykit.md#the-phase-boundary).
 
 ## Learn, explain and handle human-only steps
 

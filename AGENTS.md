@@ -2,13 +2,13 @@
 
 ## Project Overview
 
-leankit ships harness-agnostic agent workflows for software engineering and everyday tasks. Oh My Pi (OMP) is the default and tested harness; GitHub Issues is the default tracker. The repository ships prompts and their companion files, not an application.
+myKit ships harness-agnostic agent workflows for software engineering and everyday tasks. Oh My Pi (OMP) is the tested marketplace route; GitHub Issues is the default tracker. The repository ships prompts and their companion files, not an application.
 
 ## Architecture & Data Flow
 
 - The [OMP marketplace catalog](./.omp-plugin/marketplace.json) lists skill directories on the repository-root plugin entry. `SKILL.md` is a skill's entry point. Keep referenced assets with the owning skill.
-- [`ask-leankit`](./skills/engineering/ask-leankit/SKILL.md) maps every user-reachable skill and recommends commands without running them. Re-read and update the map when adding, renaming, removing, or changing how a user-reachable skill fits a workflow.
-- `setup-leankit` records tracker, triage, and domain-doc configuration in the consuming project. Require setup only when a workflow cannot proceed without that configuration. Workflows keep durable state in workspace artifacts and configured trackers, not an application store.
+- [`ask-mykit`](./skills/engineering/ask-mykit/SKILL.md) maps every user-reachable skill and recommends commands without running them. Re-read and update the map when adding, renaming, removing, or changing how a user-reachable skill fits a workflow.
+- `setup-mykit` records tracker, triage, and domain-doc configuration in the consuming project. Require setup only when a workflow cannot proceed without that configuration. Workflows keep durable state in workspace artifacts and configured trackers, not an application store.
 
 ## Key Directories
 
@@ -36,8 +36,8 @@ Run from the repository root. There is no build, app server, or generic lint/tes
 ## Important Files
 
 - `README.md`, both bucket indexes, and `.omp-plugin/marketplace.json`: list every shipped skill in the top-level and owning bucket indexes with one-line descriptions and direct `SKILL.md` links under **User-invoked** or **Model-invoked**. Keep the catalog entry's `skills` array in sync.
-- [Guide rules](./.agents/writing-docs.md): update `docs/<bucket>/<skill-name>.md` when adding, renaming, or changing a skill; mark the guide archived on removal. Use repo-relative links, send readers to the [top-level README](./README.md) for installation, and check `rizariaputrawira/leankit` issues for reader questions when reachable.
-- [Canonical install blocks](./.agents/install-block.md): copy blocks verbatim. Lead with the OMP checkout route. Use `rizariaputrawira/leankit` for hosted installs when accessible, not the upstream listing. Other hosts use complete skill directories.
+- [Guide rules](./.agents/writing-docs.md): update `docs/<bucket>/<skill-name>.md` when adding, renaming, or changing a skill; mark the guide archived on removal. Use repo-relative links, send readers to the [top-level README](./README.md) for installation, and check `rizariaputrawira/mykit` issues for reader questions when reachable.
+- [Canonical install blocks](./.agents/install-block.md): copy blocks verbatim. Lead with a task and portable installation, with hosted `rizariaputrawira/mykit` and local checkout side by side. Lead with the checkout route only within the OMP disclosure. Manual installs use complete skill directories.
 - [NOTICE](./NOTICE), per-skill `SOURCES.md`, and `LICENSE*`: maintain source mappings and keep applicable third-party notices unchanged in each distributed package.
 - `.changeset/config.json` and `.github/workflows/release.yml`: Changesets handles version PRs and tags. `npm run version` writes release metadata and syncs the OMP catalog entry's version from `package.json`; `npm run check-plugin-version` checks parity without writing.
 

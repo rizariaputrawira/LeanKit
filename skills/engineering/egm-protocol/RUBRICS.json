@@ -1,5 +1,5 @@
 {
-  "notice": "Modified for leankit from Apache-2.0 Elephant-Goldfish Model reviewer roles and standards. See SOURCES.md and LICENSE.egm in this directory.",
+  "notice": "Modified for myKit from Apache-2.0 Elephant-Goldfish Model reviewer roles and standards. See SOURCES.md and LICENSE.egm in this directory.",
   "rubrics": {
     "zoom-out": "Evaluate the root problem and proposed architecture. Identify premature complexity, responsibilities the design need not own, and facilities the repository can reuse. Ground reuse in supplied evidence and explain the secondary costs of simpler approaches.",
     "alternatives": "Independently argue the strongest supported contradiction or false compromise in the proposed design. Cite the actual requirements or imposed constraints and the design's response. Explain a simpler feasible alternative or existing facility, its secondary cost, and what evidence would rule it out. Treat stated requirements as binding. Return no findings if the supplied text and evidence do not support the objection.",

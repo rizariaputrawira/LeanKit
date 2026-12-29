@@ -1,5 +1,5 @@
 interface:
-  display_name: "Setup LeanKit"
+  display_name: "Setup myKit"
   short_description: "Configure a repo for the skills"
 policy:
   allow_implicit_invocation: false

@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Question or "how do I...?"
-    url: https://github.com/rizariaputrawira/leankit/discussions
+    url: https://github.com/rizariaputrawira/mykit/discussions
     about: Ask in GitHub Discussions if enabled. Use the idea form for changes to the skill catalog or compatibility.
   - name: Is my request out of scope?
-    url: https://github.com/rizariaputrawira/leankit/blob/main/SCOPE.md
+    url: https://github.com/rizariaputrawira/mykit/blob/main/SCOPE.md
     about: Read what fits the project and what details to include.

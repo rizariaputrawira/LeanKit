@@ -43,4 +43,4 @@ Yes. Give a Markdown rubric or brief path. It is treated as review criteria, not
 
 ## Where it fits
 
-This is a standalone document-review loop, complementary to the preset stages of [egm-review](./egm-review.md). [ask-leankit](./ask-leankit.md) maps the broader workflow.
+This is a standalone document-review loop, complementary to the preset stages of [egm-review](./egm-review.md). [ask-mykit](./ask-mykit.md) maps the broader workflow.

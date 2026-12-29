@@ -1,6 +1,6 @@
 # Artifacts and gates
 
-> Modified for leankit from the Apache-2.0 Elephant-Goldfish Model. See [SOURCES.md](./SOURCES.md) and [LICENSE.egm](./LICENSE.egm).
+> Modified for myKit from the Apache-2.0 Elephant-Goldfish Model. See [SOURCES.md](./SOURCES.md) and [LICENSE.egm](./LICENSE.egm).
 
 ## Flowcharts in plans and design drafts
 

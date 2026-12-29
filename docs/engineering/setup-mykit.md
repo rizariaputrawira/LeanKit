@@ -1,6 +1,6 @@
 ## What it does
 
-`setup-leankit` answers three questions about one repo: where issues live, what the triage labels are called, and where the domain docs sit. It records the answers as markdown files under `docs/agents/`.
+`setup-mykit` answers three questions about one repo: where issues live, what the triage labels are called, and where the domain docs sit. It records the answers as markdown files under `docs/agents/`.
 
 Those files are the only thing that varies between repos. The skills themselves are identical everywhere. They read `docs/agents/issue-tracker.md` at run time and do what it says. That is why the set is not tied to GitHub, and why you never edit a skill file to point it at another tracker. Invoking it with "link the skills to a custom issue tracker" works with anything you can connect to programmatically, with no changes to the skills.
 
@@ -10,7 +10,7 @@ The `/name` labels in these guides are shorthand. See the [README quickstart](..
 
 ## When to reach for it
 
-You invoke this by typing `/setup-leankit`; the agent won't reach for it on its own. Its metadata marks it non-invokable on purpose, so no other skill can fire it for you.
+You invoke this by typing `/setup-mykit`; the agent won't reach for it on its own. Its metadata marks it non-invokable on purpose, so no other skill can fire it for you.
 
 Reach for it only when the chosen workflow lacks usable required configuration. Reuse existing configuration. Local planning and draft review need no tracker.
 
@@ -112,4 +112,4 @@ One long-standing complaint says yes, in these words: *"having a skill to set up
 
 ## Where it fits
 
-`setup-leankit` is **configuration on demand**, not a prerequisite for every engineering skill. Its readers include [triage](./triage.md), [to-spec](./to-spec.md), [to-tickets](./to-tickets.md), and [wayfinder](./wayfinder.md). [domain-modeling](./domain-modeling.md) uses the domain-doc layout. [ask-leankit](./ask-leankit.md) routes to setup when the selected workflow lacks required configuration.
+`setup-mykit` is **configuration on demand**, not a prerequisite for every engineering skill. Its readers include [triage](./triage.md), [to-spec](./to-spec.md), [to-tickets](./to-tickets.md), and [wayfinder](./wayfinder.md). [domain-modeling](./domain-modeling.md) uses the domain-doc layout. [ask-mykit](./ask-mykit.md) routes to setup when the selected workflow lacks required configuration.

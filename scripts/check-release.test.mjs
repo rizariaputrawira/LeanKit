@@ -11,7 +11,7 @@ const catalogPath = ".omp-plugin/marketplace.json";
 const configPath = ".changeset/config.json";
 
 function fixture(t) {
-  const scratch = mkdtempSync(join(tmpdir(), "leankit-release-"));
+  const scratch = mkdtempSync(join(tmpdir(), "mykit-release-"));
   t.after(() => rmSync(scratch, { recursive: true, force: true }));
   const cwd = join(scratch, "repo");
   const home = join(scratch, "home");
@@ -57,7 +57,7 @@ test("npm run version attributes an unpublished committed changeset and updates 
   const nextMinor = `${major}.${Number(minor) + 1}.0`;
 
   const changeset = ".changeset/local-review.md";
-  writeFileSync(join(cwd, changeset), '---\n"leankit": minor\n---\n\nLocal-only fixture: **keep the emphasis**.\n\nFollow-up with `code`.\n');
+  writeFileSync(join(cwd, changeset), '---\n"mykit": minor\n---\n\nLocal-only fixture: **keep the emphasis**.\n\nFollow-up with `code`.\n');
   run("git", "add", "--", changeset);
   run("git", "commit", "--author=Local [Reviewer] <local-reviewer@example.test>", "-m", "Add local changeset");
   const commit = run("git", "rev-parse", "HEAD");

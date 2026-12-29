@@ -19,10 +19,10 @@ const protocolEntry = `${protocol}/SKILL.md`;
 const protocolSources = `${protocol}/SOURCES.md`;
 const comparison = [
   ...integrated, protocolEntry, ...protocolCompanions,
-  ...["ask-leankit", "code-review", "tdd"].map((name) => `${eng}/${name}/SKILL.md`),
+  ...["ask-mykit", "code-review", "tdd"].map((name) => `${eng}/${name}/SKILL.md`),
   "skills/productivity/grilling/SKILL.md",
 ].sort();
-const hotspots = ["ask-leankit", "code-review", "egm-protocol"];
+const hotspots = ["ask-mykit", "code-review", "egm-protocol"];
 const smellPath = `${eng}/code-review/SMELL-BASELINE.md`;
 const markdown = new MarkdownIt();
 // Inspect the decoded Markdown token destination, not a URL repaired by the renderer.
@@ -167,7 +167,7 @@ function measure(check) {
     coreDescriptionChars: sum(skills.filter((skill) => skill.core).map((skill) => skill.descriptionChars)),
     discoverableDescriptionChars: sum(skills.filter((skill) => !skill.userOnly).map((skill) => skill.descriptionChars)),
     comparisonBytes: sum(comparison.map(bytesOf)),
-    askEntryBytes: directories["ask-leankit"].entryBytes, egmEntryBytes: bytesOf(planningPath),
+    askEntryBytes: directories["ask-mykit"].entryBytes, egmEntryBytes: bytesOf(planningPath),
     integratedBytes, protocolSharedBytes, protocolCompanionBytes,
     codeReviewRouteBytes: directories["code-review"].entryBytes + bytesOf(smellPath),
     remainderBytes: sum(skills.filter((skill) => !hotspots.includes(skill.name)).map((skill) => skill.bytes)) +
@@ -203,7 +203,7 @@ function compare(file, report) {
     assert(comparison.every((path) => Number.isSafeInteger(before.markdownFiles?.[path]?.bytes) && before.markdownFiles[path].bytes > 0) &&
       sum(comparison.map((path) => before.markdownFiles[path].bytes)) === before.totals.comparisonBytes, "invalid comparison inventory");
     for (const key of ["descriptionChars", "coreDescriptionChars", "comparisonBytes", "askEntryBytes", "egmEntryBytes"]) assert(before.totals[key] > 0, `invalid ${key} denominator`);
-    assert(before.totals.askEntryBytes === before.markdownFiles[`${eng}/ask-leankit/SKILL.md`].bytes &&
+    assert(before.totals.askEntryBytes === before.markdownFiles[`${eng}/ask-mykit/SKILL.md`].bytes &&
       before.totals.egmEntryBytes === before.markdownFiles[planningPath].bytes, "invalid entry totals");
     return before;
   } catch (error) {
@@ -220,8 +220,8 @@ function budgets(report, before) {
   cap("core description code points", totals.coreDescriptionChars, 950);
   cap("all shipped Markdown bytes", totals.bytes, 255000);
   cap("fixed comparison bytes", totals.comparisonBytes, 62000);
-  cap("ask-leankit directory bytes", directories["ask-leankit"].bytes, 13000);
-  cap("ask-leankit/SKILL.md bytes", totals.askEntryBytes, 9000);
+  cap("ask-mykit directory bytes", directories["ask-mykit"].bytes, 13000);
+  cap("ask-mykit/SKILL.md bytes", totals.askEntryBytes, 9000);
   cap("egm-protocol integrated trilogy bytes", totals.integratedBytes, 19500);
   cap("egm-protocol/PLANNING.md bytes", totals.egmEntryBytes, 9500);
   cap("egm-protocol shared Markdown bytes", totals.protocolSharedBytes, 25000);

@@ -76,7 +76,7 @@ jobs:
 
       - name: Install OMP 19.4.4
         run: |
-          omp_dir="$RUNNER_TEMP/leankit-omp"
+          omp_dir="$RUNNER_TEMP/mykit-omp"
           mkdir -p "$omp_dir"
           curl --fail --silent --show-error --location --output "$omp_dir/omp" \
             https://github.com/can1357/oh-my-pi/releases/download/v19.4.4/omp-linux-x64

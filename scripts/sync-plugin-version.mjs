@@ -20,9 +20,9 @@ try {
   process.exit(1);
 }
 const plugins = catalog?.plugins;
-if (!Array.isArray(plugins) || plugins.length !== 1 || plugins[0]?.name !== "leankit" ||
+if (!Array.isArray(plugins) || plugins.length !== 1 || plugins[0]?.name !== "mykit" ||
     plugins[0]?.source !== "./" || typeof plugins[0]?.version !== "string") {
-  console.error(`${catalogPath}: expected exactly one plugin named leankit with source "./" and a string version`);
+  console.error(`${catalogPath}: expected exactly one plugin named mykit with source "./" and a string version`);
   process.exit(1);
 }
 const [plugin] = plugins;

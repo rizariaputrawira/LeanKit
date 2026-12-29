@@ -35,4 +35,4 @@ No. You can request a separate review of the new revision or keep the document a
 
 ## Where it fits
 
-This is an optional resolution step after a design review, not an implementation gate. [egm-review](./egm-review.md) challenges the draft; [egm-review-loop](./egm-review-loop.md) supports repeated, explicitly requested rounds. [ask-leankit](./ask-leankit.md) maps the wider workflow.
+This is an optional resolution step after a design review, not an implementation gate. [egm-review](./egm-review.md) challenges the draft; [egm-review-loop](./egm-review-loop.md) supports repeated, explicitly requested rounds. [ask-mykit](./ask-mykit.md) maps the wider workflow.

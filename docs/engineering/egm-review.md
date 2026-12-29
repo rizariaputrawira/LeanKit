@@ -48,4 +48,4 @@ Plan-only review stops. Staged and consolidated review the design and mark all t
 
 ## Where it fits
 
-This optional chain step follows [egm-draft](./egm-draft.md) and can precede [egm-resolve](./egm-resolve.md). [ask-leankit](./ask-leankit.md) maps the broader workflow.
+This optional chain step follows [egm-draft](./egm-draft.md) and can precede [egm-resolve](./egm-resolve.md). [ask-mykit](./ask-mykit.md) maps the broader workflow.
