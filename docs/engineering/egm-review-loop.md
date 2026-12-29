@@ -1,3 +1,5 @@
+> **Archived.** Removed in unreleased. Ask for bounded review rounds through [engineering planning and review](./egm-protocol.md#what-to-ask-for). The original workflow guide follows for reference.
+
 ## What it does
 
 `egm-review-loop` runs repeated Goldfish reviews over a document or an exact heading. You choose whether to apply proposed fixes and explicitly request each additional round; the loop never keeps editing unattended.

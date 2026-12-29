@@ -13,6 +13,12 @@ const project = join(scratch, "project");
 const temp = join(scratch, "tmp");
 const path = (process.env.PATH ?? "").split(":").map((part) => resolve(process.cwd(), part || ".")).join(":");
 const env = { PATH: path, HOME: home, TMPDIR: temp, LC_ALL: "C" };
+const protocol = "skills/engineering/egm-protocol";
+const protocolAssets = [
+  "ARTIFACTS.md", "REVIEWERS.md", "RESOLUTION.md", "RUBRICS.json", "DEEP-REVIEW.md",
+  "PLANNING.md", "EXECUTION.md", "WHOLE-SPEC.md", "BRAINSTORM.md", "DRAFT.md",
+  "REVIEW.md", "REVIEW-LOOP.md", "LITE.md", "BOOTSTRAP.md", "DRIFT-REPORT.md", "SOURCES.md",
+];
 
 function runIn(cwd, home, ...args) {
   const command = `omp ${args.join(" ")}`;
@@ -86,25 +92,16 @@ try {
     assert(typeof skill.hide === "boolean" && skill.hide === want.hide, `${skill.name}: unexpected hide value ${skill.hide}`);
   }
   for (const name of expected.keys()) assert(seen.has(name), `Missing discovered skill ${name}`);
-  assert(expected.size === 37, `Expected 37 skills, got ${expected.size}`);
-  for (const phase of ["egm", "egm-brainstorm", "egm-draft", "egm-review", "egm-review-loop", "egm-resolve", "egm-lite", "egm-bootstrap", "egm-drift-report"]) {
-    assert(expected.get(phase)?.hide === true, `${phase} must be hidden from model discovery`);
+  assert(expected.size === 28, `Expected 28 skills, got ${expected.size}`);
+  for (const name of ["egm", "egm-brainstorm", "egm-draft", "egm-review", "egm-review-loop", "egm-resolve", "egm-lite", "egm-bootstrap", "egm-drift-report"]) {
+    assert(!expected.has(name), `Retired skill ${name} is still packaged`);
   }
   assert(expected.get("egm-protocol")?.hide === false, "egm-protocol must be discoverable");
-  for (const asset of ["ARTIFACTS.md", "REVIEWERS.md", "RESOLUTION.md", "RUBRICS.json", "DEEP-REVIEW.md"]) {
-    const path = `skills/engineering/egm-protocol/${asset}`;
-    assert(bytesEqual(join(source, path), join(cache, path)), `Protocol asset differs: ${asset}`);
-    assert(run("read", `skill://egm-protocol/${asset}`).stdout.includes(readFileSync(join(source, path), "utf8").trim()), `Protocol asset URI differs: ${asset}`);
+  for (const asset of protocolAssets) {
+    assert(bytesEqual(join(source, protocol, asset), join(cache, protocol, asset)), `Protocol asset differs: ${asset}`);
   }
   const smells = "skills/engineering/code-review/SMELL-BASELINE.md";
   assert(run("read", "skill://code-review/SMELL-BASELINE.md").stdout.includes(readFileSync(join(source, smells), "utf8").trim()), "Code review smell baseline URI differs");
-  for (const [asset, heading] of [["WHOLE-SPEC.md", "# Deliver a whole spec"], ["EXECUTION.md", "# Execute atomic work"]]) {
-    const path = `skills/engineering/egm/${asset}`;
-    assert(bytesEqual(join(source, path), join(cache, path)), `Installed EGM asset differs: ${asset}`);
-    const content = readFileSync(join(source, path), "utf8").trim();
-    const result = run("read", `skill://egm/${asset}`).stdout;
-    assert(result.includes(heading) && result.includes(content), `EGM asset URI differs: ${asset}`);
-  }
   for (const item of ["LICENSE", "LICENSE.matt", "NOTICE"]) assert(bytesEqual(join(source, item), join(cache, item)), `Attribution differs: ${item}`);
   for (const skill of entry.skills) {
     for (const file of skillFiles(join(source, skill))) {
@@ -112,7 +109,7 @@ try {
       assert(bytesEqual(file, join(cache, item)), `Installed skill file differs: ${item}`);
     }
   }
-  for (const [uri, text] of [["skill://egm", "# Elephant-Goldfish"], ["skill://ask-leankit", "# Ask LeanKit"], ["skill://setup-leankit", "# Setup LeanKit"], ["skill://tdd", "# Test-Driven Development"], ["skill://ask-leankit/PHASE-BOUNDARIES.md", "# Phase boundaries"]]) {
+  for (const [uri, text] of [["skill://ask-leankit", "# Ask LeanKit"], ["skill://setup-leankit", "# Setup LeanKit"], ["skill://tdd", "# Test-Driven Development"], ["skill://ask-leankit/PHASE-BOUNDARIES.md", "# Phase boundaries"]]) {
     assert(run("read", uri).stdout.includes(text), `${uri}: expected ${text}`);
   }
   const standalone = join(scratch, "standalone");
@@ -120,12 +117,13 @@ try {
   const standaloneSkills = join(standalone, ".omp", "skills");
   mkdirSync(standaloneSkills, { recursive: true });
   mkdirSync(standaloneHome);
-  for (const name of ["egm", "egm-review", "egm-protocol"]) {
-    symlinkSync(join(source, "skills", "engineering", name), join(standaloneSkills, name), "dir");
-  }
-  for (const [uri, text] of [["skill://egm-review", "# Review"], ["skill://egm-protocol/REVIEWERS.md", "# Goldfish reviewers"], ["skill://egm-protocol/DEEP-REVIEW.md", readFileSync(join(source, "skills/engineering/egm-protocol/DEEP-REVIEW.md"), "utf8").trim()], ["skill://egm/WHOLE-SPEC.md", readFileSync(join(source, "skills/engineering/egm/WHOLE-SPEC.md"), "utf8").trim()], ["skill://egm/EXECUTION.md", readFileSync(join(source, "skills/engineering/egm/EXECUTION.md"), "utf8").trim()]]) {
-    const result = spawnSync("omp", ["read", uri], { cwd: standalone, env: { ...env, HOME: standaloneHome }, encoding: "utf8", timeout: 15000 });
-    assert(result.status === 0 && result.stdout.includes(text), `Standalone linked install failed to read ${uri}: ${result.stderr}`);
+  symlinkSync(join(source, protocol), join(standaloneSkills, "egm-protocol"), "dir");
+  for (const asset of ["SKILL.md", ...protocolAssets]) {
+    const uri = asset === "SKILL.md" ? "skill://egm-protocol" : `skill://egm-protocol/${asset}`;
+    const content = readFileSync(join(source, protocol, asset), "utf8");
+    const text = (asset === "SKILL.md" ? skillBody(content) : content).trim();
+    assert(run("read", uri).stdout.includes(text), `Full install URI differs: ${uri}`);
+    assert(runIn(standalone, standaloneHome, "read", uri).stdout.includes(text), `Protocol-only linked install URI differs: ${uri}`);
   }
   const coreProject = join(scratch, "core");
   const coreHome = join(scratch, "core-home");
@@ -160,9 +158,11 @@ try {
     }
   }
   assert(coreSeen.size === core.size, `Missing core skills: ${[...core.keys()].filter((name) => !coreSeen.has(name)).join(", ")}`);
+  assert(coreSeen.size === 13, `Expected 13 core skills, got ${coreSeen.size}`);
   const collisions = [
-    { name: "egm-review", hide: true, marker: "Upstream public name fixture." },
+    { name: "implement", hide: true, marker: "Upstream public name fixture." },
     { name: "code-review", hide: false, marker: "Foreign model helper fixture." },
+    { name: "egm-protocol", hide: false, marker: "Foreign protocol helper fixture." },
   ];
   for (const { name, marker } of collisions) {
     const fixtureDir = join(project, ".omp", "skills", name);

@@ -3,7 +3,7 @@ name: code-review
 description: Review standards, spec, conformance or changes since a fixed point.
 ---
 
-Review changes against **Standards** (built right) and **Spec** (right thing). For bug-only OMP diff/PR review recommend native `/review`, not this flow. For a draft recommend human-started `egm-review`.
+Review implemented changes against **Standards** and **Spec**. Bug-only OMP diff/PR review: native `/review`. Draft: recommend “Review `<exact-draft>`” via `egm-protocol`, not conformance; ask if the path is missing.
 
 ## Process
 

@@ -28,7 +28,9 @@ A **horizontal** slice ships one layer of the change. Nothing works until every 
 
 This is the rule people break most often. One team ran a 26-ticket stack sliced by layer (corpus, producer, aggregator, selector) and got roughly twenty agent runs per closed ticket, about three quarters of them rework. Their own post-mortem traced every failure class back to the horizontal slicing rather than to the implementations.
 
-Before publishing, `to-tickets` orders any prefactoring first, asks you to approve the breakdown, and verifies unique ticket references and resolved, acyclic dependencies. If publication stops partway through, it retains confirmed ticket IDs and pending links or labels. Reconciliation comes before any retry, so a failed link does not create a duplicate ticket.
+Before publishing, `to-tickets` orders prefactoring first and verifies unique references and resolved, acyclic dependencies. The [proposal gate](./egm-protocol.md#the-goldfish-boundary) assesses the exact slices and edges, including material revisions, even when the input spec was approved. Cross-ticket ordering calls for separate design and readiness checks without a plan heading; if readiness genuinely has no scope, the agent records why. Complete required review before final approval. It grants neither tracker writes nor implementation.
+
+If publication stops partway through, `to-tickets` retains confirmed ticket IDs and pending links or labels. Reconciliation comes before any retry, so a failed link does not create a duplicate ticket.
 
 ## Blocking edges
 

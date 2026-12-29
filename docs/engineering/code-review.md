@@ -12,7 +12,7 @@ Select the `code-review` skill using your host's exposed human command, or the a
 | --- | --- |
 | A diff exists and you want to know if it is built right *and* is the right thing | `code-review` |
 | You want newly introduced bugs hunted in an OMP diff or PR | Native `/review`, not this two-axis audit |
-| You want a design challenged before coding | [egm-review](./egm-review.md) |
+| You want a design or plan challenged before coding | Ask for [independent proposal review](./egm-protocol.md#what-to-ask-for) and give the exact draft path; don't run a conformance review |
 | Nothing is written yet and you want it written test-first | [tdd](./tdd.md) |
 | A whole spec needs building, review included | [implement](./implement.md), which calls this skill itself |
 | The whole codebase has drifted, not one diff | [improve-codebase-architecture](./improve-codebase-architecture.md) |

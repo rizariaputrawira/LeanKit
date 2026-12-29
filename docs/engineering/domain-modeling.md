@@ -28,7 +28,7 @@ None up front. The skill writes into two places and creates both lazily:
 
 Nothing needs to exist before you start, and the skill creates nothing in advance.
 
-In [EGM planning](./egm.md), the plan holds proposed terms and ADR text instead. Project files stay unchanged until execution is approved.
+When this skill helps author an [engineering plan](./egm-protocol.md), the plan holds proposed terms and ADR text instead. Project files stay unchanged until execution is approved. A vocabulary discussion by itself does not trigger proposal review.
 
 ## Two artifacts, two bars
 
@@ -80,7 +80,7 @@ No, and there is no plan for a skill that does. A domain language you do not und
 ## It's working if
 
 - It stops you mid-sentence to ask which of two things you meant, instead of picking one and moving on.
-- Settled terms are captured **during** the conversation, in the glossary during standalone use or in the plan during EGM planning.
+- Settled terms are captured **during** the conversation, in the glossary during standalone use or in the plan during engineering planning.
 - It refuses to write an ADR for something you could undo tomorrow, and says which of the three tests failed.
 - New entries define what a thing *is* in one or two sentences and name the words you are giving up under `_Avoid_`.
 - It quotes your code back at you when your code and your sentence disagree.

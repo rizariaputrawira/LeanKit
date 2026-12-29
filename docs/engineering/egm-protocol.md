@@ -1,57 +1,84 @@
 ## What it does
 
-`egm-protocol` defines the shared artifact, reviewer and resolution contract for Elephant-Goldfish workflows. It is a reference loaded by an active workflow, not a review that runs by itself.
+Elephant-Goldfish separates engineering authorship from independent challenge. The Elephant keeps the project context and owns the proposal; fresh Goldfish reviewers see only the frozen text and evidence they need. The agent selects this workflow by intent, not simply because you entered plan mode.
 
 ## When to reach for it
 
-The agent loads this model-invoked reference when an active Elephant-Goldfish workflow needs it. Start with [egm-review](./egm-review.md) for a design review or [egm-review-loop](./egm-review-loop.md) for repeated review. The [top-level README](../../README.md) covers installation and Oh My Pi invocation.
+Ask in chat or your host's planning mode for a concepts brief, design draft or review, plan, or execution of an approved task. To resume a build, give the exact `execution.md` pointer. The model loads `egm-protocol` by intent; a host may also show it in its picker. The nine former commands are removed in the unreleased cutover; use the requests below, not aliases.
+
+For introduced bugs in a diff, use native OMP `/review`; for Standards and Spec conformance after implementation, use [code-review](./code-review.md). Neither is Goldfish proposal review.
+
+## Prerequisites
+
+See the [top-level README](../../README.md#quickstart) for installation.
+
+- **Live OMP Goldfish review:** Use the full plugin with matching skill and adapter, visible and permitted in an interactive main session, and an authorized supported first-party OpenAI or Codex model. A skills-only install has no adapter.
+- **Live review on another host:** Require proven reviewer isolation and explicit consent to each batch. If required review is unavailable, stop at that gate.
+- **Tracker-backed work:** Use the [configured tracker](./setup-leankit.md). Local plans and reviews don't need one.
+- **Routine plans and unchanged approved work:** No live review prerequisite unless review is selected. Execution still needs consent and write permission.
+
+## What to ask for
+
+| Former command | Example request | Result and boundary |
+| --- | --- | --- |
+| `egm` | “Plan a backwards-incompatible API migration with rollback and verification.” | An integrated plan, challenged before approval when warranted. Build and proof follow only when authorized. To resume, give the exact `execution.md` pointer. For serial whole-spec delivery, explicitly ask to deliver the named spec and tickets one eligible slice at a time. |
+| `egm-brainstorm` | “Explore approaches to bulk import and write a concepts brief. Stop there.” | A `concepts-brief.md` with a direction to decide on, not an implementation ask. Use [grill-with-docs](./grill-with-docs.md) or [grill-me](../productivity/grill-me.md) for an interview without this artifact. |
+| `egm-draft` | “Write a design draft from the settled decisions in `concepts-brief.md`. Don't implement it.” | A `design-draft.md`; a material proposal is assessed before it goes forward. |
+| `egm-review` | “Independently review `design.md` using only its local linked sources. Don't edit it.” | A report against that draft. Staged is the default; ask for consolidated, spec, plan or deep review explicitly. In OMP, request deep review from native `/plan`. |
+| `egm-review-loop` | “Review the API section of `design.md` for up to two rounds with the design lens and `criteria.md`; ask before the next round.” | A bounded `review-loop.md` with numbered rounds. Resume with the exact report alone; the recorded maximum does not reset. |
+| `egm-resolve` | “Help me resolve findings from round 2 of `review-loop.md`; show proposed changes first.” | Exact edits, contests or questions for you to decide. Nothing is edited by implication. |
+| `egm-lite` | “Make a small-change checklist for renaming this local setting; wait before implementing.” | A `lite-checklist.md`. Proceed is a separate choice; ask for a paired change review if wanted. |
+| `egm-bootstrap` | “Generate `EGM.md` contracts for `src/billing/`. Preview the destinations before writing.” | A preview of source-backed contracts and destinations, then only approved writes. Not independent review or project setup. |
+| `egm-drift-report` | “Compare `src/billing/EGM.md` and its code in both directions, and write a dated drift report.” | A report on stale claims and undocumented behavior. No code or contract edits. |
+
+Give an exact accessible file path or URI for existing work. The agent asks if the target or resume pointer is ambiguous; it does not choose an old artifact for you. Keep exact report and checkpoint pointers rather than relying on chat history.
 
 ## The Goldfish boundary
 
-The Elephant keeps the authoring context and the full snapshot. Every lens sees only its approved scope before the first real `## Resume execution` heading outside code fences. Links, criteria and evidence cannot bring private text back into a batch. Comprehension and style receive only selected text; no Goldfish receives the author conversation. A private-only edit still makes the full revision stale.
+Before approval, publication or execution of a concrete proposal, the agent selects review by scope. Questions, mode entry, recommendations and unchanged approved work don't select review. A direct review request does, without authorizing edits.
 
-| Host | Dispatch gate |
+| Proposal or request | Lens selection |
 | --- | --- |
-| Interactive OMP with the marketplace adapter | Starting a leankit review or choosing a review step authorizes its scoped batches. The agent announces the scopes, lenses, evidence labels and separate use of the active first-party OpenAI or Codex provider's quota, then dispatches without a second confirmation. Host tool permission still applies. |
-| Other hosts | Explicit confirmation of each exact batch, including repeats, then a proven fresh reviewer restricted to the supplied inputs, with no shell, write, history, or nested task access. |
-| OMP rejects the batch before dispatch | Affected lenses are `not run` with the validation reason. The batch ends without a retry or a later batch. Start a new run explicitly if needed. |
-| OMP dispatch is interrupted before any lens starts | The review pauses without a verdict. Resume explicitly; the target revision must still match. |
-| Missing, hidden or incompatible adapter, unavailable reviewer credentials, unsupported model, or no proven restricted route on another host | Requested lenses are `not run`; coverage is `incomplete`. No reviewer is sent the inputs. |
+| Concepts brief | `zoom-out` and `design`. |
+| High risk, changed acceptance, public contract, migration or cross-ticket dependency with rollout, ordering, rollback, verification or implementation detail | Separate `design` and `readiness`, even if the details are in prose. |
+| Material design with no readiness scope | `design` only; record why readiness is not applicable. Missing required evidence blocks instead. |
+| Medium proposal with identical scope and evidence | One `combined` reviewer with separate design and readiness findings. |
+| Specific repository claims in material review | Add `codebase`. |
+| Routine proposal, no review request | Record a skip reason; no report required. |
+| Explicit draft preset, custom, paired change or deep review | Use the requested route's lenses, not the standard proposal defaults. |
 
-In OMP, the 128 KiB serialized limit covers the whole batch, including evidence. Lenses can share identical snapshot text within that limit without sharing each other's evidence or results. Separately, each reviewer request must fit the model's context window by an estimate that includes the rubric and response space. If either limit blocks dispatch, choose a narrower scope or fewer evidence files for a new run.
+The Elephant freezes the full artifact and records its SHA-256 revision. Reviewers receive only approved text before the first real `## Resume execution` heading outside code fences, and only evidence permitted for each lens. No reviewer gets the author conversation; a private-only edit still makes the full revision stale. Explicit deep review uses two independent batches on the same frozen revision. A targeted deep recheck of named findings cannot replace required full deep coverage.
 
-The OMP smoke check verifies installed adapter bytes, not live provider behavior.
+| Host or outcome | Dispatch boundary |
+| --- | --- |
+| Interactive main OMP with the matching adapter | The agent announces the scopes, lenses, evidence labels and separate use of your active authorized provider's quota, then dispatches without a second Goldfish confirmation. Host tool permissions still apply. |
+| Other hosts | The agent asks for consent to every exact batch, including rechecks, and needs a proven fresh reviewer with no shell, write, history or nested task access. |
+| Refusal, interruption or unavailability | The required gate stays blocked. The agent reports what completed, why it stopped and the exact recovery pointer. No same-context critique, alternate provider, shell or general subagent takes its place. |
 
-Integrated [egm](./egm.md) can use one fresh reviewer for standard plans when Design and Readiness can see the same exact scope and evidence. The report contains two separately attributed sections from **one** independent reviewer, not two independent opinions. If that job cannot complete, neither axis ran to completion. Other EGM entries retain their own lens choices.
+## Review is not approval
 
-Explicit [deep review](./egm-review.md#review-modes) uses two independent batches against the same frozen revision. After a revision, a targeted recheck shares only the selected exact prior findings and approved supporting sources with the revision reviewer. It reports against the new revision, without closing old IDs or certifying unreviewed areas. Only fresh batches A and B can provide full deep coverage of the new bytes.
-
-For integrated `egm`, the [proposal gate](./egm.md#one-plan-one-loop) requires a reserved report that names the exact plan and records coverage or an explicit same-revision waiver before proposal and before execution. The targeted report stays separate.
+- **Reuse:** A selected review must match the exact target and frozen revision, required scopes, evidence and completed lenses. Reuse only matching coverage. Incomplete, invalid, stale or unavailable proof blocks the affected step. A routine integrated skip instead verifies the recorded reason and full frozen bytes.
+- **Edit and recheck:** Approve exact edits, even nits. Changed bytes trigger one required recheck before proceeding (both lenses for a concepts brief). Interruption leaves that gate pending. Optional extra stages or rounds require a separate choice; review-only work leaves the target unchanged.
+- **Write approval:** Implementation and publication are separate approvals. In a writable execution turn, sign-off binds exact bytes to the project, branch, base, scope, operations, permissions and checks. Integrated plans revalidate the binding and review evidence before the first write. Changed scope or checks need new approval.
+- **Restricted transitions:** Native OMP `/plan` requires successful Plan Review approval and a writable executor in every context mode. Save and chat assent do not count. Other restricted hosts require a verified native transition; if unavailable, carry the exact artifact pointer into a permitted execution route.
 
 ## Common questions
 
-**Can a report approve implementation?**
+**Why did the agent stop even though it has a draft?**
 
-No. A report records findings and reviewer coverage. Approval and implementation are separate human decisions. The handoff carries the exact reviewed artifact path or URI; if the receiving context cannot access it, request an allowed accessible copy.
+The draft is still available at the reported pointer. Review needs exact readable input and allowed writable scratch. A missing adapter, inaccessible evidence or incomplete coverage does not authorize the next step. Installing the full plugin with a matching skill and adapter is different from installing the skill alone.
 
-Task consent and host write permission are separate:
+**What do I need to resume?**
 
-- In active OMP plan mode, native Plan Review must return successfully and be approved before production edits; a chat reply is not approval. Outside plan mode, OMP users can enter native `/plan` with the pointer when they want native planning. The [egm guide](./egm.md) explains its one-plan approval and context choices.
-- In another host's restricted mode, use a verified native transition and wait for write permission. If none is exposed, the agent provides the exact accessible artifact pointer, asks you to return through the host's permitted execution route, and stops before production edits.
-- In writable mode, an explicitly authorized ticket or human-started implementation route remains an option.
-
-**What if a reviewer cannot run?**
-
-The report records that lens as not run and marks coverage incomplete. A same-context critique is not substituted for a fresh review.
-
-Artifacts normally use the project scratch directory; active OMP plan mode uses session scratch. When workspace writes are forbidden, only host-approved writable scratch is permitted. If no allowed destination exists, no artifact is written. If a reviewer cannot read an approved snapshot, the snapshot is preserved, that lens is `not run`, and the agent asks for an allowed accessible copy.
+- **Review loop:** Give the exact report, with no round needed. For a verified legacy report missing only its limit, choose the number of additional attempts once; zero finishes. For finding resolution in a multi-round report, give the report and the specific round.
+- **Execution:** Give the exact checkpoint and explicitly authorize writable same-scope resume, or return through a verified host approval transition. The checkpoint is evidence, not authority. Resume checks the original plan or byte-identical recovery copy, binding, workspace state and retained proof before continuing only unfinished work.
 
 ## It's working if
 
-- The report names the exact snapshot, scope and status of each requested lens.
-- A stale report leads to a fresh review rather than edits against changed text.
-- You are asked before findings are applied or another review round begins.
+- The report identifies the exact revision and shows each reviewer's scope and status.
+- You choose which findings to act on, and the next required review points to the revised bytes.
+- Unchanged approved tickets can build and run their usual checks without another design round.
 
 ## Where it fits
 
-This is the shared reference beneath the Elephant-Goldfish chain. [egm-review](./egm-review.md) challenges a draft, and [egm-resolve](./egm-resolve.md) helps the human decide what to change. [ask-leankit](./ask-leankit.md) maps the wider set of skills.
+This is the standalone entry for planning, proposal review and the related artifact workflows. [to-spec](./to-spec.md) and [to-tickets](./to-tickets.md) use only the proposal gate before publication when it applies, and [implement](./implement.md) uses it for material decisions outside the approved scope. [implement-spec](./implement-spec.md) is the separate worktree-based delivery route; a request for serial whole-spec delivery does not start it. [ask-leankit](./ask-leankit.md) maps the wider set without starting any of these routes.

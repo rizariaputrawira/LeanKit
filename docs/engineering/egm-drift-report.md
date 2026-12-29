@@ -1,3 +1,5 @@
+> **Archived.** Removed in unreleased. Ask for a contract drift report through [engineering planning and review](./egm-protocol.md#what-to-ask-for). The original workflow guide follows for reference.
+
 ## What it does
 
 `egm-drift-report` compares Markdown contracts with working-tree code and writes a dated report. It checks in both directions, including code that the contract omits, without changing the contract or source.

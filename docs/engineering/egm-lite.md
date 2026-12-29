@@ -1,3 +1,5 @@
+> **Archived.** Removed in unreleased. Ask for a small-change checklist or paired review through [engineering planning and review](./egm-protocol.md#what-to-ask-for). The original workflow guide follows for reference.
+
 ## What it does
 
 `egm-lite` gives one small change a checklist, an explicit implementation decision and optional independent reviews. Nothing in the application changes until you choose to proceed.

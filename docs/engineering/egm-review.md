@@ -1,3 +1,5 @@
+> **Archived.** Removed in unreleased. Ask for independent draft review through [engineering planning and review](./egm-protocol.md#what-to-ask-for). The original workflow guide follows for reference.
+
 ## What it does
 
 `egm-review` challenges a design draft through fresh Goldfish reviewers before implementation. The comprehension reviewer reads only the reviewed snapshot, so missing context cannot be filled in from the author's conversation.

@@ -1,3 +1,5 @@
+> **Archived.** Removed in unreleased. Ask to generate subtree contracts through [engineering planning and review](./egm-protocol.md#what-to-ask-for). The original workflow guide follows for reference.
+
 ## What it does
 
 `egm-bootstrap` creates source-backed contracts for a repository subtree, working from leaves toward parents. It defaults to `EGM.md`, preserving existing human `README.md` files.

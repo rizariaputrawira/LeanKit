@@ -1,3 +1,5 @@
+> **Archived.** Removed in unreleased. Ask to resolve findings from an exact report and round through [engineering planning and review](./egm-protocol.md#what-to-ask-for). The original workflow guide follows for reference.
+
 ## What it does
 
 `egm-resolve` turns a Goldfish report into concrete proposed document edits and decisions. It applies only edits you explicitly approve, and only while the target still matches the reviewed snapshot.

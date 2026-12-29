@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { parseDocument } from "yaml";
 
 export const coreSkills = Object.freeze([
-  "ask-leankit", "egm", "egm-protocol", "grilling", "grill-with-docs", "domain-modeling",
+  "ask-leankit", "egm-protocol", "grilling", "grill-with-docs", "domain-modeling",
   "codebase-design", "tdd", "code-review", "diagnosing-bugs", "implement", "pr", "handoff", "setup-leankit",
 ]);
 

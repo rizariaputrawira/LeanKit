@@ -10,7 +10,8 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 
 | Your situation | Reach for |
 | --- | --- |
-| A spec, split into tickets with blocking edges, that you want landed in one run | `/implement-spec` |
+| A spec, split into tickets with blocking edges, that you want landed in one worktree-based run | `/implement-spec` |
+| Serial whole-spec delivery without this worktree orchestration | Explicitly request [serial whole-spec delivery](./egm-protocol.md#what-to-ask-for) |
 | One ticket at a time, in your own context window, clearing between tickets | [implement](./implement.md) |
 | A spec that isn't split into tickets yet | [to-tickets](./to-tickets.md) first |
 | A small piece of work with no real graph to it | [implement](./implement.md) directly |
@@ -30,6 +31,12 @@ Each implementer builds at the explicitly agreed public seam using [tdd](./tdd.m
 Local Markdown spec and ticket files are read from the integration checkout, even when they are uncommitted and absent from the ticket worktrees. Each child targets its assigned checkout explicitly; a child starting in the parent directory is not evidence that it is working in the ticket worktree.
 
 Conflicts leave the integration branch untouched and the affected worktree available for recovery. Successfully merged worktrees are removed.
+
+The main session tracks tickets as **pending**, **in flight** (including proof waiting to land), **paused**, or **landed**. Only pending tickets with verified blockers are dispatched. An assignment stays attached through landing; duplicate completed returns are ignored, conflicting evidence stops the run.
+
+Unchanged approved tickets need no design round. A material contradiction pauses the affected ticket before it commits the change. Main retains its worktree, tip, pending changes and evidence, and owns the [proposal gate](./egm-protocol.md#review-is-not-approval). It dispatches, collects and serially lands eligible independent work before asking a blocking decision question. If required review or authorized private scratch outside the checkouts is unavailable, only the affected path is held. If nothing can advance, main reports paused tickets, blocked edges and recovery pointers.
+
+After required review and approval for changed scope or checks, main verifies the retained assignment and resumes it once in the existing worktree. It reconciles with integration, refreshes affected proof and verifies the fast-forward before releasing dependents.
 
 After all tickets land, combined checks run in the integration checkout at the exact landed tip, before separate Standards and Spec reviews even for small diffs. The reviews use the original base and resolved spec. Corrections go through the same worktree, landing and proof gates. Incomplete proof or review preserves the branch and recovery evidence and blocks marking ready or closing tickets.
 

@@ -13,20 +13,20 @@ Run only when the human selects or explicitly requests `ask-leankit`; otherwise 
 | Situation | Next action |
 | --- | --- |
 | Resolved, authorized small work | Recommend doing it directly; no workflow or tracker needed. |
-| One integrated design-to-proof loop | `egm` with goal or exact plan, design, ticket or spec pointer. Say explicitly if delivering the whole spec. For a planning turn in OMP the human starts the skill inside native `/plan`. |
-| Explicit concurrent whole-spec delivery | `implement-spec` only with fresh writable children, separate Git worktree access and delegated checks. A main-only checks contract rules it out. If prerequisites aren't established, name what's missing and recommend serial `egm` or `implement` one eligible ticket at a time. |
+| Integrated planning, build or resume | “Plan this migration” with the goal or exact plan/design/ticket; “Resume `<execution.md>` within the approved scope” for a checkpoint. “Deliver `<spec>` serially” only for explicit whole-spec execution. |
+| Explicit concurrent whole-spec delivery | `implement-spec` only with fresh writable children, separate Git worktrees and delegated checks. Main-only checks rule it out. If unavailable, name the gap and recommend “Deliver `<spec>` serially” or `implement` per eligible ticket. |
 | Unclear design that fits one session | `grill-with-docs` in a workspace (glossary and ADRs), `grill-me` for a stateless interview, or `grilling` for the bare interview. |
-| Unclear project too big for one session | `wayfinder` maps and resolves decision tickets, not deliverables. Bring settled decisions and exact artifact to `egm`. |
-| Standalone idea-to-draft chain | `egm-brainstorm` for a confirmed brief, then `egm-draft` for the design. Human starts each phase; integrated `egm` needs neither. |
-| Finished design | `egm-review` with exact path; default preset unless requested otherwise. Deep or selected-finding recheck: in OMP enter `/plan` first and start the discovered command with `deep`, draft, and any prior report and IDs. `egm-resolve` applies approved finding resolutions; `egm-review-loop` runs a bounded custom loop. |
+| Unclear project too big for one session | `wayfinder` maps decisions, not deliverables. Once settled, ask to plan from the exact artifact. |
+| Concepts or design draft | “Brainstorm a concepts brief for `<idea>`”; “Turn `<brief>` into a design draft.” |
+| Proposal review or resolution | “Review `<draft>`”; staged by default. In OMP `/plan`: “Review `<draft>` deeply”, with exact prior report and finding IDs for targeted recheck. “Review `<draft>` section `<heading>` for up to two rounds” or “Resume `<loop-report>`”; “Help resolve `<report>`, round N.” |
 | New bugs in a diff | Native OMP `/review`, or scoped bug-only diff review in chat if the host has none. Not a draft or Standards review. |
 | Standards/spec conformance or explicit fixed point | `code-review` with the fixed point and spec when available. Not an extra gate to native `/review`. |
-| Standalone small change with checklist | `egm-lite` with optional independent review. |
+| Small-change checklist | “Make a checklist for `<change>`”; request checklist or paired change review explicitly. |
 | Durable tracker output | `to-spec` for an agreed spec; `to-tickets` for a slice graph. `implement` delivers one approved plan, design, spec or eligible ticket. |
 | Raw incoming issues or external PRs | `triage`; skip tickets already made agent-ready by `to-tickets`. |
 | Hard failure, flake or regression | `diagnosing-bugs` for a tight failing signal and proof. After fixing, `retro` in the same session if reflection helps; `improve-codebase-architecture` if the seam was the obstacle. |
-| Codebase upkeep or design shape | `improve-codebase-architecture` surveys deepening opportunities; `codebase-design` designs interfaces/seams. Pass an accepted opportunity to `egm`. |
-| Existing or missing directory contracts | `egm-drift-report` compares contracts and code; `egm-bootstrap` drafts source-backed contracts. |
+| Codebase upkeep or design shape | `improve-codebase-architecture` surveys opportunities; `codebase-design` designs seams. Ask to plan an accepted opportunity with its pointer. |
+| Existing or missing directory contracts | “Preview `EGM.md` contracts under `<subtree>`” or “Report drift between `<contract-or-directory>` and the code.” |
 | Overloaded terms, glossary or ADR decision | `domain-modeling`. |
 | Primary-source question or runnable design doubt | `research` for a cited note; `prototype` for a throwaway UI or logic experiment with evidence. |
 | Test-first, integration tests or PR body | `tdd` for the behavioral test seam; `pr` for drafting the body, not publishing. |
@@ -36,7 +36,7 @@ Run only when the human selects or explicitly requests `ask-leankit`; otherwise 
 | Skills or agent instructions | `writing-for-agents`. |
 | New phase or porting context | At the boundary only, consult [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered choice. `handoff` writes the portable file; native OMP `/handoff` compacts in place. Mid-phase continue or split off a contained task. |
 
-`egm-protocol` is a model dependency for EGM artifacts, review and resolution, not a human decision phase. For integrated `egm`, `grilling`, `domain-modeling`, `research`, `prototype`, `diagnosing-bugs`, `tdd`, `code-review` and `pr` apply only at the operative branches named by the installed entry. Do not preflight unused helpers. A local design or Standards-only review needs no tracker. At a genuine tracker-backed branch, read the configured tracker pointer or `<project>/docs/agents/issue-tracker.md` (and the configured labels pointer or `<project>/docs/agents/triage-labels.md` where required). Do not infer config from a Git remote. Stop before tracker access on missing, unreadable or conflicting configuration; offer human-started `setup-leankit`.
+For the plain-language engineering routes, verify the installed `egm-protocol` entry and applicable sibling passively, then recommend the exact request and available input pointer. Don't invoke it or preflight unused helpers. A local design or Standards-only review needs no tracker. At a tracker-backed branch read the configured tracker pointer or `<project>/docs/agents/issue-tracker.md` (and configured labels pointer or `docs/agents/triage-labels.md` where required), never infer from a remote. Missing, unreadable or conflicting config stops tracker access; offer human-started `setup-leankit`.
 
 ## Verify and stop
 
