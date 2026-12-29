@@ -37,7 +37,7 @@ omp plugin upgrade leankit@rizariaputrawira
 
 In an existing OMP TUI, run `/reload-plugins` to reload the skills.
 
-Run `omp skill list --json` to diagnose discovery. Each `filePath` should point to the leankit cache, not an upstream copy; `hide: true` is expected for user-invoked skills, including `setup-leankit`, `ask-leankit` and `egm`. If a bare name resolves to an overlapping installation, disable or remove that installation, reload, and inspect again.
+Run `omp skill list --json` to diagnose discovery. Each `filePath` should point to the leankit cache, not an upstream copy. Expect `hide: true` for `setup-leankit` and `ask-leankit`, and `hide: false` for model-invoked `egm-protocol`. If a bare name resolves to an overlapping installation, disable or remove the overlap, reload, and inspect again.
 
 **Migrating from skills-kit:** The new `leankit@rizariaputrawira` is a separate install ID, not an upgrade of the old ID. For an existing OMP marketplace configuration, first run `omp plugin marketplace update rizariaputrawira`, then install the new ID in the same scope as the old install. If switching to a local checkout, replace the old marketplace source with the local source instead of adding a second source with the same marketplace name.
 
@@ -47,7 +47,7 @@ Maintainers: run `npm ci` then `npm run check-omp` with OMP on PATH to verify th
 
 ### Set up your project
 
-For integrated design through verification, start `/skill:egm` with your goal or the exact accessible plan, design, ticket or spec. Local work needs no tracker setup. For a small, settled change, you can also ask directly; if unsure which route fits, start `/skill:ask-leankit`, which recommends a route and stops.
+Ask in plain language: “Plan a backwards-incompatible API migration with rollback and verification,” or “Review `design.md` before coding.” The model can select [engineering planning and review](./docs/engineering/egm-protocol.md) in ordinary chat or native `/plan`; entering plan mode alone doesn't start it. Local work needs no tracker. Ask directly for small, settled work, or start `/skill:ask-leankit` for a recommendation only.
 
 When the chosen workflow lacks required project configuration, run `/skill:setup-leankit` from **your project's root**. Setup recommends GitHub Issues unless the project already has a configured tracker. You can explicitly choose GitLab, local Markdown, or another tracker. Existing repo configuration still works after the command rename.
 
@@ -111,21 +111,19 @@ For separately installed entries, check [single-skill dependencies](./README.md#
 
 ### Single-skill dependencies
 
-For a skills-only selection, start with these 14 core skills: `ask-leankit`, `egm`, `egm-protocol`, `grilling`, `grill-with-docs`, `domain-modeling`, `codebase-design`, `tdd`, `code-review`, `diagnosing-bugs`, `implement`, `pr`, `handoff`, and `setup-leankit`. Extended is every other catalog entry. Use the complete-directory selective install route above; it does not install the OMP Goldfish adapter. Use the full plugin for live Goldfish review. In OMP, `hide: true` excludes a skill from model discovery, not human access.
+For a skills-only selection, start with these 13 core skills: `ask-leankit`, `egm-protocol`, `grilling`, `grill-with-docs`, `domain-modeling`, `codebase-design`, `tdd`, `code-review`, `diagnosing-bugs`, `implement`, `pr`, `handoff`, and `setup-leankit`. Extended is every other catalog entry. Install complete directories. Skills-only installation does not include the OMP Goldfish adapter; use the full plugin for live OMP review, keeping skill and adapter versions matched.
 
 Install dependencies in the same harness and scope before the branch that needs them. In the table, Core means required on the indicated route, not preflight for every input. Select complete directories from either bucket or repeat the `--skill=<name>` recipe for each. The installer does not resolve dependencies. `research` and `prototype` are conditional additions, not substitutes; `ask-leankit` maps the full catalog and asks for installation only when the recommended branch needs it.
 
 | Entry | Core | Conditional |
 | --- | --- | --- |
-| `egm` | `egm-protocol` for artifacts, challenge and resolution, and native Plan Review | `grilling` for unsettled decisions; `domain-modeling` for active domain work; `research` for a source question; `prototype` for an authorized runnable experiment; `diagnosing-bugs` for a hard unresolved bug or regression; `tdd` at an agreed runnable seam; `code-review` after scoped and integration checks; `pr` only for a requested PR body |
-| `egm-bootstrap`, `egm-draft`, `egm-drift-report`, `egm-resolve`, `egm-review`, `egm-review-loop` | `egm-protocol` | |
-| `egm-brainstorm` | `egm-protocol` | `grilling` for undecided requirements |
+| `egm-protocol` | | `grilling`, `domain-modeling`, `research`, `prototype` or `diagnosing-bugs` when the plan needs them; `tdd` at an agreed seam, `code-review` after execution checks, `pr` for a requested body |
+| `to-spec`, `to-tickets` | | `egm-protocol` for a material proposal before publication |
 | `grill-me` | `grilling` | |
 | `grill-with-docs` | `grilling`, `domain-modeling` | |
-| `implement` | `code-review` | `tdd` where a test-first seam is used; `egm-protocol` in active OMP plan mode |
-| `implement-spec` | `tdd` in ticket children; `code-review` on integration | `pr` when a draft PR is authorized |
+| `implement` | `code-review` | `tdd` at a test-first seam; `egm-protocol` for native OMP Plan Review or a new material decision |
+| `implement-spec` | `tdd` in ticket children; `code-review` on integration | main loads `egm-protocol` for a new material decision; `pr` when a draft PR is authorized |
 | `improve-codebase-architecture` | `codebase-design` | `grilling`, `domain-modeling` after selecting an opportunity |
-| `egm-lite` | `egm-protocol` | `tdd` for requested test-first execution |
 | `retro` | `writing-for-agents` | |
 | `tdd` | | `codebase-design` when the interface shape is in question |
 | `triage` | | `grilling`, `domain-modeling` when the request needs fleshing out |
@@ -133,15 +131,13 @@ Install dependencies in the same harness and scope before the branch that needs 
 
 Start `setup-leankit` and other human-started next steps through the host's mechanism only when the workflow calls for them. `ask-leankit` passively reads the entry it recommends; it does not require installing the entire kit.
 
-The OMP marketplace package includes the Goldfish adapter. Restart OMP after installing or updating it. In an interactive main session, starting a scoped leankit review authorizes its permitted batches without another Goldfish confirmation. The agent announces the scopes, lenses, and evidence labels before sending only the permitted texts to your active authorized first-party OpenAI or Codex model, using its quota separately. Skills-only installs and sessions that hide the adapter record the lenses as `not run` and coverage as `incomplete`. The OMP installation check verifies packaged files, not live dispatch. Other hosts require exact-batch confirmation and a proven restricted reviewer; see [egm-protocol](./docs/engineering/egm-protocol.md).
+The full OMP plugin includes the Goldfish adapter; restart after installation or update. Interactive main OMP announces selected scopes, lenses, evidence labels and separate authorized first-party OpenAI/Codex quota before dispatch. Other hosts require proven isolation and explicit per-batch consent. Missing or incomplete review blocks a required gate; the installation check alone doesn't exercise live dispatch.
 
-The eight Elephant-Goldfish commands use the original `egm-` names (for example, `/skill:egm-review` in OMP); the shared `egm-protocol` helper is local to leankit. OMP's native `/review` still reviews diffs. If the upstream plugin is also installed, inspect `omp skill list --json` and select the command pointing to the leankit cache rather than assuming the bare name belongs to this package.
+**Breaking change:** The nine named Elephant-Goldfish commands are removed, without aliases. Use the [plain-language requests](./docs/engineering/egm-protocol.md) for the same workflows. Remove stale standalone copies when updating. OMP's native `/review` still reviews diffs.
 
 ## Typical workflow
 
-Start [egm](./docs/engineering/egm.md) with a goal or exact accessible artifact for the default integrated workflow: the Elephant frames one plan, independent Goldfish challenge material decisions, you approve execution, and the executor builds and proves the result, returning to the plan when findings require it. An explicit whole-spec request runs the same loop on eligible slices. Local runs need no tracker. Review consent, execution approval and any tracker or branch writes are separate decisions.
-
-Matt's clarification, research, diagnosis and test-first tools are reached at the relevant phase. The individual Elephant-Goldfish commands, [grill-with-docs](./docs/engineering/grill-with-docs.md), [to-spec](./docs/engineering/to-spec.md), [to-tickets](./docs/engineering/to-tickets.md), [implement](./docs/engineering/implement.md), and concurrent [implement-spec](./docs/engineering/implement-spec.md) remain standalone choices, not a required chain. For shorter routes and the distinction between recommendations and model dependencies, see the [flow and relationship map](./docs/engineering/ask-leankit.md#flows-not-skills).
+Ask for a plan with a goal or exact artifact. The agent drafts one plan and challenges material decisions before asking for approval. Findings don't authorize edits; selected replacements are rechecked on new bytes. Unchanged approved work proceeds with scoped checks and conformance; changed scope, tracker or branch writes need separate authorization. Request serial whole-spec delivery explicitly, or choose [implement-spec](./docs/engineering/implement-spec.md) for concurrent ticket workers and serial landings. See the [flow map](./docs/engineering/ask-leankit.md#flows-not-skills) for shorter routes.
 
 ## Reference
 
@@ -159,7 +155,6 @@ Skills for day-to-day software engineering.
 **User-invoked**
 
 - **[ask-leankit](./skills/engineering/ask-leankit/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
-- **[egm](./skills/engineering/egm/SKILL.md)**: Plan, independently review, and verify a change in one Elephant-Goldfish loop.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
@@ -170,18 +165,10 @@ Skills for day-to-day software engineering.
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.
 - **[retro](./skills/engineering/retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
-- **[egm-brainstorm](./skills/engineering/egm-brainstorm/SKILL.md)**: Challenge an idea with fresh reviewers and record the human's decisions.
-- **[egm-draft](./skills/engineering/egm-draft/SKILL.md)**: Turn an agreed brief or notes into a design draft.
-- **[egm-review](./skills/engineering/egm-review/SKILL.md)**: Review a design through independent Goldfish lenses.
-- **[egm-review-loop](./skills/engineering/egm-review-loop/SKILL.md)**: Iterate scoped reviews with human-controlled resolution.
-- **[egm-resolve](./skills/engineering/egm-resolve/SKILL.md)**: Decide which review findings to address in a document.
-- **[egm-lite](./skills/engineering/egm-lite/SKILL.md)**: Settle a small change in a checklist before implementation.
-- **[egm-bootstrap](./skills/engineering/egm-bootstrap/SKILL.md)**: Document subtree contracts without replacing human READMEs.
-- **[egm-drift-report](./skills/engineering/egm-drift-report/SKILL.md)**: Compare documented contracts with working-tree code.
 
 **Model-invoked**
 
-- **[egm-protocol](./skills/engineering/egm-protocol/SKILL.md)**: Shared artifacts, reviewer briefs, and finding resolution for active Elephant-Goldfish workflows.
+- **[egm-protocol](./skills/engineering/egm-protocol/SKILL.md)**: Plan work, independently challenge proposals, resolve findings and check code contracts.
 
 - **[prototype](./skills/engineering/prototype/SKILL.md)**: Build a throwaway prototype to answer a design question, either a single shareable HTML file for state/logic questions, or several radically different UI variations toggleable from one route.
 - **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)**: Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test.

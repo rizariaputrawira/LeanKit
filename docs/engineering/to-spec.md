@@ -25,13 +25,15 @@ Reach for it when the build is too big for one agent session and must be split a
 
 The spec exists because context windows end. You settled many things while grilling: the shape of the solution, the choices you argued through, and what you deliberately refused. All of that is in one conversation that you are about to clear. The spec keeps it.
 
-So the spec does not validate or decide anything. It records what you decided, in your project's own vocabulary, so a fresh session can pick up the work without you explaining it again. If the spec states something you never said, that is a defect.
+The spec records what you decided, in your project's own vocabulary, so a fresh session can pick up the work without you explaining it again. If the spec states something you never said, that is a defect.
 
 ## Seams before prose
 
 Before it writes anything, `to-spec` sketches the **seams** where the feature will be tested, and checks them with you. It prefers existing seams to new ones, and picks the highest seam it can. The ideal number of seams for a change is one.
 
 Other skills use those agreed seams later. [tdd](./tdd.md) works only at seams you agreed in advance. [code-review](./code-review.md) reviews the diff against the spec, so a seam nobody agreed to shows up as a review finding. Both connections go through this document. That is why you should take the seam conversation seriously here, and not leave it for implementation.
+
+After the seams are settled, the agent assesses the exact draft at the [proposal gate](./egm-protocol.md#the-goldfish-boundary). A design-only spec gets a design challenge with a reason for omitting readiness. A high-risk spec with concrete rollout, rollback, ordering or verification gets a separate readiness check even if those details are in prose. Incomplete required coverage blocks publication. Changed decisions come back to you; approval to publish the exact issue is separate and does not start implementation.
 
 ## Common questions
 

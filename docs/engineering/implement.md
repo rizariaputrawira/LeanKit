@@ -2,7 +2,7 @@
 
 `implement` builds an approved design, plan, ticket, or spec. It drives [tdd](./tdd.md) at agreed seams, runs scoped checks and [code-review](./code-review.md), and leaves changes uncommitted by default.
 
-It carries the approved scope into implementation rather than reopening the design. The review uses the starting commit and pre-edit evidence to distinguish the task from existing work.
+It carries the approved scope into implementation rather than reopening the design. Unchanged approved work needs no new design review. The post-build review still uses the starting commit and pre-edit evidence to distinguish the task from existing work.
 
 ## When to reach for it
 
@@ -27,6 +27,8 @@ For a referenced ticket, open or unknown blockers stop the run before edits; the
 - In active OMP plan mode, the settled request goes through native Plan Review; successful return and approval are required before production edits.
 - In another host's restricted mode, use its verified native transition and wait for write permission. If none is exposed, the agent gives you the exact accessible artifact pointer and asks you to return through the host's permitted execution route, stopping before production edits.
 - In writable mode, the approved scope can proceed under the existing task consent.
+
+In-scope debugging and test fixes continue without another design round. If a material contradiction or new decision would change the scope, acceptance criteria or agreed checks, the agent pauses the affected work before departing from the approved plan. It uses the [proposal gate](./egm-protocol.md#review-is-not-approval) for the new decision and obtains approval for the change before resuming. A handoff cannot turn incomplete mandatory review into approval.
 
 ## What one run does
 

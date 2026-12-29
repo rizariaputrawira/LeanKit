@@ -33,7 +33,7 @@ omp plugin upgrade leankit@rizariaputrawira
 
 In an existing OMP TUI, run `/reload-plugins` to reload the skills.
 
-Run `omp skill list --json` to diagnose discovery. Each `filePath` should point to the leankit cache, not an upstream copy; `hide: true` is expected for user-invoked skills, including `setup-leankit`, `ask-leankit` and `egm`. If a bare name resolves to an overlapping installation, disable or remove that installation, reload, and inspect again.
+Run `omp skill list --json` to diagnose discovery. Each `filePath` should point to the leankit cache, not an upstream copy. Expect `hide: true` for `setup-leankit` and `ask-leankit`, and `hide: false` for model-invoked `egm-protocol`. If a bare name resolves to an overlapping installation, disable or remove the overlap, reload, and inspect again.
 
 </canonical-block>
 
@@ -101,3 +101,5 @@ npx skills@latest update <name>
 For separately installed entries, check [single-skill dependencies](../README.md#single-skill-dependencies).
 
 `skills@latest` is the pinned spelling everywhere.
+
+For engineering planning and review, use plain-language requests such as “Review `design.md`” or “Plan the API migration”. The nine named Elephant-Goldfish commands are retired. Use the [13-skill core and conditional dependencies](../README.md#single-skill-dependencies) for selective installation. Skills-only installation has no OMP review adapter; use the full plugin with matching skill and adapter versions for live OMP review.

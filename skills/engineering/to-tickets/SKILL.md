@@ -28,7 +28,7 @@ One narrow, demoable path across layers, sized to a fresh context. Prefactor fir
 
 ### 4. Quiz the user
 
-Number each proposal with title, blockers and end-to-end behavior. Ask about size, gating edges and merges/splits; require approval of tickets, links, labels and destination before writing.
+Number proposals with title, blockers and end-to-end behavior. Ask about size, gating edges and merges/splits. Assess exact settled slices and edges before final approval; repeat for material revisions. For required challenge load verified installed `egm-protocol` via host loader (`skill://egm-protocol` in OMP; aliases from `omp skill list --json`) or exposed installed entry, else the human's exact installed `SKILL.md` path. Verify leankit provenance, name, model invocation and host exclusions; resolve assets beside it. Missing/inaccessible/ambiguous: name it, request install/locator and stop the dependent step. Apply its `ARTIFACTS.md` review gate. Return here, not to implementation. Get separate approval of exact tickets, edges, labels and destination before writes.
 
 ### 5. Publish the tickets to the configured tracker
 

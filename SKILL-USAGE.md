@@ -7,7 +7,7 @@ What should I ask for, and what will I get? These hypothetical examples use an i
 ## Start here
 
 - Small, settled and authorized work: ask directly.
-- Integrated design through verification: start [egm](./docs/engineering/egm.md) with your goal or exact accessible artifact. Local work needs no tracker.
+- Integrated design through verification: ask for a plan with your goal or exact artifact. Local work needs no tracker.
 - Unsure which skill fits: start [ask-leankit](./docs/engineering/ask-leankit.md). It recommends and stops.
 - For standalone clarification, start [grill-with-docs](./docs/engineering/grill-with-docs.md) in a repo, or [grill-me](./docs/productivity/grill-me.md) without one.
 - A known workflow needs tracker configuration and it is missing: start [setup-leankit](./docs/engineering/setup-leankit.md) in the consuming repo.
@@ -16,7 +16,7 @@ This is not a required chain. In OMP, start the router with `/skill:ask-leankit`
 
 In the tables, **User** means only you explicitly start the named skill; a recommendation is not a start. **User / Model** means you can request it or the agent can load it when relevant and available. Host metadata can hide a skill from discovery without uninstalling it. Skills do not supply missing tools or grant new permissions. See the [invocation rules](./README.md#reference).
 
-The example fragment follows your selection of the skill or an explicit request naming it. `egm-protocol` is a shared reference for active workflows, not a standalone review or another phase to start.
+For User routes, select the named skill first. The model can select [egm-protocol](./docs/engineering/egm-protocol.md) from plain language; the nine former commands are removed. See the [13 core skills and conditional dependencies](./README.md#single-skill-dependencies). Live OMP Goldfish needs the full plugin with matched skill/adapter versions, not skills-only installation.
 
 ## Choose and clarify
 
@@ -36,7 +36,7 @@ The example fragment follows your selection of the skill or an explicit request 
 
 | Skill | Start | Example request | What you get |
 | --- | --- | --- | --- |
-| [egm](./docs/engineering/egm.md) | User | Carry the unsettled queue filter rule from design through verification. | One evolving plan, independent challenge where needed, approval and scoped implementation with proof. |
+| [egm-protocol](./docs/engineering/egm-protocol.md) | User / Model | Plan the queue API migration with rollback and verification. | One plan, material proposal challenge before approval, then scoped implementation with proof if authorized. |
 | [wayfinder](./docs/engineering/wayfinder.md) | User | Map unresolved decisions for a multi-team queue rollout. | A tracker map of decisions to resolve, not implementation tickets or code. |
 | [triage](./docs/engineering/triage.md) | User | Assess the incoming duplicate-notification issue and recommend a state before changing it. | Evidence and a triage recommendation; not for tickets already written by `to-tickets`. |
 | [to-spec](./docs/engineering/to-spec.md) | User | Turn our agreed escalation rules into a spec on the configured tracker. | A spec that records settled decisions, not another interview or a ready-to-implement ticket. |
@@ -57,15 +57,10 @@ The example fragment follows your selection of the skill or an explicit request 
 
 | Skill | Start | Example request | What you get |
 | --- | --- | --- | --- |
-| [egm-brainstorm](./docs/engineering/egm-brainstorm.md) | User | Challenge the proposed queue priority rules. | A concepts brief with human decisions and scoped reviewer findings when available. |
-| [egm-draft](./docs/engineering/egm-draft.md) | User | Turn the confirmed priority brief into a design draft. | A draft suitable for review, not implementation approval. |
-| [egm-review](./docs/engineering/egm-review.md) | User | Review the named priority design file before coding. | An independent scoped report when authorized and available; no edits to the draft. |
-| [egm-review-loop](./docs/engineering/egm-review-loop.md) | User | Repeat a focused review of the named escalation section. | Bounded rounds with human control, not an unattended loop. |
-| [egm-resolve](./docs/engineering/egm-resolve.md) | User | Help me decide which findings in this report to apply. | Selections and only explicitly approved draft edits. |
-| [egm-lite](./docs/engineering/egm-lite.md) | User | Make a checklist for the small filter change. | Scope and acceptance checklist, optional independent review, and a separate execution decision. |
-| [egm-bootstrap](./docs/engineering/egm-bootstrap.md) | User | Preview contract files for the queue subtree. | A preview, then source-backed contracts on approval without replacing human READMEs by default. |
-| [egm-drift-report](./docs/engineering/egm-drift-report.md) | User | Compare the queue contracts with current code. | A discrepancy and coverage report, without changing code or checked-in contracts. |
-| [egm-protocol](./docs/engineering/egm-protocol.md) | User / Model | No standalone request; loaded by an active Elephant-Goldfish workflow. | Shared artifact, host-specific dispatch, and reviewer coverage rules. |
+| [egm-protocol](./docs/engineering/egm-protocol.md) | User / Model | Review `design.md` deeply; report only. | Isolated review of one frozen revision, no edits. In OMP use native `/plan` for deep. |
+| Same | User / Model | Review the escalation section for up to two rounds, then help resolve findings in the exact report. | Bounded rounds; only explicitly approved edits trigger rechecks. No approval to execute. |
+| Same | User / Model | Make a checklist for the small filter change. | Scope and proof, optional review, separate `proceed` decision. |
+| Same | User / Model | Preview `EGM.md` contracts for the queue subtree. | Exact destinations before consent; a separate drift request compares contracts with code without editing either. |
 
 ## Improve the codebase and agent setup
 

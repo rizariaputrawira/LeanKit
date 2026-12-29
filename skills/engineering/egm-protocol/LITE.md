@@ -1,23 +1,15 @@
----
-name: egm-lite
-description: Deliver one small change with explicit gates.
-disable-model-invocation: true
----
-
 > Modified for leankit from the Elephant-Goldfish Model. See [SOURCES.md](./SOURCES.md) and [LICENSE.egm](./LICENSE.egm).
 
 # Small-change checklist
 
-Human start only: otherwise recommend `egm-lite` and stop.
 
-Load `egm-protocol` via host loader/installed path (OMP: `skill://egm-protocol`, collision alias from `omp skill list --json`); use human-supplied exact installed `SKILL.md` only if neither is exposed. Verify leankit origin, name, model-invoked metadata and host exclusions; resolve assets beside the file. If missing/inaccessible/ambiguous, name it and request installation or locator; stop the dependent step. Follow its artifact, review and resolution rules; use the same loader contract for `tdd`.
 
 ## Critique and checklist
 
-Ask for the change if missing; inspect targets/callers/tests/contracts, challenge assumptions, scope, risks and alternatives. Ask only scope-settling questions. Too large for one checklist → explain and offer a human-started design workflow. No production edits.
+Ask if change is missing; inspect targets/callers/tests/contracts and settle scope, assumptions, risk and alternatives. Too large → recommend a design request. No production edits.
 
 Select proof read-only for targets and affected callers from relevant project instructions, tasks or manifests, toolchain pins or lockfiles, and CI working directories. Distinguish package-local commands from root commands with selectors; don't infer the package manager from one filename or default to npm. Reuse covering supplied checks and keep required checks. Resolve differences from repository evidence; ask one concrete question if a required check remains ambiguous. No installs, external service starts or configuration changes to discover checks.
-Write `lite-checklist.md` under artifact rules: settled scope, acceptance criteria, scoped proof, assumptions/unknowns, exact creates/edits/deletions. For each check include checkout-relative directory, exact command with selectors, relevant prerequisites (no secret values) and expected evidence. If no automated check exists, give the reason and, where feasible, a repeatable alternative inspection and expected observation; it can't replace a mandatory automated check. Surface unresolved decisions. Record/present exact path and full SHA-256 with `review checklist`, `revise`, `proceed`; use native `ask` or chat. Explicit reply or non-timed-out submission counts; cancellation/timeout stays here.
+Write `lite-checklist.md`: scope, acceptance, proof, assumptions/unknowns and exact creates/edits/deletions. Record each check's checkout-relative directory, exact invocation/selectors, prerequisites (no secrets) and expected evidence. If automation is absent, explain and give repeatable inspection with expected observation where feasible; never substitute for mandatory automation. Surface unresolved decisions. Apply [the review gate](./ARTIFACTS.md#review-gate) before offering `proceed`. Present exact path and full SHA-256 with `review checklist`, `revise`, `proceed`; explicit choice via native `ask` or chat, cancel/timeout stays here.
 
 ## Optional checklist review
 
@@ -29,7 +21,7 @@ Require explicit `proceed` and settled scope. Before native submission match exa
 
 Once writable, freeze before edits; repeat digest gate on candidate and copy before baselines. Record starting Git revision if available; store exact initial bytes or absence for every target (staged/unstaged/untracked; distinguish empty/absent) in allowed run storage without staging. Stop if coverage incomplete.
 
-Execute only approved targets/scoped checks; for requested test-first work load `tdd` as above (OMP: `skill://tdd`). A needed change to a check stops execution pending a revised checklist and renewed decision; don't run an unapproved command instead. Preserve unrelated work including staged/untracked.
+Execute only approved targets/scoped checks; for requested test-first work load `tdd` under the entry's external dependency contract. A needed change to a check stops execution pending a revised checklist and renewed decision. Preserve unrelated work including staged/untracked.
 Report actual directory, command, result and evidence of selected coverage, or expected and actual inspection results. A nonzero final result fails; wrong target, zero matching tests, skipped required cases and unavailable prerequisites remain unverified even on exit zero. Silent static checks can pass with scope established by invocation; intentional TDD red is not final proof. Name the exact blocker and next action for gaps; don't claim verified completion without proof. No commit, push or ticket closure. Offer `review changes` and stop.
 
 ## Optional change review

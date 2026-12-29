@@ -1,3 +1,5 @@
+> **Archived.** Removed in unreleased. Ask for a design draft through [engineering planning and review](./egm-protocol.md#what-to-ask-for). The original workflow guide follows for reference.
+
 ## What it does
 
 `egm-draft` turns a brief, notes, or sufficient current discussion into a design draft. It reconciles the design with decisions already made instead of silently picking a previous brief from disk.

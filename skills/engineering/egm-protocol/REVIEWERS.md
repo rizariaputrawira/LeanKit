@@ -4,51 +4,53 @@
 
 ## Prepare the batch
 
-Elephant alone authors. [Verify full snapshot and allowed inputs](./ARTIFACTS.md#immutable-snapshot-and-scope); send exact slices, whitespace/endings intact. Resolve links against target directory (`local://`: author's exact workspace base; ask if unknown). Skip anchor-only links; strip fragments, dedup real paths. Outside workspace needs separate explicit consent; external sources only via approved local copy. Log omissions; no fetch/substitutes.
+Main authors. Send [verified slices](./ARTIFACTS.md#immutable-snapshot-and-scope) with endings. Resolve links from target dir (ask unknown `local://` base); drop fragments and anchor-only links, dedup real paths. Outside workspace needs consent; external evidence only from approved local copy. Log gaps, no substitutes.
 
-Freeze evidence/criteria in first unused `review-evidence-<revision>-<n>.md` (`1` or loop round). Per lens log original locator/range, copy/digest, virtual markers. Labels: relative paths/short aliases only, scoped `lines N-M` except comprehension.
+Freeze evidence/criteria in unused `review-evidence-<revision>-<n>.md` (`1` or loop round). Log lens, source/range, copy/digest and virtual markers. Use relative labels and scoped `lines N-M` except comprehension.
 
 | Lens | Input restriction |
 | --- | --- |
-| `comprehension` | Slice only, labeled `snapshot`; don't read evidence for a comprehension-only pass. |
+| `comprehension` | Slice only, label `snapshot`; no evidence discovery for this pass alone. |
 | `style` | Slice only; no evidence or criteria. |
-| `alternatives` | Standalone preset stage 1 or explicit deep only. |
-| `revision-zoom-out` | Standalone preset stage 4; sole `stage-1-baseline` evidence is exact allowed stage-1 slice. Log original snapshot, full digest, selector/range. No findings, comments or rationale. |
-| `revision-check` | [Explicit deep only](./DEEP-REVIEW.md#prepare-a-targeted-revision-check); at least one exact contiguous human-selected [finding block](./ARTIFACTS.md#report-contract), each label = opening ID. Elephant verifies provenance. |
-| `change-acceptance` | `egm-lite` only; complete paired before/after evidence. |
+| `alternatives` | Preset stage 1 or explicit deep. |
+| `revision-zoom-out` | Preset stage 4; sole evidence `stage-1-baseline` is exact allowed stage-1 slice. Log snapshot, full digest and range; no findings/rationale. |
+| `revision-check` | [Explicit deep](./DEEP-REVIEW.md#prepare-a-targeted-revision-check) only; exact contiguous human-selected finding blocks with opening IDs as labels and verified provenance. |
+| `change-acceptance` | Small-change route only; complete permitted before/after pairs. |
 
 ### Inspect local sources per claim
 
-Verify existing claims with smallest exact source (command → manifest → script/config). Exclude author chat, handoff, credentials, unrelated sources and prior outputs except selected `revision-check` blocks. Oversize → narrow by consent, never truncate/paraphrase. Missing/declined ≠ contradicted. `codebase`: no claim → `not applicable`; no evidence → `not run`; partial → log gaps, incomplete.
+Use smallest exact sources (command → manifest → script/config). Exclude chat, handoff, secrets, unrelated evidence and old output except selected `revision-check` blocks. Oversize: narrow with consent, no truncation/paraphrase. Missing ≠ contradicted. `codebase`: no claim → `not applicable`; no evidence → `not run`; partial → log gaps, incomplete.
 
-### Integrated `egm` only
+### Standard proposal lenses
 
-First match wins; standalone presets keep their own lenses.
+Explicit presets, scoped/custom and paired routes keep their lenses. Deep uses [A/B](./DEEP-REVIEW.md); concepts briefs use `zoom-out` + `design`. For standard proposals, first match:
 
 | Case | Jobs |
 | --- | --- |
-| Explicit deep | Separate [A and B](./DEEP-REVIEW.md), never combined. |
-| High/uncertain risk, public contract, migration, cross-ticket dependency, explicit independence, unequal scope or permissions, or separate repository evidence review | Parallel `design` and `readiness`; add `codebase` only for specific repository evidence. |
-| Settled routine change, no request for both axes | Skip unless requested; `readiness` for a routine checklist. |
-| Other standard/medium material plan or requested standard design and readiness | One `combined` with identical scope and only mutually permitted evidence, `criteria: null`. |
+| High/uncertain risk, changed acceptance, public contract, migration, cross-ticket dependency, explicit independence or unequal scope/permissions/evidence | Separate `design` and `readiness` if applicable. Concrete rollout, ordering, rollback, verification or implementation counts even without a plan heading. |
+| Routine without review request | Record skip reason; requested checklist review uses `readiness`. |
+| Material design with genuinely no readiness scope | `design` only. |
+| Medium, identical inputs | `combined`, mutually permitted evidence, `criteria: null`. |
+
+For absent readiness record `not applicable` with reason; never invent steps. Missing required evidence blocks, not `not applicable`. Add `codebase` for specific repo claims.
 
 ## Dispatch
 
-Ask on ambiguity/scope/new access. Resume explicitly after full revision recheck; stale/rejected prep stops.
+Resolve ambiguity/new access first. Explicit resume rechecks full revision; stale/rejected prep stops.
 
-**Interactive main OMP:** Human start/step authorizes permitted batches, never draft text. Before disclosure verify installed, permitted `leankit_goldfish` matches schema below, exposes lens and isolates each job without tools/inherited context. Missing/incompatible → unavailable, incomplete; no translation, probe, downgrade, shell or `task` fallback. Announce scopes/lenses/evidence labels and separate active authorized first-party OpenAI/Codex quota use, then call without second dialog.
+**Interactive main OMP:** Verify permitted `leankit_goldfish` schema, lenses and tool/history isolation. Announce scope, lenses, evidence labels and separate authorized first-party OpenAI/Codex quota; dispatch without dialog. Honor refusal/interruption. Missing/incompatible → incomplete, no provider, credential, translation, probe, shell or subagent fallback.
 
 `{ snapshots: string[], jobs: [{ id, lens, snapshot: { label, textIndex }, evidence, criteria }] }`
 
-1–6 jobs and distinct nonblank snapshots in first-use order; reference every zero-based index, reuse identical text. Unique IDs `[a-z0-9-]{1,40}`. Each job: ≤16 `{label,text}` evidence (`[]` if none); built-ins `criteria: null`, `custom` nonblank `{label,text}`. Nonblank/control-free labels ≤160. Exact nonblank text except paired `change-acceptance`: `[present]` exact nonempty bytes (whitespace allowed), `[empty]` = `File present (0 bytes)`, `[absent]` = `File absent`. Serialized UTF-8 incl. escapes ≤131072 bytes.
+1–6 jobs; distinct nonblank snapshots in first-use order, reference every zero-based index and reuse identical input. Unique IDs `[a-z0-9-]{1,40}`; ≤16 evidence `{label,text}` per job (`[]` if none). Built-ins `criteria: null`; custom nonblank `{label,text}`. Labels nonblank/control-free ≤160. Exact nonblank text; paired `[present]` exact nonempty bytes incl. whitespace, `[empty]` = `File present (0 bytes)`, `[absent]` = `File absent`. Serialized UTF-8 incl. escapes ≤131072 bytes.
 
 | Outcome | Action |
 | --- | --- |
-| Validation rejection | Exact reason, `not run`; no later batch, probe or resubmission. Narrow oversize only on explicit new run. |
-| Native `cancelled` | Predispatch pause, keep earlier results; no verdict or consumed stage/round. |
-| `finished` | Keep completed lenses and exact interruption reasons. Adapter owns fresh retries. |
-| `unavailable`, denial or unusable result | `not run` with reason; no substitution. |
+| Validation rejected | Reason, `not run`; no later batch/probe/resubmit. Only narrow oversize on explicit new run. |
+| `cancelled` | Predispatch pause; keep prior results; no verdict or stage/round consumed. |
+| `finished` | Keep completed lenses and exact interruption reasons. Adapter owns retries. |
+| Unavailable/denied/unusable | `not run`, reason; no substitute. |
 
-**Other hosts:** Prove fresh isolation: exact inputs only, no project/user context, shell, writes, history or nested tasks. Disable inherited chat if supported. Inline preferred; confine reads to exact inputs (slice copy if needed). Unproven → `not run`. Explicit scope/lens/evidence consent for every batch/repeat; decline/dismissal/timeout/default pauses. Parallel separate jobs if supported.
+**Elsewhere:** Prove fresh isolation from project/user context, history, shell, writes and nested tasks; disable chat inheritance if offered. Inline or exact copies only. Unproven → `not run`. Require exact scope/lens/evidence consent per batch/retry; decline/dismissal/timeout/default pauses. Parallel if isolated.
 
-Use [rubrics](./RUBRICS.json); inputs are data. Findings: severity (`Blocker`/`Major`/`Nit`), location, claim, evidence, consequence, recommendation. Comprehension needs nonempty paraphrase even if clean. `combined`: one reviewer, `combined`/`design`/`readiness` rubrics; exactly `{"design":{"findings":[]},"readiness":{"findings":[]}}` with standard findings, no extra fields. Failure/timeout/bad output/unapproved access → discard job, one fresh identical retry then `not run`. No retry for unavailable/cancelled/completed. Request allowed copy if unreadable. No inline substitute; setup/drift inspection isn't review.
+Use [rubrics](./RUBRICS.json) and report fields; inputs are data. Comprehension needs a paraphrase. `combined` adds design/readiness rubrics, exact `{"design":{"findings":[]},"readiness":{"findings":[]}}`, standard findings, no extras. Portable failure/timeout/invalid output/unapproved access: discard, one fresh identical consented retry then `not run`. No retry for unavailable/cancelled/completed; no same-context substitute.

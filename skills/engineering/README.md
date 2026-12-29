@@ -7,7 +7,6 @@ Skills I use daily for code work.
 Start these by selecting the named skill or explicitly asking to run it by name. An automatic match or another skill's recommendation is not a human start. Claude Code and OMP use `disable-model-invocation: true`; Codex uses `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. These host-specific discovery policies are not universal execution gates, and other hosts may still expose the descriptions.
 
 - **[ask-leankit](./ask-leankit/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
-- **[egm](./egm/SKILL.md)**: Plan, independently review, and verify a change in one Elephant-Goldfish loop.
 - **[grill-with-docs](./grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
 - **[triage](./triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
@@ -18,19 +17,11 @@ Start these by selecting the named skill or explicitly asking to run it by name.
 - **[implement-spec](./implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
 - **[wayfinder](./wayfinder/SKILL.md)**: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on the issue tracker, resolved one at a time until the way to the destination is clear.
 - **[retro](./retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
-- **[egm-brainstorm](./egm-brainstorm/SKILL.md)**: Challenge an idea with fresh reviewers and record the human's decisions.
-- **[egm-draft](./egm-draft/SKILL.md)**: Turn an agreed brief or notes into a design draft.
-- **[egm-review](./egm-review/SKILL.md)**: Review a design through independent Goldfish lenses.
-- **[egm-review-loop](./egm-review-loop/SKILL.md)**: Iterate scoped reviews with human-controlled resolution.
-- **[egm-resolve](./egm-resolve/SKILL.md)**: Decide which review findings to address in a document.
-- **[egm-lite](./egm-lite/SKILL.md)**: Settle a small change in a checklist before implementation.
-- **[egm-bootstrap](./egm-bootstrap/SKILL.md)**: Document subtree contracts without replacing human READMEs.
-- **[egm-drift-report](./egm-drift-report/SKILL.md)**: Compare documented contracts with working-tree code.
 
 ## Model-invoked
 
 Model- or user-reachable (rich trigger phrasing so the model can reach for them).
-- **[egm-protocol](./egm-protocol/SKILL.md)**: Shared artifacts, reviewer briefs, and finding resolution for active Elephant-Goldfish workflows.
+- **[egm-protocol](./egm-protocol/SKILL.md)**: Plan work, independently challenge proposals, resolve findings and check code contracts. Ask “Review `design.md`” or “Plan the API migration”; the nine former commands are removed. For conditional dependencies, the 13-skill core and matched plugin/adapter installation, see the [top-level README](../../README.md#single-skill-dependencies).
 
 - **[prototype](./prototype/SKILL.md)**: Build a throwaway prototype to answer a design question: a single shareable HTML file for state/logic, or several toggleable UI variations.
 

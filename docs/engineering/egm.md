@@ -1,3 +1,5 @@
+> **Archived.** Removed in unreleased. Ask for integrated planning, an exact execution resume or serial whole-spec delivery through [engineering planning and review](./egm-protocol.md#what-to-ask-for). The original workflow guide follows for reference.
+
 ## What it does
 
 `egm` carries a change from framing through independent challenge, human approval, implementation, and proof. The Elephant maintains one evolving plan; a Goldfish reviews only the approved snapshot, not the Elephant's conversation.

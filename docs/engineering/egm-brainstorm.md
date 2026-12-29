@@ -1,3 +1,5 @@
+> **Archived.** Removed in unreleased. Ask for a concepts brief through [engineering planning and review](./egm-protocol.md#what-to-ask-for). The original workflow guide follows for reference.
+
 ## What it does
 
 `egm-brainstorm` turns an idea into a concepts brief that records the problem, constraints, alternatives, decisions, open questions, and evidence. Fresh Goldfish reviewers challenge the written hypothesis only after you explicitly permit review; their suggestions do not become decisions without you.

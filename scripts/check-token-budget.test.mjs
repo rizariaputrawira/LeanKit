@@ -9,6 +9,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
 const research = "skills/engineering/research";
+const protocol = "skills/engineering/egm-protocol";
 
 // Stage the actual parser dependencies once so repeated CLI invocations do not
 // resolve modules across a checkout mount (notably NTFS under WSL).
@@ -113,13 +114,44 @@ test("baseline rejects missing and incompatible history, and detects paired clas
   fail(["--baseline", "missing.json"], /missing\.json: .*ENOENT/);
   writeFileSync(join(cwd, "malformed.json"), "{");
   fail(["--baseline", "malformed.json"], /malformed\.json: /);
-  writeFileSync(join(cwd, "before.json"), JSON.stringify({ ...original, comparison: [] }));
+  const oldComparison = original.comparison.map((file) => {
+    if (file === `${protocol}/PLANNING.md`) return "skills/engineering/egm/SKILL.md";
+    return file.replace(`${protocol}/EXECUTION.md`, "skills/engineering/egm/EXECUTION.md")
+      .replace(`${protocol}/WHOLE-SPEC.md`, "skills/engineering/egm/WHOLE-SPEC.md");
+  }).sort();
+  writeFileSync(join(cwd, "before.json"), JSON.stringify({ ...original, comparison: oldComparison }));
+  fail(["--baseline", "before.json"], /before\.json: incompatible/);
+  const oldCore = original.coreSkills.slice();
+  oldCore.splice(1, 0, "egm");
+  writeFileSync(join(cwd, "before.json"), JSON.stringify({ ...original, coreSkills: oldCore }));
   fail(["--baseline", "before.json"], /before\.json: incompatible/);
   writeFileSync(join(cwd, "before.json"), JSON.stringify(original));
   rewrite(`${research}/SKILL.md`, (text) => text.replace(/(^description:.*$)/m, "$1\ndisable-model-invocation: true"));
   appendFileSync(join(cwd, research, "agents/openai.yaml"), "\npolicy:\n  allow_implicit_invocation: false\n");
   appendFileSync(join(cwd, research, "SOURCES.md"), "\n<!-- protected bytes changed -->\n");
   fail(["--check", "--baseline", "before.json"], /research: skill or invocation identity changed[\s\S]*research\/SOURCES\.md: protected path or SHA-256 changed/);
+});
+
+test("specialized protocol assets count toward both remainder and total, not the integrated route", (t) => {
+  const { cwd, collect } = fixture(t);
+  const before = collect("--check");
+  const extra = "\n\nBudget fixture: café.\n";
+  appendFileSync(join(cwd, protocol, "LITE.md"), extra);
+  const after = collect();
+  const growth = Buffer.byteLength(extra);
+  assert.equal(after.totals.remainderBytes - before.totals.remainderBytes, growth);
+  assert.equal(after.totals.bytes - before.totals.bytes, growth);
+  assert.equal(after.totals.egmEntryBytes, before.totals.egmEntryBytes);
+  assert.equal(after.totals.integratedBytes, before.totals.integratedBytes);
+  assert.equal(after.totals.protocolSharedBytes, before.totals.protocolSharedBytes);
+});
+
+test("integrated planning enforces its own entry cap after the move", (t) => {
+  const { cwd, collect, fail } = fixture(t);
+  const before = collect("--check");
+  const padding = 9501 - before.totals.egmEntryBytes;
+  appendFileSync(join(cwd, protocol, "PLANNING.md"), "\n".repeat(padding));
+  fail(["--check"], /egm-protocol\/PLANNING\.md bytes: 9501 exceeds 9500/);
 });
 
 test("the pre-companion route can be measured but cannot pass enforcement", (t) => {

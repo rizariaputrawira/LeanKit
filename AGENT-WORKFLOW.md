@@ -19,8 +19,8 @@ Arrows show possible next steps, not automatic starts, required phases or approv
 | --- | --- | --- |
 | You don't know which route fits | Start [ask-leankit](./docs/engineering/ask-leankit.md) **(User)**. Skip it when you know the next step. | The router recommends a route and stops without starting it. |
 | Clear local fix | Ask directly and verify the changed behavior. No workflow or tracker setup is required. | A local change and relevant verification. |
-| Integrated design through proof | Start [egm](./docs/engineering/egm.md) **(User)** with your goal or exact accessible artifact. Request a whole spec explicitly to deliver it one eligible slice at a time. | One evolving plan, independent challenge where needed, your approval, scoped execution and conformance proof. Local work needs no tracker setup. |
-| Settled work needs approval | Use [egm](./docs/engineering/egm.md) for the integrated loop, or native planning and an explicit execution request for settled work. As a standalone alternative, start [implement](./docs/engineering/implement.md) **(User)** for an approved local design, plan, spec or eligible ticket. | No production edits during planning. In active OMP plan mode, native Plan Review must return successfully with approval; a chat reply is not enough. Local work stays uncommitted by default and needs no tracker setup. |
+| Integrated design through proof | Ask “Plan the API migration with rollback and verification” or supply an exact artifact. [Engineering planning and review](./docs/engineering/egm-protocol.md) is model-invoked. | One plan, challenge when material, your approval, scoped execution and conformance proof. No tracker needed for local work. |
+| Settled work needs approval | Request native planning or start [implement](./docs/engineering/implement.md) **(User)** for an already-approved plan, spec or eligible ticket. | No production edits during planning. OMP `/plan` needs successful native Plan Review approval, not chat assent. No repetitive design review of unchanged approved work. |
 | Requirement is undecided | See [settle an idea](#settle-an-idea). | Questions and human decisions before a settled plan. |
 | A decision or build must outlive the session | See [work that spans sessions](#work-that-spans-sessions). | Durable references and a route matched to the work. |
 
@@ -39,19 +39,19 @@ For a clear local fix, you can ask:
 | You need a fact from a primary source | [research](./docs/engineering/research.md) **(User / Model)** leaves a cited note you can bring to clarification or design. |
 | Only another person knows the answer | [to-questionnaire](./docs/productivity/to-questionnaire.md) **(User)** drafts a questionnaire for you to send. Bring the answers to `grill-with-docs`, or to `to-spec` once the decisions are settled. |
 | Conversation cannot answer the design question | [prototype](./docs/engineering/prototype.md) **(User / Model)** brings runnable evidence and a verdict back to the decision, not production code. Use portable `handoff` only if that context must travel. |
-| The decision is settled | Bring it to [egm](./docs/engineering/egm.md) for integrated delivery, or use a standalone [local](#start-with-the-smallest-route) or [durable](#work-that-spans-sessions) route. |
+| The decision is settled | Ask for an engineering plan from its exact artifact, or choose a [local](#start-with-the-smallest-route) or [durable](#work-that-spans-sessions) route. |
 
 ## Start from incoming work
 
 | What arrived? | Route |
 | --- | --- |
-| A raw bug report or request | [triage](./docs/engineering/triage.md) **(User)** needs tracker and triage-label configuration. It recommends a state before making changes. An eligible agent-ready issue can later be supplied to `egm` or standalone `implement`. Do not triage tickets created by `to-tickets`. |
+| A raw bug report or request | [triage](./docs/engineering/triage.md) **(User)** needs tracker and label configuration. It recommends a state before changes. Use an eligible ticket as exact input to planning or standalone `implement`. Do not triage tickets created by `to-tickets`. |
 | A hard bug or regression | [diagnosing-bugs](./docs/engineering/diagnosing-bugs.md) **(User / Model)** aims for a tight reproduction and regression evidence. Optionally start `retro` in the same session or with an accessible transcript. If the problem is the lack of a testable seam, consider `improve-codebase-architecture`. |
-| A large unresolved effort | [wayfinder](./docs/engineering/wayfinder.md) **(User)** makes a tracker-backed map of **decision tickets**, not implementation tickets or code. When settled, bring the decisions to `egm`, or use standalone `to-spec`; do not pass the raw map to `implement`. If the approved work turns out to be small, use the local route instead. |
+| A large unresolved effort | [wayfinder](./docs/engineering/wayfinder.md) **(User)** maps **decision tickets**, not implementation tickets or code. Once settled, ask for a plan or use `to-spec`; don't send a raw map to `implement`. |
 
 ## Work that spans sessions
 
-For integrated delivery, start [egm](./docs/engineering/egm.md) with the exact ticket or explicitly request delivery of the whole spec. Whole-spec delivery approves a tracker graph and runs the same loop serially for eligible slices, with verified checkpoints before dependents. Triage and wayfinder results can feed this route but do not start it automatically.
+Ask “Deliver `<exact-spec>` serially” for integrated whole-spec work. It approves the tracker graph and verifies each slice/checkpoint before dependents. Triage and wayfinder may supply inputs, not start delivery.
 
 The following remain standalone choices when you want separate tracker drafting or explicitly requested concurrent execution:
 
@@ -76,19 +76,14 @@ In OMP, [orchestrate](./docs/engineering/omp-orchestration.md) applies only to e
 
 ## Challenge a design before coding
 
-For integrated delivery, `egm` handles the challenge within its plan. For a standalone design critique, start each phase yourself:
+Ask for the outcome, not a command. The [nine former commands](./docs/engineering/egm-protocol.md) are retired. The model selects the relevant branch, not a mandatory chain.
 
-1. Start [egm-brainstorm](./docs/engineering/egm-brainstorm.md) **(User)** and confirm its brief.
-2. Start [egm-draft](./docs/engineering/egm-draft.md) **(User)** with the confirmed brief's exact path.
-3. Start [egm-review](./docs/engineering/egm-review.md) **(User)** with the draft's exact path.
-4. Start [egm-resolve](./docs/engineering/egm-resolve.md) **(User)** only if there are findings to decide. Apply only explicitly approved draft edits. After an edit, you can start a fresh review.
-
-Already have a draft? Skip straight to [design review](#choose-the-right-review).
-
-| Alternative | Route |
+| Need | Example request |
 | --- | --- |
-| Bespoke, repeating review of a defined scope | [egm-review-loop](./docs/engineering/egm-review-loop.md) **(User)** keeps resolution inline and leaves each round under your control. |
-| One small change | [egm-lite](./docs/engineering/egm-lite.md) **(User)** produces a checklist you can optionally review. Execution needs a separate, explicit `proceed` and host write permission. Request change review separately if you want it. |
+| Concepts or design | “Brainstorm a concepts brief for this API” or “Turn `<brief>` into a design draft.” |
+| Independent critique or finding resolution | “Review `design.md` deeply” (OMP `/plan`) or “Help resolve `<report>`, round 2.” |
+| Bounded repeated review | “Review this heading for up to two rounds using the design lens.” |
+| Small checklist | “Make a checklist for this fix.” Optional checklist and paired change reviews are separate; execution requires explicit `proceed` and write access. |
 
 After review, you can keep the draft, hand its exact accessible path to planning and approval, or explicitly start `to-spec` or `to-tickets` for a tracker handoff. Design critique itself needs no tracker setup.
 
@@ -96,17 +91,15 @@ After review, you can keep the draft, hand its exact accessible path to planning
 
 | When and purpose | Route | What to expect |
 | --- | --- | --- |
-| Before coding, challenge a design | [egm-review](./docs/engineering/egm-review.md) **(User)** with the exact draft path | An independent scoped report when authorized and available, not edits or implementation approval. |
+| Before coding, challenge a design | “Review `<exact-draft>`” via [egm-protocol](./docs/engineering/egm-protocol.md) **(User / Model)** | An independent scoped report; no edits or approval. |
 | After coding, find newly introduced bugs | Bug-only native OMP `/review`, or a scoped bug-only review in chat if there is no native flow | Findings about newly introduced bugs in the diff. |
 | After coding, check conformance | [code-review](./docs/engineering/code-review.md) **(User / Model)** against a fixed point | Separate Standards and Spec reports. Request Standards-only to omit Spec. If there is no spec, report `no spec available`. An unavailable requested axis is `incomplete`, not a pass or an inline substitute. A local spec or Standards-only review needs no tracker setup. |
 
-None of these reviews requires the others. [egm-protocol](./docs/engineering/egm-protocol.md#the-goldfish-boundary) **(User / Model)** is a shared reference, not a standalone review.
-
-In supported interactive OMP, starting a LeanKit review or explicitly choosing a review step authorizes its scoped batches. The agent gives a nonblocking notice of the scopes, lenses, evidence and separate provider quota use, then dispatches to the active authorized first-party model without asking for a second Goldfish confirmation. No author transcript is sent.
+None of these reviews requires the others. The model selects proposal review for concrete material decisions before approval or publication, not merely on entering `/plan`. A routine proposal gets a brief skip reason. Interactive main OMP announces scope, lenses, evidence and separate authorized first-party model quota before dispatch. Use the full plugin with matched skill/adapter versions; see the [13-skill core and dependencies](./README.md#single-skill-dependencies) for skills-only limits. No author transcript is sent.
 
 Other hosts follow the linked protocol's fresh reviewer and separate explicit per-batch consent rules. Without a proven fresh, input-restricted reviewer, mark the requested lenses `not run` and coverage `incomplete`. Do not substitute same-context analysis.
 
-Findings do not authorize edits. Dispatch authorization is separate from task approval. In active OMP plan mode, native Plan Review approval and write permission are still required before production edits.
+Incomplete required coverage blocks that gate. Findings don't authorize edits; approved replacements are rechecked on new bytes. Native approval in OMP plan mode and write permission are still required before production edits.
 
 ## Improve the codebase and agent setup
 
@@ -114,8 +107,8 @@ Findings do not authorize edits. Dispatch authorization is separate from task ap
 | --- | --- |
 | Find architectural opportunities | [improve-codebase-architecture](./docs/engineering/improve-codebase-architecture.md) **(User)** reports candidates rather than refactoring. Take the opportunity you select back to clarification. |
 | Shape a smaller, testable interface or seam | [codebase-design](./docs/engineering/codebase-design.md) **(User / Model)** helps decide what the interface should hide and where to test it. |
-| Document a subtree for agents | [egm-bootstrap](./docs/engineering/egm-bootstrap.md) **(User)** previews directory contracts and writes only the approved ones. It does not replace human READMEs by default. |
-| Check a contract against the code | [egm-drift-report](./docs/engineering/egm-drift-report.md) **(User)** compares both without changing either. Run it after bootstrap or on existing contracts. |
+| Document a subtree for agents | “Preview `EGM.md` contracts under `src/`.” Only approved contract writes; preserve human READMEs by default. |
+| Check a contract against code | “Report drift between `src/EGM.md` and code.” Read-only target inspection, not an independent review. |
 | Improve the next session | [retro](./docs/engineering/retro.md) **(User)** uses session evidence to improve tools, checks and instructions rather than application code. |
 | Write or revise agent instructions or skills | [writing-for-agents](./docs/productivity/writing-for-agents.md) **(User / Model)** helps author those instructions. |
 
@@ -149,16 +142,14 @@ These are loads made by an active skill, not the handoffs between phases above. 
 
 | Active skill | Model-invoked skills it loads |
 | --- | --- |
-| `egm` | `egm-protocol` for artifacts, challenge and resolution, and native Plan Review; `grilling` for unsettled decisions; `domain-modeling` for active domain work; `research` for a source question; `prototype` for an authorized runnable experiment; `diagnosing-bugs` for a hard unresolved bug or regression; `tdd` at an agreed runnable seam; `code-review` after scoped and integration checks; `pr` only for a requested PR body |
+| `egm-protocol` | At operative branches only: `grilling`, `domain-modeling`, `research`, `prototype`, `diagnosing-bugs`, `tdd`, `code-review`, `pr` |
+| `to-spec`, `to-tickets` | `egm-protocol` for required challenge before publication |
 | `grill-me` | `grilling` |
 | `grill-with-docs` | `grilling`, then `domain-modeling` |
 | `triage` | `grilling`, then `domain-modeling` if a request needs fleshing out |
 | `wayfinder` | `grilling`, then `domain-modeling` for charting/grilling; `research` for research decisions; `prototype` for prototype decisions; an explicitly named installed and enabled Model-invoked skill in a decision ticket when applicable |
 | `improve-codebase-architecture` | `codebase-design`; after the human picks a candidate, `grilling`, then `domain-modeling` |
-| `implement` | `egm-protocol` only for the active OMP Plan Review bridge; `tdd` where possible at an agreed seam; `code-review` after scoped checks |
-| `implement-spec` | `tdd` in ticket workers; `code-review` on the integration branch; `pr` only for an authorized draft PR body |
+| `implement` | `egm-protocol` for OMP Plan Review or new material decisions, `tdd` at agreed seams, `code-review` after checks |
+| `implement-spec` | `tdd` in ticket workers, `egm-protocol` in main only for new material decisions, `code-review` after combined checks, `pr` for an authorized draft |
 | `tdd` | `codebase-design` when the interface shape is in question |
 | `retro` | `writing-for-agents` |
-| `egm-brainstorm` | `egm-protocol`; `grilling` when clarifying undecided requirements |
-| `egm-draft`, `egm-review`, `egm-review-loop`, `egm-resolve`, `egm-bootstrap`, `egm-drift-report` | `egm-protocol` |
-| `egm-lite` | `egm-protocol`; `tdd` before requested test-first execution |

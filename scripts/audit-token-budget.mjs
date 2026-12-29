@@ -11,13 +11,18 @@ import { coreSkills, readSkillMetadata, skillBody, skillFiles } from "./skill-me
 const root = fileURLToPath(new URL("..", import.meta.url));
 const catalog = ".omp-plugin/marketplace.json";
 const eng = "skills/engineering";
+const protocol = `${eng}/egm-protocol`;
+const planningPath = `${protocol}/PLANNING.md`;
+const integrated = [planningPath, `${protocol}/EXECUTION.md`, `${protocol}/WHOLE-SPEC.md`];
+const protocolCompanions = ["ARTIFACTS", "REVIEWERS", "RESOLUTION", "DEEP-REVIEW"].map((name) => `${protocol}/${name}.md`);
+const protocolEntry = `${protocol}/SKILL.md`;
+const protocolSources = `${protocol}/SOURCES.md`;
 const comparison = [
-  ...["SKILL", "EXECUTION", "WHOLE-SPEC"].map((name) => `${eng}/egm/${name}.md`),
-  ...["SKILL", "ARTIFACTS", "REVIEWERS", "RESOLUTION", "DEEP-REVIEW"].map((name) => `${eng}/egm-protocol/${name}.md`),
+  ...integrated, protocolEntry, ...protocolCompanions,
   ...["ask-leankit", "code-review", "tdd"].map((name) => `${eng}/${name}/SKILL.md`),
   "skills/productivity/grilling/SKILL.md",
 ].sort();
-const hotspots = ["ask-leankit", "code-review", "egm", "egm-protocol"];
+const hotspots = ["ask-leankit", "code-review", "egm-protocol"];
 const smellPath = `${eng}/code-review/SMELL-BASELINE.md`;
 const markdown = new MarkdownIt();
 // Inspect the decoded Markdown token destination, not a URL repaired by the renderer.
@@ -153,16 +158,20 @@ function measure(check) {
     return [name, { ...size(skill.bytes), markdownCount: skill.markdownCount, entryBytes }];
   }));
   const codeReviewSources = bytesOf(`${eng}/code-review/SOURCES.md`);
+  const integratedBytes = sum(integrated.map(bytesOf));
+  const protocolCompanionBytes = sum(protocolCompanions.map(bytesOf));
+  const protocolSharedBytes = bytesOf(protocolEntry) + protocolCompanionBytes + bytesOf(protocolSources);
   const totals = {
     skills: skills.length, markdownCount: Object.keys(markdownFiles).length, ...size(sum(skills.map((skill) => skill.bytes))),
     descriptionChars: sum(skills.map((skill) => skill.descriptionChars)),
     coreDescriptionChars: sum(skills.filter((skill) => skill.core).map((skill) => skill.descriptionChars)),
     discoverableDescriptionChars: sum(skills.filter((skill) => !skill.userOnly).map((skill) => skill.descriptionChars)),
     comparisonBytes: sum(comparison.map(bytesOf)),
-    askEntryBytes: directories["ask-leankit"].entryBytes, egmEntryBytes: directories.egm.entryBytes,
-    protocolCompanionBytes: sum(["ARTIFACTS", "REVIEWERS", "RESOLUTION", "DEEP-REVIEW"].map((name) => bytesOf(`${eng}/egm-protocol/${name}.md`))),
+    askEntryBytes: directories["ask-leankit"].entryBytes, egmEntryBytes: bytesOf(planningPath),
+    integratedBytes, protocolSharedBytes, protocolCompanionBytes,
     codeReviewRouteBytes: directories["code-review"].entryBytes + bytesOf(smellPath),
-    remainderBytes: sum(skills.filter((skill) => !hotspots.includes(skill.name)).map((skill) => skill.bytes)),
+    remainderBytes: sum(skills.filter((skill) => !hotspots.includes(skill.name)).map((skill) => skill.bytes)) +
+      directories["egm-protocol"].bytes - integratedBytes - protocolSharedBytes,
     remainderCeiling: 255000 - 19500 - 25000 - 13000 - 6500 - codeReviewSources,
   };
   return { version: 1, coreSkills, comparison, skills, markdownFiles, protectedFiles,
@@ -195,7 +204,7 @@ function compare(file, report) {
       sum(comparison.map((path) => before.markdownFiles[path].bytes)) === before.totals.comparisonBytes, "invalid comparison inventory");
     for (const key of ["descriptionChars", "coreDescriptionChars", "comparisonBytes", "askEntryBytes", "egmEntryBytes"]) assert(before.totals[key] > 0, `invalid ${key} denominator`);
     assert(before.totals.askEntryBytes === before.markdownFiles[`${eng}/ask-leankit/SKILL.md`].bytes &&
-      before.totals.egmEntryBytes === before.markdownFiles[`${eng}/egm/SKILL.md`].bytes, "invalid entry totals");
+      before.totals.egmEntryBytes === before.markdownFiles[planningPath].bytes, "invalid entry totals");
     return before;
   } catch (error) {
     throw new Error(`${file}: ${error.message}`, { cause: error });
@@ -213,9 +222,9 @@ function budgets(report, before) {
   cap("fixed comparison bytes", totals.comparisonBytes, 62000);
   cap("ask-leankit directory bytes", directories["ask-leankit"].bytes, 13000);
   cap("ask-leankit/SKILL.md bytes", totals.askEntryBytes, 9000);
-  cap("egm directory bytes", directories.egm.bytes, 19500);
-  cap("egm/SKILL.md bytes", totals.egmEntryBytes, 9500);
-  cap("egm-protocol directory bytes", directories["egm-protocol"].bytes, 25000);
+  cap("egm-protocol integrated trilogy bytes", totals.integratedBytes, 19500);
+  cap("egm-protocol/PLANNING.md bytes", totals.egmEntryBytes, 9500);
+  cap("egm-protocol shared Markdown bytes", totals.protocolSharedBytes, 25000);
   cap("egm-protocol four companions bytes", totals.protocolCompanionBytes, 22000);
   cap("code-review entry and smell bytes", totals.codeReviewRouteBytes, 6500);
   cap("remaining skill Markdown bytes", totals.remainderBytes, totals.remainderCeiling);

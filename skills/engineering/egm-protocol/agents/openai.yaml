@@ -1,3 +1,3 @@
 interface:
-  display_name: "Elephant-Goldfish Protocol"
-  short_description: "Shared artifacts and review rules"
+  display_name: "Engineering planning and review"
+  short_description: "Plan work, challenge proposals and check code contracts"

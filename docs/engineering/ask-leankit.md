@@ -10,11 +10,11 @@ You invoke `/ask-leankit` yourself; the agent won't reach for it on its own. The
 
 | Your situation | What the router gives back |
 | --- | --- |
-| An idea to carry through design, implementation, and proof | Human-started [egm](./egm.md), with your goal or exact accessible artifact |
+| An idea to carry through design, implementation, and proof | Ask for an integrated plan through [engineering planning and review](./egm-protocol.md), with your goal or exact accessible artifact |
 | Bugs and requests arriving from other people | The [triage](./triage.md) on-ramp, and why tickets you generated yourself don't belong on it |
 | Two skills that look interchangeable | The line between them, and it is usually one concrete test rather than a matter of taste. [grill-me](../productivity/grill-me.md) or [grill-with-docs](./grill-with-docs.md) turns on whether you are in a working directory; [grill-with-docs](./grill-with-docs.md) or [wayfinder](./wayfinder.md) turns on whether the effort fits one session |
 | A long session and a decision about the context | The ordered tree over the five options at a phase boundary |
-| A design to challenge before coding | Human-started [egm-review](./egm-review.md) for a standalone review, or [egm](./egm.md) for the integrated loop |
+| A design to challenge before coding | Ask for [independent draft review](./egm-protocol.md#what-to-ask-for) and give the exact draft path |
 | A settled change needing planning and approval | The host's planning and approval action, such as OMP native `/plan`, or a written plan and explicit approval |
 | A diff to review | A bug-only diff review (OMP native `/review`), or [code-review](./code-review.md) for Standards + Spec against a fixed point |
 | A skill you have already picked | Nothing useful. Invoke that skill directly. |
@@ -23,7 +23,7 @@ You invoke `/ask-leankit` yourself; the agent won't reach for it on its own. The
 
 The router names skills; it does not install them. Everything it points at has to be installed for the recommendation to be actionable, and it only knows the promoted skills in this repo.
 
-Tracker-dependent routes such as `triage`, `to-spec`, `to-tickets`, and `wayfinder` need a configured issue tracker. Run [setup-leankit](./setup-leankit.md) only when the selected route lacks required configuration. Local `egm` runs need no tracker; whole-spec tracker delivery does.
+Tracker-dependent routes such as `triage`, `to-spec`, `to-tickets`, and `wayfinder` need a configured issue tracker. Run [setup-leankit](./setup-leankit.md) only when the selected route lacks required configuration. Local plans and draft reviews need no tracker; whole-spec tracker delivery does.
 
 ## Flows, not skills
 
@@ -33,33 +33,32 @@ The **flow** is a suggested route, not a mandatory pipeline or permission to inv
 flowchart TD
   Router["ask-leankit: verifies, recommends and stops"]
   Router --> Direct["Recommend direct work for a settled local change"]
-  Router --> EGM["egm: goal or exact artifact"]
+  Router --> Planning["Engineering planning: goal or exact artifact"]
   Router --> Triage["triage: incoming issues"]
   Router --> Wayfinder["wayfinder: unresolved large effort"]
-  Triage -->|eligible ticket, human starts| EGM
-  Wayfinder -->|settled decisions, human starts| EGM
-  EGM --> Loop["Frame, Goldfish challenge, approve and execute, prove"]
-  Loop -->|explicit whole spec| Slices["Serial eligible slices"]
+  Triage -->|human requests planning for eligible ticket| Planning
+  Wayfinder -->|human requests planning from settled decisions| Planning
+  Planning --> Loop["Frame, challenge when warranted, approve, execute and prove"]
+  Loop -->|explicit serial whole-spec request| Slices["Serial eligible slices"]
   Router --> Review["Standalone design or diff review"]
   Router --> Concurrent["Explicit concurrent delivery with compatible worktrees and delegated checks: implement-spec"]
   Router --> Standalone["Standalone skills and context tools"]
 ```
 
-The router reads installed skill instructions before describing or recommending them, verifies the intended source and invocation metadata, and stops for the human to start the selected skill. A hidden OMP entry is not necessarily missing; check `omp skill list --json` for its path and visibility if the source is ambiguous.
+The router reads installed skill instructions before recommending them and verifies the intended source and invocation metadata. It then stops: for planning and proposal review it gives you an example request and the exact artifact pointer to supply, rather than starting the workflow or dispatching reviewers. A hidden OMP entry is not necessarily missing; check `omp skill list --json` for its path and visibility if the source is ambiguous.
 
 These are actual named model-load edges, not human phase handoffs:
 
 ```mermaid
 flowchart LR
-  EGM["egm"] --> Protocol["egm-protocol: artifacts, challenge, resolution and Plan Review"]
-  EGM -->|unsettled decisions| Grilling
-  EGM -->|active domain work| Domain
-  EGM -->|primary-source question| Research
-  EGM -->|authorized runnable experiment| Prototype
-  EGM -->|hard unresolved bug or regression| Diagnose["diagnosing-bugs"]
-  EGM -->|agreed runnable behavioral seam| TDD
-  EGM -->|after scoped and integration checks| Review["code-review"]
-  EGM -->|requested PR body| PRBody["pr"]
+  Protocol["egm-protocol"] -->|unsettled decisions| Grilling
+  Protocol -->|active domain work| Domain
+  Protocol -->|primary-source question| Research
+  Protocol -->|authorized runnable experiment| Prototype
+  Protocol -->|hard unresolved bug or regression| Diagnose["diagnosing-bugs"]
+  Protocol -->|agreed runnable behavioral seam| TDD
+  Protocol -->|after scoped and integration checks| Review["code-review"]
+  Protocol -->|requested PR body| PRBody["pr"]
   GrillMe["grill-me"] --> Grilling["grilling"]
   GrillDocs["grill-with-docs"] --> Grilling
   GrillDocs --> Domain["domain-modeling"]
@@ -78,34 +77,28 @@ flowchart LR
   Whole["implement-spec"] -->|inside ticket children| TDD
   Whole --> Review
   Whole -->|authorized PR body only| PRBody["pr"]
+  Implement -->|new material decision| Protocol
+  Whole -->|new material decision in main session| Protocol
+  Spec["to-spec"] -->|draft spec before publication| Protocol
+  Tickets["to-tickets"] -->|concrete slices before publication| Protocol
   TDD -->|interface in question| Design
   Retro["retro"] --> Writing["writing-for-agents"]
-  Brainstorm["egm-brainstorm"] -->|clarify open requirements| Grilling
-  Brainstorm --> Protocol["egm-protocol"]
-  Draft["egm-draft"] --> Protocol
-  EGMReview["egm-review"] --> Protocol
-  ReviewLoop["egm-review-loop"] --> Protocol
-  Resolve["egm-resolve"] --> Protocol
-  Lite["egm-lite"] --> Protocol
-  Lite -->|test-first requested| TDD
-  Bootstrap["egm-bootstrap"] --> Protocol
-  Drift["egm-drift-report"] --> Protocol
 ```
 
 For explicitly requested independent work in OMP, use native orchestration if available, with main owning integration and checks. See [OMP orchestration](./omp-orchestration.md) for activation and limits.
 
 ## Standalone design and review
 
-The integrated default is [egm](./egm.md). For a separate design exercise, the Elephant authors with context and fresh Goldfish reviewers challenge the artifact. You can start [egm-brainstorm](./egm-brainstorm.md), confirm its brief, then start [egm-draft](./egm-draft.md), [egm-review](./egm-review.md), and [egm-resolve](./egm-resolve.md) as needed. You start each phase yourself; this chain is not required by `egm`.
+The model selects [engineering planning and review](./egm-protocol.md#what-to-ask-for) from a concrete request. Ask for only the artifact or review you need; there is no required brainstorm-to-build pipeline.
 
-| Situation | Route |
+| Situation | Example request or route |
 | --- | --- |
-| A draft already exists | [egm-review](./egm-review.md) challenges it before coding; add `deep` and enter native `/plan` in OMP only when you explicitly want deep review |
-| Recheck selected findings after a revision | Start [deep `egm-review`](./egm-review.md#review-modes) with the exact target, prior report and finding IDs |
-| Bespoke repeatable review | [egm-review-loop](./egm-review-loop.md) |
-| One small change | [egm-lite](./egm-lite.md) creates a checklist |
-| Document a subtree | [egm-bootstrap](./egm-bootstrap.md) |
-| Verify existing contracts | [egm-drift-report](./egm-drift-report.md) |
+| Explore approaches or write up a settled design | “Write a concepts brief for bulk import” or “Write a design draft from `concepts-brief.md`” |
+| Challenge an existing draft | “Independently review `design.md`; don't edit it.” For explicit deep review in OMP, ask from native `/plan`. |
+| Recheck selected findings after a revision | “Run a targeted deep recheck of the selected findings,” with the exact target, prior report and finding IDs |
+| Bounded rounds or finding decisions | “Review `design.md` for up to two rounds using `criteria.md`” or “Help resolve round 2 of `review-loop.md`; propose edits first” |
+| One small change | “Make a checklist for this local setting rename and wait before implementing” |
+| Document a subtree or check existing contracts | “Preview `EGM.md` contracts for `src/billing/`” or “Write a dated two-way drift report for `src/billing/EGM.md`” |
 | Review implemented changes against Standards + Spec | [code-review](./code-review.md) |
 | Find newly introduced diff bugs | The host's bug-review flow, such as OMP native `/review`, or a scoped bug-only review in chat |
 
@@ -131,7 +124,7 @@ Handoff buys portability. Compacting is the last option in the tree, not the fir
 
 **Isn't there just a list of the skills in the right order?**
 
-The default integrated route is [egm](./egm.md), but a static sequence would still be wrong for many situations. Resolved small work may need no workflow, while standalone reviews and explicitly requested concurrent delivery have their own routes.
+[Engineering planning and review](./egm-protocol.md) is selected by intent, not by a static sequence. Resolved small work may need no workflow, while standalone reviews and explicitly requested concurrent delivery have their own routes.
 
 **It told me half the skills aren't installed.**
 
@@ -143,7 +136,7 @@ The summaries in the router are for orientation. A past report described a recom
 
 **Why didn't it give me the full sequence?**
 
-The router picks the shortest branch and stops. It opens the context decision tree only at a phase boundary, so a finished design can go straight to [egm-review](./egm-review.md), while a bug-only diff goes to OMP's native `/review`. Neither starts automatically. With a selective install, the router asks for a missing skill only when the selected branch needs it.
+The router picks the shortest branch and stops. It opens the context decision tree only at a phase boundary. You can ask for [independent review](./egm-protocol.md#what-to-ask-for) of a finished design or take a bug-only diff to native `/review`. The router starts neither. With a selective install, it asks for a missing skill only when the selected branch needs it.
 
 **Can it route over my own skills, or another author's?**
 
@@ -167,6 +160,6 @@ Check the changelog for a rename before assuming it is gone. `writing-great-skil
 
 ## Where it fits
 
-`ask-leankit` is a **standalone router** that sits over the whole set. It recommends and stops rather than starting a chain. For integrated delivery it points to [egm](./egm.md); [triage](./triage.md) is an on-ramp for incoming work.
+`ask-leankit` is a **standalone router** that sits over the whole set. It recommends and stops rather than starting a chain. For integrated planning it points to [engineering planning and review](./egm-protocol.md); [triage](./triage.md) is an on-ramp for incoming work.
 
 It is a secondary source over the skills it describes. Where the router and a `SKILL.md` disagree, the `SKILL.md` is right.
