@@ -1,6 +1,6 @@
 # Sources: protocol
 
-The included [LICENSE](./LICENSE) applies only to original leankit contributions owned or authorized for licensing by rizariaputrawira. Adapted Elephant-Goldfish Model material is distributed under [LICENSE.egm](./LICENSE.egm), the unchanged Apache-2.0 license from the source revision. Each adapted file carries a modification notice. The upstream inputs inspected below have no additional applicable component copyright or attribution notices; the pinned repository has no root `NOTICE` file.
+The included [LICENSE](./LICENSE) applies only to original myKit contributions owned or authorized for licensing by rizariaputrawira. Adapted Elephant-Goldfish Model material is distributed under [LICENSE.egm](./LICENSE.egm), the unchanged Apache-2.0 license from the source revision. Each adapted file carries a modification notice. The upstream inputs inspected below have no additional applicable component copyright or attribution notices; the pinned repository has no root `NOTICE` file.
 
 All upstream links are pinned to revision `76a453e766cc4c1db443304fce8d93254bb95dbd`. The files are adapted, not exact matches.
 
@@ -19,4 +19,4 @@ All upstream links are pinned to revision `76a453e766cc4c1db443304fce8d93254bb95
 | [BOOTSTRAP.md](./BOOTSTRAP.md) | [skills/egm-bootstrap/SKILL.md](https://github.com/google/elephant-goldfish-model/blob/76a453e766cc4c1db443304fce8d93254bb95dbd/skills/egm-bootstrap/SKILL.md) |
 | [DRIFT-REPORT.md](./DRIFT-REPORT.md) | [skills/egm-drift-report/SKILL.md](https://github.com/google/elephant-goldfish-model/blob/76a453e766cc4c1db443304fce8d93254bb95dbd/skills/egm-drift-report/SKILL.md) |
 
-[PLANNING.md](./PLANNING.md), [EXECUTION.md](./EXECUTION.md), [WHOLE-SPEC.md](./WHOLE-SPEC.md), [DEEP-REVIEW.md](./DEEP-REVIEW.md), the `alternatives` and `revision-check` rubrics, [agents/openai.yaml](./agents/openai.yaml), and the human guide are original leankit material under [LICENSE](./LICENSE).
+[PLANNING.md](./PLANNING.md), [EXECUTION.md](./EXECUTION.md), [WHOLE-SPEC.md](./WHOLE-SPEC.md), [DEEP-REVIEW.md](./DEEP-REVIEW.md), the `alternatives` and `revision-check` rubrics, [agents/openai.yaml](./agents/openai.yaml), and the human guide are original myKit material under [LICENSE](./LICENSE).

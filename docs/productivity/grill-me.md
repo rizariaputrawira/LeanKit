@@ -80,4 +80,4 @@ More than for most skills. Grilling depends on the model's own knowledge of how 
 
 Portability is the only difference from [grill-with-docs](../engineering/grill-with-docs.md). That skill runs the same interview, but reads a codebase to align against and records what it learns as `GLOSSARY.md` and ADRs. Both use the [grilling](./grilling.md) skill underneath. `grill-me` is the user-invoked entry point that keeps no state.
 
-For software, the settled conversation can feed a plan or a durable [spec](../engineering/to-spec.md). See the [flow map](../engineering/ask-leankit.md#flows-not-skills) for those choices.
+For software, the settled conversation can feed a plan or a durable [spec](../engineering/to-spec.md). See the [flow map](../engineering/ask-mykit.md#flows-not-skills) for those choices.

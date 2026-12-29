@@ -67,4 +67,4 @@ The input is different. [improve-codebase-architecture](./improve-codebase-archi
 
 ## Where it fits
 
-`retro` is optional maintenance after a session worth learning from, not a delivery gate. It can propose a check or a standard that [code-review](./code-review.md) will use later. It loads [writing-for-agents](../productivity/writing-for-agents.md) for agent-facing proposals. See the [flow map](./ask-leankit.md#flows-not-skills).
+`retro` is optional maintenance after a session worth learning from, not a delivery gate. It can propose a check or a standard that [code-review](./code-review.md) will use later. It loads [writing-for-agents](../productivity/writing-for-agents.md) for agent-facing proposals. See the [flow map](./ask-mykit.md#flows-not-skills).

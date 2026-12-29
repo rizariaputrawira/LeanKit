@@ -1,4 +1,4 @@
-# leankit
+# myKit
 
 A collection of agent skills for Oh My Pi and other harnesses. Tracker-backed workflows use project configuration. Local planning and draft review do not require a tracker.
 

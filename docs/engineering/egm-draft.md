@@ -30,4 +30,4 @@ Yes. Explicitly ask to save it to `docs/designs/<slug>.md` or another allowed de
 
 ## Where it fits
 
-This is the authoring step between [egm-brainstorm](./egm-brainstorm.md) and [egm-review](./egm-review.md), though either neighbour is optional. [ask-leankit](./ask-leankit.md) maps the broader workflow.
+This is the authoring step between [egm-brainstorm](./egm-brainstorm.md) and [egm-review](./egm-review.md), though either neighbour is optional. [ask-mykit](./ask-mykit.md) maps the broader workflow.

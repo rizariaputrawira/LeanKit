@@ -7,7 +7,7 @@ body:
       value: |
         Keep it short and put the repro first. If an agent wrote this for you, cut it down to the repro before you post.
 
-        Report problems with leankit installation instructions here. Report bugs in the `npx skills` installer itself at skills.sh.
+        Report problems with myKit installation instructions here. Report bugs in the `npx skills` installer itself at skills.sh.
   - type: input
     id: skill
     attributes:

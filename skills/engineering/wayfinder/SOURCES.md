@@ -1,6 +1,6 @@
 # Sources: wayfinder
 
-The included [LICENSE](./LICENSE) applies only to original leankit contributions owned or authorized for licensing by rizariaputrawira, and upstream portions remain MIT under [LICENSE.matt](./LICENSE.matt).
+The included [LICENSE](./LICENSE) applies only to original myKit contributions owned or authorized for licensing by rizariaputrawira, and upstream portions remain MIT under [LICENSE.matt](./LICENSE.matt).
 
 ## Source files
 

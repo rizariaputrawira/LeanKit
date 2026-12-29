@@ -71,4 +71,4 @@ Not by itself. One user's approach is a standing instruction in the repo's agent
 
 ## Where it fits
 
-`pr` is a standalone writing reference for the body, including drafts for [worktree delivery](./implement-spec.md). It reports the proof available at drafting time, not readiness or permission to publish. See the [flow map](./ask-leankit.md#flows-not-skills) for delivery and review choices.
+`pr` is a standalone writing reference for the body, including drafts for [worktree delivery](./implement-spec.md). It reports the proof available at drafting time, not readiness or permission to publish. See the [flow map](./ask-mykit.md#flows-not-skills) for delivery and review choices.

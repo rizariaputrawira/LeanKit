@@ -20,7 +20,7 @@ You invoke this by typing `/triage` and then describing what you want in plain l
 
 ## Prerequisites
 
-`triage` uses the configured tracker and label vocabulary. Start [setup-leankit](./setup-leankit.md) only if required configuration is missing or unusable. The state names below are **canonical** and can map to different label strings in your tracker.
+`triage` uses the configured tracker and label vocabulary. Start [setup-mykit](./setup-mykit.md) only if required configuration is missing or unusable. The state names below are **canonical** and can map to different label strings in your tracker.
 
 The tracker config also decides whether external pull requests count as a request surface, and who counts as external. That flag is off by default, and setup no longer asks about it. To bring PRs into scope, turn it on in `docs/agents/issue-tracker.md`.
 
@@ -75,7 +75,7 @@ No. They are fully specified and `to-tickets` applies `ready-for-agent` when it 
 Only if you have inbound work. `triage` is older than that flow and does a different job: it handles reports other people filed. If everything in your tracker came from your own planning, you will rarely use it. If you maintain anything public, or your team files bugs to you, it is where that work starts. The main use is open-source repos that take issues from external contributors.
 
 **The agent tried to apply `ready-for-agent` and `gh` said the label doesn't exist.**
-When `triage` is installed, [setup-leankit](./setup-leankit.md) proposes any missing state labels on GitHub or GitLab and creates them after approval. If the repo was configured before its labels existed, rerun setup to create the missing state labels or add them manually. Setup does not manage the `bug` and `enhancement` category labels.
+When `triage` is installed, [setup-mykit](./setup-mykit.md) proposes any missing state labels on GitHub or GitLab and creates them after approval. If the repo was configured before its labels existed, rerun setup to create the missing state labels or add them manually. Setup does not manage the `bug` and `enhancement` category labels.
 
 **Five states aren't enough. What about blocked, or deferred, or implemented?**
 This is the most-filed gap on the skill. It comes in three forms:
@@ -106,4 +106,4 @@ Yes. The tracker is config, not a hard-coded assumption. People run it against L
 
 ## Where it fits
 
-`triage` is an **on-ramp**, not a step in the main chain. The main flow starts from an idea you had (grill, spec, tickets, implement, review). `triage` is the parallel lane for work that came from someone else. Both lanes end at the same place: an issue labelled `ready-for-agent` with a brief on it. [implement](./implement.md) picks that up the same way it picks up a ticket from [to-tickets](./to-tickets.md). When a request needs more detail before `triage` can brief it, `triage` runs [grilling](../productivity/grilling.md) and [domain-modeling](./domain-modeling.md) together, one round of questions at a time, so it records decisions in `GLOSSARY.md` and the ADRs as you make them. When you're not sure which lane you are in, [ask-leankit](./ask-leankit.md) routes you.
+`triage` is an **on-ramp**, not a step in the main chain. The main flow starts from an idea you had (grill, spec, tickets, implement, review). `triage` is the parallel lane for work that came from someone else. Both lanes end at the same place: an issue labelled `ready-for-agent` with a brief on it. [implement](./implement.md) picks that up the same way it picks up a ticket from [to-tickets](./to-tickets.md). When a request needs more detail before `triage` can brief it, `triage` runs [grilling](../productivity/grilling.md) and [domain-modeling](./domain-modeling.md) together, one round of questions at a time, so it records decisions in `GLOSSARY.md` and the ADRs as you make them. When you're not sure which lane you are in, [ask-mykit](./ask-mykit.md) routes you.

@@ -18,7 +18,7 @@ You start `/to-spec` by name; see the [README quickstart](../../README.md#quicks
 
 ## Prerequisites
 
-Use the project's configured tracker. Start [setup-leankit](./setup-leankit.md) only if that configuration is missing or unusable.
+Use the project's configured tracker. Start [setup-mykit](./setup-mykit.md) only if that configuration is missing or unusable.
 
 - **Remote:** publish one approved issue on the verified tracker.
 - **Local Markdown:** write the approved `.scratch/<feature-slug>/spec.md`; any implementation tickets go in `issues/<NN>-<slug>.md` under the same feature directory.
@@ -76,4 +76,4 @@ Large remote issue bodies can be truncated by the reader. Keeping context helps,
 
 ## Where it fits
 
-`to-spec` preserves settled decisions from a conversation or a cleared [wayfinder](./wayfinder.md) map. [to-tickets](./to-tickets.md) can slice the spec or skip it when the settled inputs suffice. See the [flow map](./ask-leankit.md#flows-not-skills) and [delivery choices](../../AGENT-WORKFLOW.md#work-that-spans-sessions).
+`to-spec` preserves settled decisions from a conversation or a cleared [wayfinder](./wayfinder.md) map. [to-tickets](./to-tickets.md) can slice the spec or skip it when the settled inputs suffice. See the [flow map](./ask-mykit.md#flows-not-skills) and [delivery choices](../../AGENT-WORKFLOW.md#work-that-spans-sessions).

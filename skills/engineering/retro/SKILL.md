@@ -8,7 +8,7 @@ Run only on a human's explicit selection or request by name; otherwise recommend
 
 ## Steps
 
-1. Load and follow `writing-for-agents` through the host loader or exposed installed path. In OMP read `skill://writing-for-agents` using the actual alias on collision and LeanKit origin from `omp skill list --json`. Require verified LeanKit provenance, expected name and model-invoked metadata; honor host exclusions and resolve companions relative to the installed file.
+1. Load and follow `writing-for-agents` through the host loader or exposed installed path. In OMP read `skill://writing-for-agents` using the actual alias on collision and myKit origin from `omp skill list --json`. Require verified myKit provenance, expected name and model-invoked metadata; honor host exclusions and resolve companions relative to the installed file.
    Without a loader or exposed path, accept the human's exact installed `SKILL.md` path; never guess. If missing, inaccessible or ambiguous, name the dependency, request installation or the intended locator, and stop its dependent step only.
 2. Read primary evidence via the host's exact readable transcript locator (OMP: supplied registered/child `history://<id>` or readable local session path), or a user-supplied redacted transcript/excerpt. Use current chat only when no target was specified. Don't switch sessions, compact, upload or assume access. If inaccessible, explain and ask for a readable locator or redacted evidence; don't substitute.
 3. Find improvements by trigger:

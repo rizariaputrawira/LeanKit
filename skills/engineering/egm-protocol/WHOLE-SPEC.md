@@ -4,7 +4,7 @@ Only for explicit whole-spec delivery. Run [the four transitions](./PLANNING.md)
 
 ## Assemble and approve
 
-Use project tracker pointer or `<project>/docs/agents/issue-tracker.md`; no remote inference. Missing/conflicting/unusable configuration stops tracker access; offer human-started `setup-leankit`. Honor configured project/repo and GitHub verification before mutation.
+Use project tracker pointer or `<project>/docs/agents/issue-tracker.md`; no remote inference. Missing/conflicting/unusable configuration stops tracker access; offer human-started `setup-mykit`. Honor configured project/repo and GitHub verification before mutation.
 
 Resolve exact spec and child links; use existing parent, no duplicate. For a new graph draft settled problem, decisions, acceptance, test seams and verifiable slices with explicit blocked-by edges. Reject duplicate, cyclic or unresolved members; no priority/label inference. Apply [Completion](./ARTIFACTS.md#completion) for required review before approval, publication or executing a changed slice. Approve exact parent, tickets, edges and writes separately.
 

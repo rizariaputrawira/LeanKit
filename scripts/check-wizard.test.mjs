@@ -17,7 +17,7 @@ const original = '# Keep this\r\nTOKEN=old\r\nTOKEN_OTHER=keep\r\nTOKEN=duplicat
 const replacement = `TOKEN='private'\\''"$value'\n`;
 
 function fixture(t) {
-  const cwd = mkdtempSync(join(tmpdir(), 'leankit-wizard-'));
+  const cwd = mkdtempSync(join(tmpdir(), 'mykit-wizard-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const file = join(cwd, '.env');
   function run(stage, status = 0, path = process.env.PATH) {

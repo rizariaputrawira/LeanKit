@@ -73,4 +73,4 @@ Nobody is happy with the name. There is an open suggestion to rename it `grill-d
 
 ## Where it fits
 
-`grill-with-docs` is a repo-based interview that uses [domain-modeling](./domain-modeling.md) to record vocabulary and durable decisions. [grill-me](../productivity/grill-me.md) is the stateless alternative. See the [flow map](./ask-leankit.md#flows-not-skills) for planning from settled decisions.
+`grill-with-docs` is a repo-based interview that uses [domain-modeling](./domain-modeling.md) to record vocabulary and durable decisions. [grill-me](../productivity/grill-me.md) is the stateless alternative. See the [flow map](./ask-mykit.md#flows-not-skills) for planning from settled decisions.

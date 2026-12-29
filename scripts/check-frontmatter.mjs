@@ -15,8 +15,8 @@ const catalogPath = ".omp-plugin/marketplace.json";
 let entries;
 try {
   const { plugins } = JSON.parse(readFileSync(join(root, catalogPath), "utf8")) ?? {};
-  if (!Array.isArray(plugins) || plugins.length !== 1 || plugins[0]?.name !== "leankit" || plugins[0]?.source !== "./") {
-    throw new Error('expected exactly one plugin named leankit with source "./"');
+  if (!Array.isArray(plugins) || plugins.length !== 1 || plugins[0]?.name !== "mykit" || plugins[0]?.source !== "./") {
+    throw new Error('expected exactly one plugin named mykit with source "./"');
   }
   if (!Array.isArray(plugins[0].skills)) throw new Error("expected plugins[0].skills array");
   entries = plugins[0].skills;

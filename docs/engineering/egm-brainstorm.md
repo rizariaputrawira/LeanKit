@@ -30,4 +30,4 @@ No. It gives you the brief's exact path and can offer the next command; implemen
 
 ## Where it fits
 
-This is an optional early chain step before [egm-draft](./egm-draft.md). Confirm the resulting brief before starting draft. [ask-leankit](./ask-leankit.md) maps the broader workflow.
+This is an optional early chain step before [egm-draft](./egm-draft.md). Confirm the resulting brief before starting draft. [ask-mykit](./ask-mykit.md) maps the broader workflow.

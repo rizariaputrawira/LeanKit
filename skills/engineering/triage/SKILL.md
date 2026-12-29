@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Run only on explicit human start by name; otherwise recommend and stop.
 
-Before tracker access, read the project tracker/label config pointers or `<project>/docs/agents/issue-tracker.md` and `<project>/docs/agents/triage-labels.md`. Don't infer the tracker from a Git remote. If missing, unreadable or conflicting, name the problem and stop before tracker access or publishing. Offer human-started `setup-leankit` when needed (`/skill:setup-leankit` in OMP).
+Before tracker access, read the project tracker/label config pointers or `<project>/docs/agents/issue-tracker.md` and `<project>/docs/agents/triage-labels.md`. Don't infer the tracker from a Git remote. If missing, unreadable or conflicting, name the problem and stop before tracker access or publishing. Offer human-started `setup-mykit` when needed (`/skill:setup-mykit` in OMP).
 
 If configured, external PRs use the same machine as issues plus the PR-specific rules below. Resolve bare `#42` via tracker config. Every tracker comment or issue posted during triage starts with:
 
@@ -48,7 +48,7 @@ Query three buckets, oldest first: unlabeled, `needs-triage`, and `needs-info` w
 1. **Gather.** Read body, comments, labels, author, dates and PR diff. Parse prior notes. Explore with glossary and relevant ADRs. Search by domain concept for already-built behavior; report where you looked and use already-implemented `wontfix` if found. Read `.out-of-scope/*.md` and surface similar concepts.
 2. **Recommend.** Give category, state and reasoning plus relevant codebase summary (including existing implementation status). Wait for direction.
 3. **Verify before grilling.** Reproduce a bug from reporter steps; check out a PR and run relevant tests/commands. Report confirmed (with code path), failed, or insufficient detail (`needs-info` signal).
-4. **Grill if needed.** Load `grilling`, then `domain-modeling`; question one round at a time, sharpening terms and updating `GLOSSARY.md`/ADRs as decisions land. Use host loader (`skill://<name>` in OMP; actual collision alias from `omp skill list --json`) or exposed installed entry; failing both, require the human's exact installed `SKILL.md` path. Verify LeanKit origin, metadata name/model invocation and host exclusions; resolve assets relative to entry. Never guess or pick an ambiguous namesake; name unavailable/unclear dependencies, request installation/locator and stop only the dependent step.
+4. **Grill if needed.** Load `grilling`, then `domain-modeling`; question one round at a time, sharpening terms and updating `GLOSSARY.md`/ADRs as decisions land. Use host loader (`skill://<name>` in OMP; actual collision alias from `omp skill list --json`) or exposed installed entry; failing both, require the human's exact installed `SKILL.md` path. Verify myKit origin, metadata name/model invocation and host exclusions; resolve assets relative to entry. Never guess or pick an ambiguous namesake; name unavailable/unclear dependencies, request installation/locator and stop only the dependent step.
 5. **Apply:**
 
    | Outcome | Action |

@@ -312,9 +312,9 @@ export function registerGoldfish(pi, complete, hasNativeTransport = () => true) 
   const z = pi.zod;
   const item = z.object({ label: z.string().max(160), text: z.string() }).strict();
   pi.registerTool({
-    name: "leankit_goldfish",
+    name: "mykit_goldfish",
     label: "Goldfish review",
-    description: "Review requested snapshot text in isolated, tool-free Goldfish lenses. Use only via the leankit protocol dispatcher.",
+    description: "Review requested snapshot text in isolated, tool-free Goldfish lenses. Use only via the myKit protocol dispatcher.",
     loadMode: "essential",
     approval: "read",
     parameters: z.object({

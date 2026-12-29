@@ -1,6 +1,6 @@
 # Sources: pr
 
-The included [LICENSE](./LICENSE) applies only to original leankit contributions owned or authorized for licensing by rizariaputrawira, and upstream portions remain MIT under [LICENSE.matt](./LICENSE.matt).
+The included [LICENSE](./LICENSE) applies only to original myKit contributions owned or authorized for licensing by rizariaputrawira, and upstream portions remain MIT under [LICENSE.matt](./LICENSE.matt).
 
 HumanLayer material is also covered by [LICENSE.humanlayer](./LICENSE.humanlayer), copied from the [pinned upstream license](https://github.com/humanlayer/skills/blob/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/LICENSE).
 

@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 Human start by name only; otherwise recommend and stop. Prove the whole spec on one local **integration branch**, working from the ready **frontier** of its blocking **task graph**.
 
-Use the configured tracker pointer or `<project>/docs/agents/issue-tracker.md`, never the remote. Missing/unreadable/conflicting config: name it and stop before tracker access or branching; offer human-started `setup-leankit` (`/skill:setup-leankit` in OMP).
+Use the configured tracker pointer or `<project>/docs/agents/issue-tracker.md`, never the remote. Missing/unreadable/conflicting config: name it and stop before tracker access or branching; offer human-started `setup-mykit` (`/skill:setup-mykit` in OMP).
 
 Delegate hands-on work, including debugging, to fresh children with inherited chat off where supported, assigned-worktree write access and Git. Require explicit worktrees, not native isolation or backgrounding. Before branching, stop on missing capability or native main-only checks (incompatible with child red/green and serial landings). Recommend normal execution if the contract conflicts, or human-started `implement` per eligible ticket (`/skill:implement` in OMP), not edit-only workers. Verify host syntax.
 
 Pass spec, ticket, notes and commit pointers. Prefer independent batches. OMP live `task`: shared `context` + `tasks[]` or flat calls; `solutionSpace` per task, one-element `steps` instead of `task` only when offered. Omit agent/model overrides and `isolated`. Use inline/automatic delivery; `wait` only when blocked and offered, else end turn. Never poll; `agent://<id>` for artifacts/truncation only. Elsewhere use host delivery.
 
-**Dependencies:** Use host loader (OMP `skill://<name>`; aliases via `omp skill list --json`) or exposed installed entry, else exact human-supplied `SKILL.md` path. Verify LeanKit origin, name/model invocation and host exclusions; resolve assets beside entry. Never guess. Missing/inaccessible/ambiguous: name it, request install/locator and stop dependent step. Pass guard and locator to implementers.
+**Dependencies:** Use host loader (OMP `skill://<name>`; aliases via `omp skill list --json`) or exposed installed entry, else exact human-supplied `SKILL.md` path. Verify myKit origin, name/model invocation and host exclusions; resolve assets beside entry. Never guess. Missing/inaccessible/ambiguous: name it, request install/locator and stop dependent step. Pass guard and locator to implementers.
 
 ## Steps
 
@@ -28,7 +28,7 @@ Pass spec, ticket, notes and commit pointers. Prefer independent batches. OMP li
 4. Dispatch only pending tickets with verified blockers. Reread scope/blockers and verify integration root/branch/expected tip and cleanliness; stop on drift. Use a fresh temp worktree parent outside integration, unique Git-safe run/ticket IDs and that tip:
 
    ```sh
-   git worktree add -b leankit/implement/<run-id>/<ticket-id> <worktree-path> <integration-tip>
+   git worktree add -b myKit/implement/<run-id>/<ticket-id> <worktree-path> <integration-tip>
    ```
 
    Record the assignment and mark in flight before dispatch; retain it through landing. Brief implementers with absolute worktree/root, branch/start commit, spec/ticket pointers, agreed check context (checkout-relative directories and selectors), seam and catches/misses, and loading guard. Resolve Local Markdown in integration; pass absolute read-only paths even for uncommitted files. Share graph/integration pointers in OMP `context` or dispatch serially.

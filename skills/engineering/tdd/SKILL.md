@@ -15,7 +15,7 @@ Specify user-visible behavior through public interfaces; survive internal refact
 
 A seam is where behavior is observable at a public boundary. Name each seam and what it catches/misses before tests. Exact prior human approval counts, including an approved plan; labels and proposals don't. Confirm missing or changed seams first. Prioritize critical paths and complex behavior.
 
-If module depth, seam placement or interface shape is unsettled, load `codebase-design` for vocabulary, not a design session. Use host loader (OMP `skill://codebase-design`; aliases via `omp skill list --json`) or exposed installed entry, else exact human-supplied `SKILL.md` path. Verify LeanKit origin, name/model invocation and host exclusions; resolve assets beside entry. Missing/inaccessible/ambiguous: name it, request install/locator and stop dependent step.
+If module depth, seam placement or interface shape is unsettled, load `codebase-design` for vocabulary, not a design session. Use host loader (OMP `skill://codebase-design`; aliases via `omp skill list --json`) or exposed installed entry, else exact human-supplied `SKILL.md` path. Verify myKit origin, name/model invocation and host exclusions; resolve assets beside entry. Missing/inaccessible/ambiguous: name it, request install/locator and stop dependent step.
 
 ## Anti-patterns
 

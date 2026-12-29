@@ -10,7 +10,7 @@ Run only on explicit human start by name; otherwise recommend and stop. Surface 
 
 Load `codebase-design` for module, interface, depth, seam, adapter, leverage, locality and its deletion/interface/adapter principles. Use its terms (not component, service, API or boundary) and name domain concepts from `GLOSSARY.md` (Order intake module, not FooBarHandler or Order service). Respect ADRs in `docs/adr/`.
 
-**Dependencies:** Use host loader (`skill://<name>` in OMP; find actual collision alias via `omp skill list --json`) or exposed installed entry, otherwise require human's exact installed `SKILL.md` path. Verify LeanKit origin, metadata name/model invocation and exclusions; resolve assets relative to entry. Never guess or pick an ambiguous namesake; name missing, inaccessible or unclear dependency, request installation/locator and stop only the dependent step.
+**Dependencies:** Use host loader (`skill://<name>` in OMP; find actual collision alias via `omp skill list --json`) or exposed installed entry, otherwise require human's exact installed `SKILL.md` path. Verify myKit origin, metadata name/model invocation and exclusions; resolve assets relative to entry. Never guess or pick an ambiguous namesake; name missing, inaccessible or unclear dependency, request installation/locator and stop only the dependent step.
 
 ## Process
 

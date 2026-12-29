@@ -17,7 +17,7 @@ Explicitly name each model-invoked dependency and tell the agent to load it. At 
 
 Load one skill at a time, in the order the step names them. When a fresh subagent needs a dependency, include the same loading instructions and any human-supplied exact path in its prompt. Keep shared reference docs within the skill that owns them; load that skill rather than hardcoding paths into its folder.
 
-Router prose and bucket READMEs can use `/name` as a human-facing label. It is not an operative dependency instruction. Only the human can start a user-invoked skill. For a prerequisite such as `setup-leankit`, recommend the human start it; give a command only when verified for the current host (`/skill:setup-leankit` in Oh My Pi).
+Router prose and bucket READMEs can use `/name` as a human-facing label. It is not an operative dependency instruction. Only the human can start a user-invoked skill. For a prerequisite such as `setup-mykit`, recommend the human start it; give a command only when verified for the current host (`/skill:setup-mykit` in Oh My Pi).
 
 ## Delegation
 

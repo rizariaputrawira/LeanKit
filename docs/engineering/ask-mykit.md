@@ -1,12 +1,12 @@
 ## What it does
 
-`ask-leankit` is the router over the skills in this repo. You describe the situation you are in (an idea you cannot start, a pile of incoming bug reports, a session that has run long), and it names the skill or the sequence of skills that fits, plus where the human decisions in that sequence sit.
+`ask-mykit` is the router over the skills in this repo. You describe the situation you are in (an idea you cannot start, a pile of incoming bug reports, a session that has run long), and it names the skill or the sequence of skills that fits, plus where the human decisions in that sequence sit.
 
 It recommends and stops. It reads the relevant skill instructions as reference, but it does not grill, write a spec, or start the skill it names. It maps the skills in this repo, not everything you have installed.
 
 ## When to reach for it
 
-You invoke `/ask-leankit` yourself; the agent won't reach for it on its own. The `/name` labels in these guides are shorthand; see the [README quickstart](../../README.md#quickstart) for the commands in your harness.
+You invoke `/ask-mykit` yourself; the agent won't reach for it on its own. The `/name` labels in these guides are shorthand; see the [README quickstart](../../README.md#quickstart) for the commands in your harness.
 
 | Your situation | What the router gives back |
 | --- | --- |
@@ -25,7 +25,7 @@ You invoke `/ask-leankit` yourself; the agent won't reach for it on its own. The
 
 The router names skills; it does not install them. Everything it points at has to be installed for the recommendation to be actionable, and it only knows the promoted skills in this repo.
 
-Tracker-dependent routes such as `triage`, `to-spec`, `to-tickets`, and `wayfinder` need a configured issue tracker. Run [setup-leankit](./setup-leankit.md) only when the selected route lacks required configuration. Local plans and draft reviews need no tracker; whole-spec tracker delivery does.
+Tracker-dependent routes such as `triage`, `to-spec`, `to-tickets`, and `wayfinder` need a configured issue tracker. Run [setup-mykit](./setup-mykit.md) only when the selected route lacks required configuration. Local plans and draft reviews need no tracker; whole-spec tracker delivery does.
 
 ## Flows, not skills
 
@@ -33,7 +33,7 @@ The **flow** is a suggested route, not a mandatory pipeline or permission to inv
 
 ```mermaid
 flowchart TD
-  Router["ask-leankit: verifies, recommends and stops"]
+  Router["ask-mykit: verifies, recommends and stops"]
   Router --> Direct["Recommend direct work for a settled local change"]
   Router --> Planning["Engineering planning: goal or exact artifact"]
   Router --> Triage["triage: incoming issues"]
@@ -144,7 +144,7 @@ The router picks the shortest branch and stops. It opens the context decision tr
 
 **Can it route over my own skills, or another author's?**
 
-No. Three separate proposals have asked for a router that reads your local `skills/` directory and recommends from whatever is installed. `ask-leankit` is not that. It is a map of one set, maintained by hand, and it knows nothing about skills you wrote or installed from elsewhere.
+No. Three separate proposals have asked for a router that reads your local `skills/` directory and recommends from whatever is installed. `ask-mykit` is not that. It is a map of one set, maintained by hand, and it knows nothing about skills you wrote or installed from elsewhere.
 
 **It told me to edit a SKILL.md.**
 
@@ -164,6 +164,6 @@ For the nine removed Elephant-Goldfish commands, use the [replacement requests](
 
 ## Where it fits
 
-`ask-leankit` is a **standalone router** that sits over the whole set. It recommends and stops rather than starting a chain. For integrated planning it points to [engineering planning and review](./egm-protocol.md); [triage](./triage.md) is an on-ramp for incoming work.
+`ask-mykit` is a **standalone router** that sits over the whole set. It recommends and stops rather than starting a chain. For integrated planning it points to [engineering planning and review](./egm-protocol.md); [triage](./triage.md) is an on-ramp for incoming work.
 
 It is a secondary source over the skills it describes. Where the router and a `SKILL.md` disagree, the `SKILL.md` is right.

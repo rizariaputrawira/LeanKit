@@ -14,7 +14,7 @@ See the [top-level README](../../README.md#quickstart) for installation.
 
 - **Live OMP Goldfish review:** Use the full plugin with matching skill and adapter, visible and permitted in an interactive main session, and an authorized supported first-party OpenAI or Codex model. A skills-only install has no adapter.
 - **Live review on another host:** Require proven reviewer isolation and explicit consent to each batch. If required review is unavailable, stop at that gate.
-- **Tracker-backed work:** Use the [configured tracker](./setup-leankit.md). Local plans and reviews don't need one.
+- **Tracker-backed work:** Use the [configured tracker](./setup-mykit.md). Local plans and reviews don't need one.
 - **Routine plans and unchanged approved work:** No live review prerequisite unless review is selected. Execution still needs consent and write permission.
 
 ## What to ask for
@@ -93,4 +93,4 @@ A verified legacy loop report missing only its limit gets one choice of addition
 
 ## Where it fits
 
-This is the standalone entry for planning, proposal review and the related artifact workflows. [to-spec](./to-spec.md) and [to-tickets](./to-tickets.md) use only the proposal gate before publication when it applies, and [implement](./implement.md) uses it for native OMP Plan Review or material decisions outside the approved scope. [implement-spec](./implement-spec.md) is the separate worktree-based delivery route; a request for serial whole-spec delivery does not start it. [ask-leankit](./ask-leankit.md) maps the wider set without starting any of these routes.
+This is the standalone entry for planning, proposal review and the related artifact workflows. [to-spec](./to-spec.md) and [to-tickets](./to-tickets.md) use only the proposal gate before publication when it applies, and [implement](./implement.md) uses it for native OMP Plan Review or material decisions outside the approved scope. [implement-spec](./implement-spec.md) is the separate worktree-based delivery route; a request for serial whole-spec delivery does not start it. [ask-mykit](./ask-mykit.md) maps the wider set without starting any of these routes.

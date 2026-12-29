@@ -33,7 +33,7 @@ How and when you reach for the skill, in two beats that are both effectively alw
 
 ## Prerequisites
 
-Optional: cover the workspace it writes into, prior setup (for example, `setup-leankit` configuring the tracker for `triage`, `to-spec`, and `to-tickets`), or required tooling. Omit the section for a skill that runs anywhere.
+Optional: cover the workspace it writes into, prior setup (for example, `setup-mykit` configuring the tracker for `triage`, `to-spec`, and `to-tickets`), or required tooling. Omit the section for a skill that runs anywhere.
 
 ## <free-form middle>
 
@@ -47,7 +47,7 @@ The questions readers really ask about this skill, each in bold with the answer 
 
 An observed question always beats an invented one, so go and find them before you write any:
 
-- **This repo's issues, when reachable.** `gh issue list --repo rizariaputrawira/leankit --search "<skill-name>" --state all`. A question filed twice is a question the page owes an answer to.
+- **This repo's issues, when reachable.** `gh issue list --repo rizariaputrawira/mykit --search "<skill-name>" --state all`. A question filed twice is a question the page owes an answer to.
 - **`CHANGELOG.md`.** Anything renamed, moved, or behaviourally changed generates a "where did it go?" that the page has to answer.
 
 Where the hunt comes up thin, the section may also carry a question a reader would plainly ask, but **the count stays honest to the evidence**. A well-discussed skill earns six; an obscure one earns one or two, or none at all. Padding a thin skill out to match a rich one is how the section fills with questions nobody has, and an invented question teaches the reader nothing.
@@ -62,9 +62,9 @@ A few bullets naming what the reader sees when the skill is doing its job. The b
 
 Always present. Situate the skill in the system in a sentence or two:
 
-- **Role.** Name it: a **chain step** (`grill-with-docs → to-spec → to-tickets → implement → code-review`), a **run-once setup** (`setup-leankit`), **periodic maintenance** (`improve-codebase-architecture`), or a **reach-for-it-anytime standalone** (`diagnosing-bugs`, `prototype`, `handoff`).
+- **Role.** Name it: a **chain step** (`grill-with-docs → to-spec → to-tickets → implement → code-review`), a **run-once setup** (`setup-mykit`), **periodic maintenance** (`improve-codebase-architecture`), or a **reach-for-it-anytime standalone** (`diagnosing-bugs`, `prototype`, `handoff`).
 - **Neighbours.** Link the one or two siblings that matter and say why.
-- **The map.** Link to `ask-leankit` using `./ask-leankit.md` in engineering or `../engineering/ask-leankit.md` in productivity. The router maps the whole set.
+- **The map.** Link to `ask-mykit` using `./ask-mykit.md` in engineering or `../engineering/ask-mykit.md` in productivity. The router maps the whole set.
 
 </page-template>
 
@@ -84,7 +84,7 @@ Always present. Situate the skill in the system in a sentence or two:
 - `## What it does` states the defining constraint, as plain prose rather than a labelled aside.
 - The page names no author and quotes no author: every claim stands on its own.
 - `## When to reach for it` states invocation mode and the trigger boundary.
-- `## Where it fits` names the role and links to `ask-leankit`.
+- `## Where it fits` names the role and links to `ask-mykit`.
 - A prerequisite (workspace, prior setup, tooling) is stated where one exists, and the section is absent where none does.
 - The middle surfaces the leading word.
 - AI coding terms are used consistently and unfamiliar terms have plain-language explanations or local links.

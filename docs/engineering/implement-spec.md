@@ -18,7 +18,7 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 
 ## Prerequisites
 
-- **A configured tracker.** Reuse existing configuration, including Local Markdown. Start [setup-leankit](./setup-leankit.md) only if required configuration is missing or unusable.
+- **A configured tracker.** Reuse existing configuration, including Local Markdown. Start [setup-mykit](./setup-mykit.md) only if required configuration is missing or unusable.
 - **A verified graph**, as [to-tickets](./to-tickets.md) writes it. It must be nonempty and acyclic, with unique IDs and explicit blockers or confirmed absence of blockers. Unknown edges are not ready.
 - **An authorized fresh non-default branch and exact base.** The integration checkout starts with a clean index and production tree. Identified uncommitted Local Markdown tracker files stay outside implementation commits.
 - **Fresh write-capable subagents with checkout and Git access.** Each ticket needs a separate explicitly prepared Git worktree. Background execution and harness-managed worktrees are not required, and serial delegation works. If these capabilities are unavailable, the skill stops before creating the integration branch and recommends running [implement](./implement.md) one ticket at a time (in Oh My Pi, `/skill:implement`).
@@ -92,4 +92,4 @@ Tests that read gitignored fixtures, local databases, or credentials can silentl
 
 ## Where it fits
 
-`implement-spec` is the worktree-based delivery route for an approved graph. [to-tickets](./to-tickets.md) can draft that graph and [code-review](./code-review.md) checks the landed scope after combined proof. See the [flow map](./ask-leankit.md#flows-not-skills) for single-task and serial whole-spec alternatives.
+`implement-spec` is the worktree-based delivery route for an approved graph. [to-tickets](./to-tickets.md) can draft that graph and [code-review](./code-review.md) checks the landed scope after combined proof. See the [flow map](./ask-mykit.md#flows-not-skills) for single-task and serial whole-spec alternatives.

@@ -5,7 +5,7 @@ description: Use for plans, concepts briefs, drafts/reviews, findings, checklist
 
 # Engineering planning and review
 
-> Modified for leankit from the Apache-2.0 Elephant-Goldfish Model. See [SOURCES.md](./SOURCES.md) and [LICENSE.egm](./LICENSE.egm).
+> Modified for myKit from the Apache-2.0 Elephant-Goldfish Model. See [SOURCES.md](./SOURCES.md) and [LICENSE.egm](./LICENSE.egm).
 
 Select by intent, not mode. Use [the review gate](./ARTIFACTS.md#review-gate) on new concrete proposals before approval, publication or execution. Direct review means review-only; unchanged approved work needs no new review. Main owns artifact and dispatch; callers use only the gate, then return.
 
@@ -24,4 +24,4 @@ Select by intent, not mode. Use [the review gate](./ARTIFACTS.md#review-gate) on
 
 Ask for missing/ambiguous inputs; never pick old work. Use [ARTIFACTS.md](./ARTIFACTS.md) for storage and gates, [REVIEWERS.md](./REVIEWERS.md) for dispatch, [RESOLUTION.md](./RESOLUTION.md) for findings. Explicit deep needs [DEEP-REVIEW.md](./DEEP-REVIEW.md). Missing assets block dependent steps; give exact recovery pointers.
 
-**External model dependencies at use:** Host loader or installed entry (OMP `skill://<name>`, aliases from `omp skill list --json`); else human's exact installed `SKILL.md`. Verify leankit origin, name, model invocation and exclusions. Resolve assets beside entry. Missing/inaccessible/excluded/ambiguous: name helper, request install/locator, stop dependent step. No self-load or guessing.
+**External model dependencies at use:** Host loader or installed entry (OMP `skill://<name>`, aliases from `omp skill list --json`); else human's exact installed `SKILL.md`. Verify myKit origin, name, model invocation and exclusions. Resolve assets beside entry. Missing/inaccessible/excluded/ambiguous: name helper, request install/locator, stop dependent step. No self-load or guessing.

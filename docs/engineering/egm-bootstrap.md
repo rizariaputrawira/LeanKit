@@ -20,7 +20,7 @@ Yes. Supply it explicitly as the contract basename and approve the preview. Exis
 
 **Does it configure the project or initialize OMP?**
 
-No. It writes subtree documentation only; it does not replace `/init` or [setup-leankit](./setup-leankit.md).
+No. It writes subtree documentation only; it does not replace `/init` or [setup-mykit](./setup-mykit.md).
 
 ## It's working if
 
@@ -30,4 +30,4 @@ No. It writes subtree documentation only; it does not replace `/init` or [setup-
 
 ## Where it fits
 
-This is periodic subtree documentation. Follow it with a separately requested [egm-drift-report](./egm-drift-report.md) when you want to check those contracts against code. [ask-leankit](./ask-leankit.md) maps the wider set.
+This is periodic subtree documentation. Follow it with a separately requested [egm-drift-report](./egm-drift-report.md) when you want to check those contracts against code. [ask-mykit](./ask-mykit.md) maps the wider set.

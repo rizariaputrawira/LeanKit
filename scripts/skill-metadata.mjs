@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { parseDocument } from "yaml";
 
 export const coreSkills = Object.freeze([
-  "ask-leankit", "egm-protocol", "grilling", "grill-with-docs", "domain-modeling",
-  "codebase-design", "tdd", "code-review", "diagnosing-bugs", "implement", "pr", "handoff", "setup-leankit",
+  "ask-mykit", "egm-protocol", "grilling", "grill-with-docs", "domain-modeling",
+  "codebase-design", "tdd", "code-review", "diagnosing-bugs", "implement", "pr", "handoff", "setup-mykit",
 ]);
 
 const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;

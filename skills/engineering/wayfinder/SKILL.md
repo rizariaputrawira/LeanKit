@@ -10,7 +10,7 @@ Chart a shared tracker map for an idea too large or uncertain for one session. I
 
 ## Tracker prerequisite
 
-Before tracker access or writes, read the project's tracker pointer or `<project>/docs/agents/issue-tracker.md`, including **Wayfinding operations** for local Markdown too. Never infer a tracker from a remote. Name any missing/unreadable file or conflict and stop tracker work; for setup, offer human-started `setup-leankit` (`/skill:setup-leankit` in OMP; otherwise verify host syntax).
+Before tracker access or writes, read the project's tracker pointer or `<project>/docs/agents/issue-tracker.md`, including **Wayfinding operations** for local Markdown too. Never infer a tracker from a remote. Name any missing/unreadable file or conflict and stop tracker work; for setup, offer human-started `setup-mykit` (`/skill:setup-mykit` in OMP; otherwise verify host syntax).
 
 ## Plan, don't do
 
@@ -60,7 +60,7 @@ Use only `wayfinder:` labels: `wayfinder:<type>` on children, never triage label
 
 HITL resolves only through live exchange: never answer for the human. AFK is agent-driven.
 
-**Load and follow one skill at a time in order.** Use the host loader/installed path; in OMP read `skill://<name>` using the actual alias on collision and LeanKit origin from `omp skill list --json`. Require verified LeanKit provenance, expected name and model-invoked metadata, honor host exclusions, and resolve companions relative to the installed file.
+**Load and follow one skill at a time in order.** Use the host loader/installed path; in OMP read `skill://<name>` using the actual alias on collision and myKit origin from `omp skill list --json`. Require verified myKit provenance, expected name and model-invoked metadata, honor host exclusions, and resolve companions relative to the installed file.
 Without a loader or exposed path, accept the human's exact installed `SKILL.md` path; never guess. Name missing, inaccessible or ambiguous dependencies, request installation or the intended locator, and stop only their dependent steps. Include this contract and any exact locator in research briefs.
 
 | Type | When and how |

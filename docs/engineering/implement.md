@@ -20,7 +20,7 @@ Where the work currently lives decides whether this is the right skill:
 | One concrete behaviour you want test-first, with no spec | [tdd](./tdd.md) directly |
 | Already built, and you want it checked | [code-review](./code-review.md) directly |
 
-You can supply an approved design path or a plan already agreed in the conversation. A local design does not require tracker setup. Ticket references require the tracker configured by [setup-leankit](./setup-leankit.md).
+You can supply an approved design path or a plan already agreed in the conversation. A local design does not require tracker setup. Ticket references require the tracker configured by [setup-mykit](./setup-mykit.md).
 
 For a referenced ticket, open or unknown blockers stop the run before edits; the label alone is not enough. A local approved design or plan needs no tracker. An approved plan or explicit execution request is task consent, not permission to bypass a host's write restrictions:
 
@@ -85,4 +85,4 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 
 ## Where it fits
 
-`implement` delivers one approved task, with [tdd](./tdd.md) at agreed seams and [code-review](./code-review.md) after checks. An eligible ticket is one possible input, not a prerequisite. See the [flow map](./ask-leankit.md#flows-not-skills) for local planning and whole-spec alternatives.
+`implement` delivers one approved task, with [tdd](./tdd.md) at agreed seams and [code-review](./code-review.md) after checks. An eligible ticket is one possible input, not a prerequisite. See the [flow map](./ask-mykit.md#flows-not-skills) for local planning and whole-spec alternatives.

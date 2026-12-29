@@ -31,7 +31,7 @@ The Spec axis needs a spec to exist and be findable. It looks in this order:
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch or feature name.
 4. Asking you.
 
-Tracker references need a configured tracker. Run [setup-leankit](./setup-leankit.md) only when that configuration is missing or unusable. A local design and a Standards-only review need no tracker setup. With no spec, the Spec axis says "no spec available" rather than inventing requirements.
+Tracker references need a configured tracker. Run [setup-mykit](./setup-mykit.md) only when that configuration is missing or unusable. A local design and a Standards-only review need no tracker setup. With no spec, the Spec axis says "no spec available" rather than inventing requirements.
 
 ## The two axes
 
@@ -58,9 +58,9 @@ The **smell baseline** sits under the repo's standards. It is twelve code smells
 
 **What if another command or skill is also named `code-review`?**
 
-Selecting a human command is separate from preserving the exact catalog identifier `code-review` that [implement](./implement.md), [implement-spec](./implement-spec.md) and [integrated execution](./egm-protocol.md) load. Confirm that the selected catalog entry is the leankit Standards and Spec skill.
+Selecting a human command is separate from preserving the exact catalog identifier `code-review` that [implement](./implement.md), [implement-spec](./implement-spec.md) and [integrated execution](./egm-protocol.md) load. Confirm that the selected catalog entry is the myKit Standards and Spec skill.
 
-Use the active catalog to select the leankit entry by identity and disable overlapping copies where supported. If identity cannot be established, report the ambiguity rather than assuming precedence.
+Use the active catalog to select the myKit entry by identity and disable overlapping copies where supported. If identity cannot be established, report the ambiguity rather than assuming precedence.
 
 If you deliberately fork and rename the entry, migrate all named callers and the fork's skill metadata together. Replacing only the managed copy with a renamed fork leaves those callers unable to load `code-review`.
 
@@ -100,4 +100,4 @@ Yes. By default it reviews commits, staged and unstaged changes, and untracked f
 
 ## Where it fits
 
-`code-review` is a fixed-point conformance check, used standalone or after delivery checks. [implement](./implement.md) supplies task evidence; [implement-spec](./implement-spec.md) supplies the landed integration range and requires independent axes. See the [flow map](./ask-leankit.md#flows-not-skills) for bug-only diff review and pre-build proposal review.
+`code-review` is a fixed-point conformance check, used standalone or after delivery checks. [implement](./implement.md) supplies task evidence; [implement-spec](./implement-spec.md) supplies the landed integration range and requires independent axes. See the [flow map](./ask-mykit.md#flows-not-skills) for bug-only diff review and pre-build proposal review.

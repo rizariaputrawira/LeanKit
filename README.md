@@ -1,119 +1,117 @@
-# leankit
+# myKit
 
-Harness-agnostic agent skills for software engineering and everyday workflows, with Oh My Pi as the default and tested path, and GitHub Issues as the default tracker.
-
-[Skill usage](./SKILL-USAGE.md) · [How agents work](./AGENT-WORKFLOW.md)
-
-Based on [upstream skills](https://github.com/mattpocock/skills). The root [LICENSE](./LICENSE) covers original leankit material, while [LICENSE.matt](./LICENSE.matt) retains the upstream MIT notice and [LICENSE.egm](./skills/engineering/egm-protocol/LICENSE.egm) covers Apache-2.0 upstream-derived portions. See [NOTICE](./NOTICE) for scope and other attribution. When redistributing an individual skill, keep its complete directory, including all `LICENSE*` files and `SOURCES.md`.
+Harness-agnostic agent skills for software engineering and everyday workflows.
 
 ## Quickstart
 
-**Breaking change:** The nine named Elephant-Goldfish commands are removed without aliases. Use the [nine replacement requests](./docs/engineering/egm-protocol.md#what-to-ask-for) and remove stale standalone copies when updating. OMP's native `/review` still reviews diffs for introduced bugs.
+Start with a task in your own harness:
 
-Choose the [shortest route for your task](#typical-workflow). A settled spelling fix can go straight to work; local planning and draft review need no tracker. For LeanKit skills, pick one installation route per harness and disable overlapping upstream or copied installs if switching.
+> Use ask-mykit to recommend a workflow for this task: I need to change an API without breaking existing clients.
 
-### Install in Oh My Pi
+The router recommends a direct request or a named skill and stops. To start a user-invoked skill, select it by name in your harness or explicitly ask to run it. If you already know what you need, skip the router. For example: “Plan this API migration with rollback and verification.”
 
-From the `leankit` repository root:
+Local work needs no tracker. If your chosen workflow needs missing project configuration, start `setup-mykit` from your project's root. It recommends GitHub Issues by default; keep an existing tracker or choose another one, including GitLab or local Markdown.
 
-```bash
-omp plugin marketplace add "$PWD"
-omp plugin install leankit@rizariaputrawira
-```
+### Install
 
-Alternatively, if you can access the published repository:
+**After the repository moves to rizariaputrawira/mykit:**
 
 ```bash
-omp plugin marketplace add rizariaputrawira/leankit
-omp plugin install leankit@rizariaputrawira
+npx skills@latest add rizariaputrawira/mykit
 ```
 
-Use one source, not both: they share the marketplace name `rizariaputrawira`. Start a new `omp` session after installation.
-
-To refresh manually, update the catalog and then reinstall the cached plugin. Use the same sequence for existing installs moving to the OMP-native catalog. A catalog update alone does not recopy a local install; the named upgrade reinstalls it even at the same version:
+**From a local checkout, including before the move:**
 
 ```bash
-omp plugin marketplace update rizariaputrawira
-omp plugin upgrade leankit@rizariaputrawira
+npx skills@latest add "/absolute/path/to/mykit"
 ```
 
-In an existing OMP TUI, run `/reload-plugins` to reload the skills.
-
-Run `omp skill list --json` to diagnose discovery. Each `filePath` should point to the leankit cache, not an upstream copy. Expect `hide: true` for `setup-leankit` and `ask-leankit`, and `hide: false` for model-invoked `egm-protocol`. If a bare name resolves to an overlapping installation, disable or remove the overlap, reload, and inspect again.
-
-**Migrating from skills-kit:** The new `leankit@rizariaputrawira` is a separate install ID, not an upgrade of the old ID. For an existing OMP marketplace configuration, first run `omp plugin marketplace update rizariaputrawira`, then install the new ID in the same scope as the old install. If switching to a local checkout, replace the old marketplace source with the local source instead of adding a second source with the same marketplace name.
-
-After the new install succeeds, disable the old ID with `omp plugin disable skills-kit@rizariaputrawira --scope user`. Use `--scope project` for a project-scoped install, and handle every scope where the old ID was installed. Start a new session. For direct installs, replace the old `ask-skills-kit` and `setup-skills-kit` copies or symlinks with the new names. Existing project configuration does not need to be recreated.
-
-Maintainers: run `npm ci` then `npm run check-omp` with OMP on PATH to verify the marketplace locally (tested baseline: 19.4.4).
-
-### Set up your project
-
-When the chosen workflow lacks required project configuration, run `/skill:setup-leankit` from **your project's root**. Setup recommends GitHub Issues unless the project already has a configured tracker. You can explicitly choose GitLab, local Markdown, or another tracker. Existing repo configuration still works after the command rename.
-
-`/skill:<name>` is OMP's syntax for the `/name` labels in the [guides](./docs).
-
-## Other installation routes
-
-The hosted commands below require access to the published `rizariaputrawira/leankit` repository. OMP is the tested runtime and the only marketplace route. Gemini installs the two buckets directly. For Claude Code, Codex, GitHub Copilot and other hosts, use the complete skill directories or `skills.sh` as described below.
+Substitute the actual absolute checkout path, whatever the folder is named. The installer prompts you to choose your harness and skills. Pick one installation route per harness.
 
 <details>
-<summary><strong>Gemini CLI</strong> (manual updates)</summary>
+<summary><strong>Selective installs</strong></summary>
 
-```bash
-gemini skills install https://github.com/rizariaputrawira/leankit.git --path skills/engineering
-gemini skills install https://github.com/rizariaputrawira/leankit.git --path skills/productivity
-```
+Use `--skill=<name>` with either installer source to select a skill by name, `-a <agent>` to select a harness, or `--copy` to install copies. To update hosted installs, use `npx skills@latest update` and rerun `add` to pick up new skills. To update from a checkout, update the checkout and rerun `add` with the same selection.
 
-Re-run both commands to update.
+See [single-skill dependencies](#single-skill-dependencies) before choosing what to install.
 
 </details>
 
 <details>
 <summary><strong>Local checkout or manual skill directories</strong></summary>
 
-From the consuming workspace, run:
+If your harness does not use the interactive installer, copy or link each complete skill directory into the harness's supported location. Keep its directory name, companion files, `agents/openai.yaml` and notices. To update copies, replace them from an updated checkout. Do not overwrite an install from a different source.
 
-```bash
-npx skills@latest add "/absolute/path/to/leankit"
-```
-
-Choose the runner and skills when prompted. Use `-a <agent>` to select a runner, or `--copy` to install copies. Check the [same-scope dependency table](#single-skill-dependencies). To update, update the checkout and rerun the same add command for the same selection.
-
-Alternatively, manually copy each complete skill directory you need from those listed in [the OMP catalog](./.omp-plugin/marketplace.json) to your active harness's supported skill location. Preserve each skill's directory name, assets, `agents/openai.yaml`, and notices. Do not overwrite an existing install from a different source.
+Find the full directories in the [skill index](#reference).
 
 </details>
 
 <details>
-<summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
+<summary><strong>Gemini CLI</strong></summary>
+
+After the repository moves, install each bucket separately:
 
 ```bash
-npx skills@latest add rizariaputrawira/leankit -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+gemini skills install https://github.com/rizariaputrawira/mykit.git --path skills/engineering
+gemini skills install https://github.com/rizariaputrawira/mykit.git --path skills/productivity
 ```
 
-When the installer asks which skills to take, include `setup-leankit` only for routes that need its configuration. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
-
-For selective installs, check [single-skill dependencies](./README.md#single-skill-dependencies).
-
-To install or update a single skill:
-
-```bash
-npx skills@latest add rizariaputrawira/leankit --skill=<name>
-```
-
-```bash
-npx skills@latest update <name>
-```
-
-For separately installed entries, check [single-skill dependencies](./README.md#single-skill-dependencies).
+Rerun both commands to update.
 
 </details>
 
-### Single-skill dependencies
+<details>
+<summary><strong>Oh My Pi</strong></summary>
 
-The 13-skill core is a suggested selection, not a prerequisite: `ask-leankit`, `egm-protocol`, `grilling`, `grill-with-docs`, `domain-modeling`, `codebase-design`, `tdd`, `code-review`, `diagnosing-bugs`, `implement`, `pr`, `handoff`, and `setup-leankit`. Extended is every other catalog entry. Install complete directories and add only the dependencies needed by the branch you choose.
+From the checkout root, regardless of the folder name:
 
-Install dependencies in the same harness and scope before the branch that needs them. In the table, Core means required on the indicated route, not preflight for every input. Select complete directories from either bucket or repeat the `--skill=<name>` recipe for each. The installer does not resolve dependencies. `research` and `prototype` are conditional additions, not substitutes; `ask-leankit` maps the full catalog and asks for installation only when the recommended branch needs it.
+```bash
+omp plugin marketplace add "$PWD"
+omp plugin install mykit@rizariaputrawira
+```
+
+After the repository moves, you can use `omp plugin marketplace add rizariaputrawira/mykit` instead of adding the checkout. Use one source: both share the marketplace name `rizariaputrawira`. Start a new `omp` session after installing.
+
+Run `omp plugin list --json` for the new install's cache path and `omp skill list --json` for discovery. Verify that the entries' `filePath` values are inside the new plugin's cache: `hide: true` for `ask-mykit` and `setup-mykit`, and `hide: false` for `egm-protocol`. Do not assume a bare name belongs to this install if another copy shadows it.
+
+To refresh an existing **myKit** install, update the catalog and then recopy the plugin. A catalog update alone does not recopy a local install; the named upgrade refreshes it even at the same version:
+
+```bash
+omp plugin marketplace update rizariaputrawira
+omp plugin upgrade mykit@rizariaputrawira
+```
+
+Restart OMP or run `/reload-plugins` in the TUI, then check discovery again.
+
+Use `/skill:<name>` for the guides' `/name` labels. User-invoked skills are hidden from model discovery, not from explicit selection. Model dependencies load via `skill://<name>`; verify the installed alias and resolve companions beside that entry. For introduced bugs, native `/review` reviews a diff; it does not review drafts or Standards and Spec conformance.
+
+Use plain-language requests in chat or in native Plan Review (`/plan`); entering `/plan` alone starts no workflow. The `implement` skill also needs `egm-protocol` when using native Plan Review. A live Goldfish review needs the full plugin with matching skill and adapter versions, an interactive main session and a permitted first-party OpenAI/Codex reviewer model. The adapter announces scope, lenses, evidence labels and quota use before dispatch. Skills-only installs do not include the adapter.
+
+#### Switching from an old OMP plugin ID
+
+`mykit@rizariaputrawira` is a separate install, not an upgrade of `leankit@rizariaputrawira` or `skills-kit@rizariaputrawira`. Do not uninstall either predecessor during the switch.
+
+1. Save the current `rizariaputrawira` marketplace source, plugin IDs, scopes, enabled flags and working copies. Use `omp plugin marketplace list` and `omp plugin list --json`; check from each affected project. Keep a copy of the current marketplace and plugin configuration so you can restore the recorded state without re-fetching an old source.
+2. Prove the new source first with a temporary home, no inherited OMP profile and an empty project. Install the new ID there and check its own cache path and all three named entries as above. If the new source cannot be reached or discovery fails, stop; leave working installs unchanged.
+3. In the real installation, update the existing marketplace if its source is still correct, or replace that one source with the verified source. Do not add a second marketplace under the same name. Install the new ID with `omp plugin install mykit@rizariaputrawira --scope user` or `--scope project` from the consuming project, in every scope that has a predecessor. Keep the old installs and their flags until the new install has passed the cache and discovery checks in the affected projects. If coexisting copies make provenance unclear, stop rather than guessing.
+4. After verification, disable each previously enabled old ID with `omp plugin disable <old-id> --scope user` or `--scope project` in its matching scope. Leave previously disabled old entries disabled. If all predecessors were disabled in a scope, leave the new entry disabled there too. Restart and verify discovery for the enabled scopes and compare flags from every affected project.
+5. If any check after changing the real installation fails, restore the saved marketplace source and prior enabled flags in both scopes. Use `omp plugin enable <old-id> --scope user` or `--scope project` only for previously enabled entries, and disable any newly enabled myKit entries in the matching scopes. Recheck both scopes in a fresh session. Do not remove an old install to fix failed discovery.
+
+Maintainers can run `npm ci` and `npm run check-omp` with OMP on PATH (tested baseline: 19.4.4).
+
+</details>
+
+### Updating from an earlier release
+
+For direct installs, replace old `ask-leankit`, `setup-leankit`, `ask-skills-kit` and `setup-skills-kit` copies or links with `ask-mykit` and `setup-mykit`. Update other copied skills from the same source so their references agree. Keep existing project configuration. If you installed an old plugin, use the host-specific switch instructions above rather than upgrading across IDs.
+
+The nine named Elephant-Goldfish commands were retired without aliases. Remove stale standalone copies when updating and use the [nine replacement requests](./docs/engineering/egm-protocol.md#what-to-ask-for).
+
+## Single-skill dependencies
+
+The 13-skill core is a suggested selection, not a prerequisite: `ask-mykit`, `egm-protocol`, `grilling`, `grill-with-docs`, `domain-modeling`, `codebase-design`, `tdd`, `code-review`, `diagnosing-bugs`, `implement`, `pr`, `handoff`, and `setup-mykit`. Extended is every other catalog entry. Install complete directories and add only the dependencies needed by the branch you choose.
+
+Install dependencies in the same harness and scope before the branch that needs them. In the table, Core means required on the indicated route, not preflight for every input. Select complete directories from either bucket or repeat the `--skill=<name>` recipe for each. The installer does not resolve dependencies. `research` and `prototype` are conditional additions, not substitutes; `ask-mykit` maps the full catalog and asks for installation only when the recommended branch needs it.
 
 | Entry | Core | Conditional |
 | --- | --- | --- |
@@ -121,7 +119,7 @@ Install dependencies in the same harness and scope before the branch that needs 
 | `to-spec`, `to-tickets` | | `egm-protocol` for a material proposal before publication |
 | `grill-me` | `grilling` | |
 | `grill-with-docs` | `grilling`, `domain-modeling` | |
-| `implement` | `code-review` | `tdd` at a test-first seam; `egm-protocol` for native OMP Plan Review or a new material decision |
+| `implement` | `code-review` | `tdd` at a test-first seam; `egm-protocol` for a new material decision |
 | `implement-spec` | `tdd` in ticket children; `code-review` on integration | main loads `egm-protocol` for a new material decision; `pr` when a draft PR is authorized |
 | `improve-codebase-architecture` | `codebase-design` | `grilling`, `domain-modeling` after selecting an opportunity |
 | `retro` | `writing-for-agents` | |
@@ -129,22 +127,22 @@ Install dependencies in the same harness and scope before the branch that needs 
 | `triage` | | `grilling`, `domain-modeling` when the request needs fleshing out |
 | `wayfinder` | `grilling`, `domain-modeling` when charting | `research` for research tickets, `prototype` for prototype tickets, and installed model-invoked skills a ticket explicitly names |
 
-Start `setup-leankit` and other human-started next steps through the host's mechanism only when the workflow calls for them. `ask-leankit` passively reads the entry it recommends; it does not require installing the entire kit.
+Start `setup-mykit` and other human-started next steps through the host's mechanism only when the workflow calls for them. `ask-mykit` passively reads the entry it recommends; it does not require installing the entire kit.
 
-Only live OMP Goldfish review needs the full plugin with matching skill and adapter versions, an interactive main session, and a permitted first-party OpenAI/Codex reviewer model. Restart after plugin installation or update. The adapter announces scope, lenses, evidence labels and quota use before dispatch. Portable review requires proven isolation and explicit per-batch consent. Missing or incomplete coverage blocks a required gate, not a routine skip.
+Portable review requires proven isolation and explicit per-batch consent. Missing or incomplete coverage blocks a required gate, not a routine skip.
 
 ## Typical workflow
 
 | If you want to… | Start here |
 | --- | --- |
 | Fix settled, authorized small work | Ask directly, e.g. “Fix the spelling in `README.md`.” No workflow or tracker needed. |
-| Get a recommendation only | Start `/skill:ask-leankit`. It recommends a direct request or named skill without running it. |
-| Plan a migration or review a draft | Ask “Plan this API migration with rollback and verification” or “Review `design.md` before coding.” The former challenges design and readiness when required; the latter is staged review only by default. Either can use ordinary chat or native OMP `/plan`; entering `/plan` alone starts neither. |
-| Find introduced bugs in a diff | Run native OMP `/review`. |
+| Get a recommendation only | Ask “Use `ask-mykit` to recommend a workflow for this task.” |
+| Plan a migration or review a draft | Ask “Plan this API migration with rollback and verification” or “Review `design.md` before coding.” The former challenges design and readiness when required; the latter is staged review only by default. |
+| Find introduced bugs in a diff | Ask “Review the diff from `main` for introduced bugs only. Report findings without editing files.” |
 | Check Standards and Spec conformance | Ask for [code-review](./docs/engineering/code-review.md) with a commit, branch, tag or merge-base and the applicable spec. |
-| Build one approved task or eligible ticket | Start `/skill:implement`. |
+| Build one approved task or eligible ticket | Start `implement` by name. |
 | Deliver an approved spec on one branch without concurrent writers | Ask “Deliver `<spec>` serially.” |
-| Deliver an approved spec through ticket worktrees | Start `/skill:implement-spec` when delegated checks are compatible. Eligible tickets can run in parallel; integration is serial. |
+| Deliver an approved spec through ticket worktrees | Start `implement-spec` by name when delegated checks are compatible. Eligible tickets can run in parallel; integration is serial. |
 
 See [example requests](./SKILL-USAGE.md) and the [delivery choices](./AGENT-WORKFLOW.md#work-that-spans-sessions).
 
@@ -152,10 +150,9 @@ See [example requests](./SKILL-USAGE.md) and the [delivery choices](./AGENT-WORK
 
 **User-invoked** skills run only when a human explicitly starts the named skill, either by selecting it in the host or explicitly asking to run it by name. An automatic host match or another skill's recommendation is not a human start. If loaded implicitly or by another workflow, the agent recommends the skill and stops before executing it. Passive reading, as the router does to describe a skill, is not invocation.
 
-Invocation metadata is host-specific discovery policy, not a universal execution gate. In OMP, `disable-model-invocation: true` hides user-invoked descriptions from model discovery, but explicit `/skill:<name>` commands (when enabled) and `skill://<name>` remain available. Other hosts can interpret or omit this metadata differently; the human-start contract still applies.
+Invocation metadata is host-specific discovery policy. A host can hide, expose or omit metadata without changing the human-start contract.
 
-**Model-invoked** skills can be invoked by you or reached automatically by the agent. Dependencies load through `skill://<name>` in OMP or the active host's loader or exposed installed path. If neither is exposed, an exact installed `SKILL.md` path supplied by the human can identify the dependency. Verify its name and model-invoked metadata, honor known host exclusions, and resolve companions relative to that installed file. If the dependency is missing, inaccessible, or ambiguous, name it and request installation or the intended path before the dependent step.
-
+**Model-invoked** skills can be invoked by you or reached automatically by the agent. Load dependencies through the active host's loader or exposed installed path. If neither is exposed, an exact installed `SKILL.md` path supplied by the human can identify the dependency. Verify its name and model-invoked metadata, honor known host exclusions, and resolve companions relative to that installed file. If the dependency is missing, inaccessible, or ambiguous, name it and request installation or the intended path before the dependent step.
 
 ### Engineering
 
@@ -163,11 +160,11 @@ Skills for day-to-day software engineering.
 
 **User-invoked**
 
-- **[ask-leankit](./skills/engineering/ask-leankit/SKILL.md)**: Recommend the shortest direct request or named skill without running it.
+- **[ask-mykit](./skills/engineering/ask-mykit/SKILL.md)**: Recommend the shortest direct request or named skill without running it.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
-- **[setup-leankit](./skills/engineering/setup-leankit/SKILL.md)**: Configure the issue tracker, triage labels, and domain docs when a chosen workflow lacks required configuration.
+- **[setup-mykit](./skills/engineering/setup-mykit/SKILL.md)**: Configure the issue tracker, triage labels, and domain docs when a chosen workflow lacks required configuration.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Synthesize settled decisions into a durable spec and write it to the configured tracker after approval.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Slice settled inputs into tracer-bullet tickets with verified blocking edges on the configured tracker.
 - **[implement](./skills/engineering/implement/SKILL.md)**: Build one approved task or eligible ticket with scoped checks and conformance review, uncommitted by default.
@@ -205,3 +202,7 @@ General workflow tools, not code-specific.
 
 - **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
+
+## Licensing
+
+Based on [upstream skills](https://github.com/mattpocock/skills). The root [LICENSE](./LICENSE) covers original myKit material, while [LICENSE.matt](./LICENSE.matt) retains the upstream MIT notice and [LICENSE.egm](./skills/engineering/egm-protocol/LICENSE.egm) covers Apache-2.0 upstream-derived portions. See [NOTICE](./NOTICE) for scope and other attribution. When redistributing an individual skill, keep its complete directory, including all `LICENSE*` files and `SOURCES.md`.

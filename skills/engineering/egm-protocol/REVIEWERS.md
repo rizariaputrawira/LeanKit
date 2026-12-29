@@ -1,6 +1,6 @@
 # Goldfish reviewers
 
-> Modified for leankit from the Apache-2.0 Elephant-Goldfish Model reviewer roles and standards. See [SOURCES.md](./SOURCES.md) and [LICENSE.egm](./LICENSE.egm).
+> Modified for myKit from the Apache-2.0 Elephant-Goldfish Model reviewer roles and standards. See [SOURCES.md](./SOURCES.md) and [LICENSE.egm](./LICENSE.egm).
 
 ## Prepare the batch
 
@@ -38,7 +38,7 @@ For absent readiness record `not applicable` with reason; never invent steps. Mi
 
 Resolve ambiguity/new access first. Explicit resume rechecks full revision; stale/rejected prep stops.
 
-**OMP:** Require interactive main and matching, permitted `leankit_goldfish`; verify schema, lenses, tool/history isolation. Unmet: name requirement, mark affected jobs `not run`, coverage incomplete; stop, no content or fallback. Otherwise announce scope, lenses, evidence labels and separate authorized first-party OpenAI/Codex quota; dispatch only via adapter without dialog. Honor refusal/interruption.
+**OMP:** Require interactive main and matching, permitted `mykit_goldfish`; verify schema, lenses, tool/history isolation. Unmet: name requirement, mark affected jobs `not run`, coverage incomplete; stop, no content or fallback. Otherwise announce scope, lenses, evidence labels and separate authorized first-party OpenAI/Codex quota; dispatch only via adapter without dialog. Honor refusal/interruption.
 
 `{ snapshots: string[], jobs: [{ id, lens, snapshot: { label, textIndex }, evidence, criteria }] }`
 
