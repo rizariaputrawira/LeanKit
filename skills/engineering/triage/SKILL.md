@@ -63,7 +63,7 @@ Query three buckets, oldest first: unlabeled, `needs-triage`, and `needs-info` w
 
 ## Quick state override
 
-Honor direct state instructions. Confirm planned role changes, comment and close, then act; skip grilling. For `ready-for-agent` without grilling, ask if they want to write a brief.
+Honor direct state instructions; skip grilling. Use the Apply outcome table and confirm only the applicable role change and actions. For `ready-for-agent`, ask whether to write the brief. For `needs-info`, post notes without closing. For `wontfix`, confirm the subtype and follow its rules, commenting before closing. Other states do not close; `ready-for-human` never implies merge.
 
 ## Needs-info template
 

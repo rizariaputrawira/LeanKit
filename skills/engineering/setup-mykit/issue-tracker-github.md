@@ -32,4 +32,4 @@ Publish/fetch tickets as issues, using the commands above.
 - Child: native sub-issue with `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`); with no sub-issues, add to map task list and start child body with `Part of #<map>`.
 - Frontier: list open, unassigned children in map order (`gh api --paginate repos/{owner}/{repo}/issues/<map>/sub_issues`, or the task list). Take the first whose native and textual blockers are all verified closed.
 - Claim before work: `gh issue edit <n> --add-assignee @me` (driving dev).
-- Resolve: `gh issue comment <n> --body "<answer>"`, `gh issue close <n>`, index linked gist under Decisions so far.
+- Resolve: `gh issue comment <n> --body "<answer>"`, `gh issue close <n>`, then insert `- [title](link): gist` inside `## Decisions so far`, using the child issue URL.

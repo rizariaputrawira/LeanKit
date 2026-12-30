@@ -26,7 +26,7 @@ The interview is two exchanges, and then it stops.
 - **Who is it going to?** Their role, their expertise, their relationship to you. This sets the tone and how much context the document has to carry. An outside client needs orienting; a teammate does not.
 - **What do you need back?** The concrete decisions or facts you can't resolve alone. This becomes the checklist for the finished document. Every item you name gets a question aimed at it.
 
-Everything after that is drafting. The skill writes the file to `to-questionnaire-<slug>.md` in the current directory. There is no setup, no workspace, and nothing to configure.
+Everything after that is drafting. The skill creates `to-questionnaire-<slug>.md` in the current directory without overwriting anything, adding a numeric suffix on a generated-name collision. It reports a completed path only after verifying the written bytes. There is no setup.
 
 ## The document
 

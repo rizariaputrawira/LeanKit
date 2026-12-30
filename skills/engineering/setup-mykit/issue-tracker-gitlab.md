@@ -39,4 +39,4 @@ Publish/fetch tickets as issues, using the commands above.
 - Child: use parent link above and label `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`).
 - Frontier: `glab api projects/:id/issues/<map>/links`; take first open, unassigned `wayfinder:<type>` child in map order with all blockers verified closed. Read child `is_blocked_by` links and textual `Blocked by` refs. Unknown/conflicting evidence blocks.
 - Claim before work: `glab issue update <n> --assignee <username>` (driving dev).
-- Resolve: `glab issue note <n> --message "<answer>"`, `glab issue close <n>`, index linked gist in Decisions so far.
+- Resolve: `glab issue note <n> --message "<answer>"`, `glab issue close <n>`, then insert `- [title](link): gist` inside `## Decisions so far`, using the child issue URL.

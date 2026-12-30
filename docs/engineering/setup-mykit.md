@@ -37,11 +37,11 @@ You commit all of it as markdown. There is no user-level or global mode. The con
 
 ## The three decisions
 
-It starts each section with the recommended answer, using your stated workflow where known. Most runs need only two confirmations.
+Setup recommends label and domain defaults where applicable. It confirms a usable tracker or asks you to choose without ranking or preselecting an option. It verifies only your affirmative choice; missing support stops that option, and silence or cancellation leaves it unselected.
 
 | Decision | What it proposes | When it asks |
 | --- | --- | --- |
-| **Issue tracker** | the existing configured tracker, otherwise GitHub Issues, even with no remote | always; a GitLab remote or `.scratch/` convention is evidence, not a selection |
+| **Issue tracker** | confirm usable configuration or choose Local Markdown, GitHub Issues, GitLab or Other (custom) | always; conflicts require a decision, and remotes and `.scratch/` are evidence only |
 | **Triage labels** | preserve an existing mapping, otherwise keep the five canonical names (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) | for `triage` or remote `to-tickets` with `ready-for-agent`; if the intended uses are unknown, setup asks about them |
 | **Domain docs** | single-context: one `GLOSSARY.md` plus `docs/adr/` at the root | only if it finds several bounded contexts, and then it offers a multi-context `GLOSSARY-MAP.md` |
 
@@ -56,7 +56,9 @@ The tracker options:
 | **Local markdown** | files under `.scratch/<feature>/` in this repo | nothing, not even a remote |
 | **Other** | wherever you say | one paragraph from you describing the workflow |
 
-The first three ship as templates. Local Markdown is a full option, not a fallback. You can choose it with or without a remote.
+GitHub, GitLab and Local Markdown ship as templates. You can choose Local Markdown with or without a remote.
+
+Setup inspects legacy `CONTEXT.md` and `CONTEXT-MAP.md` and their references. It previews moves and link updates only for actual domain glossaries or maps with free destinations. Agent instructions, mixed-use files and occupied destinations are reported and left untouched.
 
 "Other" is a full option too. It is how Jira, Linear, Azure DevOps and Beads all work. You describe the workflow, the skill records your prose in `docs/agents/issue-tracker.md`, and the downstream skills follow the prose. Users have already built this: a Jira-over-MCP variant, a Gitea CLI shaped like `gh`, a hand-built local dashboard.
 

@@ -54,7 +54,7 @@ Place each visual next to the text it supports. Keep only calls, files, props, s
 
 ### Evidence
 
-Show concrete before/after: prefer screenshots for visual work when available, otherwise execution (test results/console output). Give the exact test that fails then passes in pseudocode.
+Report only observed before/after results: prefer screenshots for visual work, otherwise actual execution output. Give exact red/green test pseudocode only if both ran. Mark absent before evidence and each pending check explicitly; pending proof is not overall success.
 
 ### Merge Danger
 

@@ -41,8 +41,8 @@ Find all documented rules, including `CODING_STANDARDS.md`/`CONTRIBUTING.md` whe
 
 All children fresh, inherited chat off if supported. Each brief: “Work read-only. Perform the requested sections directly. No writes, `code-review` invocation, delegation or nested tasks.” Include fixed point and exact evidence for the selected route only: scoped target pairs, or diff commands and commit list. OMP: live `task`, shared `context` + `tasks[]` with `solutionSpace` per child, flat calls if no batch, one-element `steps` only if offered. Omit model/agent overrides. Consume inline/auto-delivered results, blocking `wait` if available, otherwise end turn until delivery. Never poll; `agent://<id>` only to recover an artifact or truncated result. Else use host delivery.
 
-- **Standards** (≤400 words): use documented rules and pasted smell table. Cite file/hunk plus standards file and rule; distinguish documented breaches from named possible smells with quoted hunks. Repo rules win; skip tool-enforced items.
-- **Spec** (≤400 words): use supplied spec path/body. Report missing/partial requirements, scope creep or wrong implementation; quote the spec line for every finding.
+- **Standards**: use documented rules and pasted smell table. Cite file/hunk plus standards file and rule; distinguish documented breaches from named possible smells with quoted hunks. Repo rules win; skip tool-enforced items.
+- **Spec**: use supplied spec path/body. Report missing/partial requirements, scope creep or wrong implementation; quote the spec line for every finding.
 
 ### 5. Aggregate
 

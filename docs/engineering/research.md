@@ -24,7 +24,7 @@ The line between `research` and `grill-with-docs` is the **shelf life of what co
 
 The reading can run in a fresh write-capable subagent, in the background when the host supports it. If delegation is unavailable or native policy prohibits one-off delegation, or research is already running in a child, the same job runs directly. Either way it writes one cited Markdown file. Research is legwork, not a decision you outsource.
 
-In standalone use, the caller can supply the path; otherwise use the repo's notes convention. In [planning](./egm-protocol.md), write the cited note to exact permitted scratch (`local://` planning storage in OMP `/plan`), then verify the file before carrying claims into the plan. If there is no authorized destination, pause on the question. A citation in a plan does not mean a repo note was written.
+In standalone use, supply an exact path or let the agent use the repo's notes convention. In [planning](./egm-protocol.md), use permitted scratch. The writer creates the file without replacing an existing entry and reports success only after exact readback. Generated names can take a numeric suffix; an occupied exact path needs a new choice. If exclusive creation or a verified write isn't possible, expect a blocker and any partial path, not a completed note.
 
 ## Common questions
 

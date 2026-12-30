@@ -26,7 +26,7 @@ The **design tree** is the model of the subject: decisions with decisions hangin
 
 For independent bounded decisions in a frontier, a host with interactive forms can present one form for the round. Open-ended questions and hosts without forms use numbered, titled questions with a recommended answer. A cancelled or timed-out form does not settle a decision or advance the interview.
 
-The other half of the design is the split between facts and decisions. Facts are the skill's own job. When a frontier question needs something the environment can settle, the agent prefers a fresh sub-agent for separable investigation and otherwise uses its own tools rather than asking you. Decisions are yours, and the agent must wait for them. An agent running `grilling` that answers its own decisions has broken the skill. The session ends when the frontier is empty. The agent then waits for you to confirm a shared understanding before it acts on what you agreed.
+Facts are the skill's job; decisions are yours. The agent settles the round's lookups first, using a fresh subagent for separable work or local tools otherwise, then recalculates which questions it can ask. Unavailable facts leave dependent decisions explicitly unresolved. The interview is complete only when required facts and decisions are settled. The agent still waits for you to confirm shared understanding before acting.
 
 The frontier has one limit. The agent chooses it by judgement; it does not compute it from a graph. So it can put two questions in one round and only later find that one answer should have changed the other. The only guard is to tell it. That reopens the affected branch in the next round.
 

@@ -78,6 +78,8 @@ Review leaves are fresh even inside the authoring session, with inherited conver
 
 Match the evidence to the question. `implement` checks one task against its requirements. Whole-spec delivery checks the integration range after combined proof to catch interactions between slices. A standalone review does not require both passes.
 
+Each axis retains its supported findings and citations without a word cap. A missing required section leaves that axis incomplete.
+
 **Can I trust the findings?**
 
 Not without checking. Sub-agent output is a hypothesis, not evidence. One team reported a dozen breaking changes that prose-based reviews had missed. The skill combines the two reports as they are, or lightly cleaned. It does not re-verify each claim against the files, so a finding can cite the wrong location or overstate an impact. Read the citation on each finding before you act on it. The skill requires every finding to carry a citation (a standards rule, a smell plus its hunk, or a spec line), and that is what makes the findings checkable.

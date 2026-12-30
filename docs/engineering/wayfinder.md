@@ -34,11 +34,11 @@ The map has five sections:
 
 - **Destination.** What the end of this map looks like. You name it first, before any ticket exists, because the destination fixes the scope you measure every ticket against.
 - **Notes.** Standing context and any research-to-decision links that are not ready yet.
-- **Decisions so far.** One line per closed ticket, each with a link to where the detail lives.
+- **Decisions so far.** A linked title and one-line gist per resolved decision, indexed here even when fog remains below. Excluded tickets go only under **Out of scope**, with a reason.
 - **Not yet specified.** This is the **fog of war**: decisions you can tell are coming but cannot yet phrase sharply. The test for fog versus ticket is whether you can state the question precisely *now*, not whether you can answer it. When you resolve a ticket, the fog ahead of it clears, and anything you can now specify graduates into a new ticket.
 - **Out of scope.** Work beyond the destination. Fog only gathers *toward* the destination, so out-of-scope work stays closed and never graduates.
 
-The **frontier** is the set of open, unblocked, unclaimed tickets (the edge of the known). A session claims a ticket by assigning it to itself before it does any work. The assignee *is* the claim, so concurrent sessions skip that ticket. Sessions refer to tickets by name, never by a bare `#42`, because a wall of issue numbers is hard to read in narration.
+The **frontier** is the set of open, unclaimed map tickets with closed blockers. Wayfinder checks eligibility immediately before selection and claim, then verifies it still owns the eligible ticket before working. Competing workers need a verified conditional claim or one designated serial claimant; ordinary assignment alone is not enough. An ineligible named ticket never gets silently replaced. Sessions refer to tickets by title, not bare numbers.
 
 An empty frontier is not the same as a cleared map:
 

@@ -1,6 +1,6 @@
 ## What it does
 
-You type `wait-what` when you did not understand a message. The agent then re-pitches what it just said. It adds the context you were missing, writes in plain English, and uses the vocabulary from your project's `GLOSSARY.md`.
+You type `wait-what` when you did not understand a message. The agent adds missing context and re-pitches in plain English. It uses the relevant project glossary when one exists; otherwise it explains without setup.
 
 The skill is three lines long. That is the design, not an unfinished draft. Skills against verbosity usually fail because they grow too long. A four-hundred-line concision skill still leaves the model verbose, because the model copies the length of the skill, not its request. This one has a single precise leading word and nothing else.
 

@@ -32,7 +32,9 @@ In-scope debugging and test fixes continue without another design round. If a ma
 
 ## What one run does
 
-A run records the starting commit and target contents before editing, applies [tdd](./tdd.md) at agreed seams, and runs scoped checks. It passes the base, explicit spec when supplied, and target before/after evidence to [code-review](./code-review.md). With both axes available, a complete text change of at most 300 added-plus-deleted lines and 5 files normally uses one fresh child with separate report sections. Larger or unmeasurable changes and explicit independent reviews use separate fresh children.
+A run records the starting commit and target contents. Before behavior edits it loads [tdd](./tdd.md), agrees on any missing or changed public seam, and observes the intended failing test before the fix. Without a faithful automated seam it explains the limit and uses repeatable inspection only if automation isn't mandatory.
+
+It runs scoped final checks and gives [code-review](./code-review.md) the base, explicit spec when supplied, and target before/after evidence. With both axes available, a complete text change of at most 300 added-plus-deleted lines and 5 files normally uses one fresh child with separate report sections. Larger or unmeasurable changes and explicit independent reviews use separate fresh children.
 
 For web UI changes, scoped verification includes exercising the changed flow in a browser. OMP can run [Playwright CLI](https://playwright.dev/docs/getting-started-cli) directly through its shell without MCP, so it can check the resulting UI state and capture screenshots for visual review.
 

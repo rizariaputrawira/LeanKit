@@ -10,7 +10,7 @@ Start with a task in your own harness:
 
 The router recommends a direct request or a named skill and stops. To start a user-invoked skill, select it by name in your harness or explicitly ask to run it. If you already know what you need, skip the router. For example: “Plan this API migration with rollback and verification.”
 
-Local work needs no tracker. If your chosen workflow needs missing project configuration, start `setup-mykit` from your project's root. It recommends GitHub Issues by default; keep an existing tracker or choose another one, including GitLab or local Markdown.
+Local work needs no tracker. If your chosen workflow needs missing project configuration, start `setup-mykit` from your project's root. Confirm an existing tracker or choose Local Markdown, GitHub Issues, GitLab or a custom workflow. There is no default.
 
 ### Install
 
@@ -119,7 +119,7 @@ Install dependencies in the same harness and scope before the branch that needs 
 | `to-spec`, `to-tickets` | | `egm-protocol` for a material proposal before publication |
 | `grill-me` | `grilling` | |
 | `grill-with-docs` | `grilling`, `domain-modeling` | |
-| `implement` | `code-review` | `tdd` at a test-first seam; `egm-protocol` for a new material decision |
+| `implement` | `tdd` before behavior edits; `code-review` after checks | `egm-protocol` for a new material decision |
 | `implement-spec` | `tdd` in ticket children; `code-review` on integration | main loads `egm-protocol` for a new material decision; `pr` when a draft PR is authorized |
 | `improve-codebase-architecture` | `codebase-design` | `grilling`, `domain-modeling` after selecting an opportunity |
 | `retro` | `writing-for-agents` | |

@@ -32,6 +32,8 @@ When this skill helps author an [engineering plan](./egm-protocol.md), the plan 
 
 ## Two artifacts, two bars
 
+Qualify a generic term by owner only when meanings collide in one bounded context: `Message Action` and `Payment Action`. In separate contexts, each glossary can say `Action`.
+
 The glossary and the ADR have different bars. Most of the trouble with this skill comes from mixing them up.
 
 | | `GLOSSARY.md` | `docs/adr/NNNN-slug.md` |
