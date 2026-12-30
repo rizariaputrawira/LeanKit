@@ -14,21 +14,21 @@ Run only on explicit human selection or request by name; otherwise recommend and
 
 - Check sanitized remote hosts/paths (candidates only, no credentials), `.scratch/` and prior `docs/agents/` config.
 - Find `## Agent skills` and imports in root `AGENTS.md`, `CLAUDE.md` and loaded in-repo files. Verify loading by host evidence or exact path confirmation, not existence; verified imports count. In OMP use `<repo-rules>` or ask the user to check `/context` (`.omp/AGENTS.md` can shadow root).
-- Check root `GLOSSARY.md`, `GLOSSARY-MAP.md`, legacy `CONTEXT.md`/`CONTEXT-MAP.md`, `docs/adr/` and `src/*/docs/adr/`. Identify distinct bounded contexts. Offer `git mv` of legacy names to `GLOSSARY` names and update `docs/agents/domain.md`.
+- Check root `GLOSSARY.md`, `GLOSSARY-MAP.md`, `docs/adr/`, `src/*/docs/adr/` and bounded contexts. Inspect legacy `CONTEXT.md`/`CONTEXT-MAP.md` contents and references. Preview `git mv` and link updates (including `docs/agents/domain.md`) only for actual glossary/maps with free matching destinations. Report and leave instructions, mixed use and collisions untouched.
 - Note planned `triage` or remote `to-tickets` use. Establish `triage` availability by positive host evidence (e.g. OMP passive `skill://triage` read), not catalog omission, inaccessibility or sibling folders.
 
 ### 2. Present findings and ask
 
-Summarize existing/missing config. Ask section by section, recommendation first.
+Summarize existing/missing config. Ask section by section, recommendation first except Section A without usable config.
 
-**Section A: Issue tracker.** Recommend existing config, else GitHub Issues via `gh` even without a GitHub remote. Show evidence and alternatives; require confirmation.
+**Section A: Issue tracker.** Confirm a usable existing tracker; resolve config conflicts explicitly. Otherwise present the four choices unranked and unselected; use plain text if the host forces a default. Remotes and `.scratch/` are evidence only. Wait for an affirmative choice (silence/cancel stops); verify only that option before drafting `docs/agents/issue-tracker.md`.
 
-| Choice | Verify before drafting `docs/agents/issue-tracker.md` |
+| Choice | Verification |
 | --- | --- |
-| GitHub | Confirm target; ask which if multiple or for URL if none. [Verify](./issue-tracker-github.md#conventions) and record `nameWithOwner`. For ambiguous default or fork resolving to parent, ask the human to run `gh repo set-default <owner>/<repo>` and reverify. |
+| Local Markdown | Confirm `.scratch/<feature>/`; no hosted checks. |
+| GitHub Issues | Confirm target; ask which if multiple or for URL if none. [Verify](./issue-tracker-github.md#conventions) and record `nameWithOwner`. For ambiguous default or fork resolving to parent, ask the human to run `gh repo set-default <owner>/<repo>` and reverify. |
 | GitLab | Confirm and [verify](./issue-tracker-gitlab.md#verify-the-intended-project) full host/project including subgroups. Fill `Intended GitLab project: <host>/<namespace>/<project>` in draft and saved config. |
-| Local Markdown | `.scratch/<feature>/`, suitable for solo/no remote. |
-| Other (e.g. Jira, Linear) | Draft from the user's one-paragraph workflow. |
+| Other (custom) | Use the user's supplied workflow and its verification. |
 
 GitHub/GitLab require a matching remote. Ask the human to wire missing remotes (`git init` if needed; `git remote add origin <url>` only if `origin` is free). Don't add remotes, set defaults or create projects. Stop on missing tooling/access, disabled issues or identity mismatch; name the prerequisite. Switch only by explicit selection. Leave the PR/MR surface flag off.
 

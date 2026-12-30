@@ -19,7 +19,7 @@ Call out conflicting usage immediately: “The glossary defines cancellation as 
 
 ### Sharpen fuzzy language
 
-Offer canonical terms for overloaded words: “By account, do you mean Customer or User?”
+Offer canonical terms for overloaded words: “By account, do you mean Customer or User?” Qualify generic nouns by owner only when meanings compete within one bounded context (`Message Action`, `Payment Action`). In distinct contexts, `Action` can suffice.
 
 ### Discuss concrete scenarios
 

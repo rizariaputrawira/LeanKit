@@ -38,6 +38,8 @@ Every triaged item ends with exactly one category role and one state role. There
 
 That is the whole vocabulary. The rule of exactly one state role per item keeps the queries simple. The states are also the most-requested area of the skill. Users have asked for a state for work that is specified but blocked on another issue, a `deferred` state for work that waits on a future trigger, and a terminal `implemented` state. None of those has shipped. See the questions below.
 
+A direct state override skips grilling, not confirmation. It asks whether to write a `ready-for-agent` brief, leaves `needs-info` open after posting notes, and never treats `ready-for-human` as merge permission.
+
 `wontfix` has three cases. The difference matters because only one of them writes to the knowledge base:
 
 | Why you're closing it | What happens |

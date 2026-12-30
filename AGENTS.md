@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-myKit ships harness-agnostic agent workflows for software engineering and everyday tasks. Oh My Pi (OMP) is the tested marketplace route; GitHub Issues is the default tracker. The repository ships prompts and their companion files, not an application.
+myKit ships harness-agnostic agent workflows for software engineering and everyday tasks. Oh My Pi (OMP) is the tested marketplace route. Tracker workflows use confirmed project configuration; there is no default provider. The repository ships prompts and their companion files, not an application.
 
 ## Architecture & Data Flow
 

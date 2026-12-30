@@ -7,12 +7,12 @@ If you are already assigned research as a child, perform the job below directly.
 
 For a child, disable inherited conversation when supported and include the question, any supplied output path, the job below, and this guard: "Perform the research and write the note directly. Do not invoke research or spawn another agent."
 
-In OMP use the live `task` schema and the configured default agent, not a read-only scout. Use one item in `tasks[]` with `solutionSpace` when batching is offered; otherwise use a flat task or a one-element `steps` array when that schema is offered. Consume an inline result or automatic background delivery. Use `wait` only when blocked and available; otherwise end the turn for delivery. Never poll. Use `agent://<id>` only for artifact or truncated-output recovery. Elsewhere use the host's supported result mechanism.
+OMP: use live `task`, default write-capable agent, one `tasks[]` item with `solutionSpace` or supported flat/one-element `steps` call. Consume inline/automatic results, use `wait` only if blocked and offered, else end turn. Never poll; `agent://<id>` only recovers artifacts/truncation. Otherwise use host delivery.
 
 The direct job:
 
 1. Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it.
-2. Write the findings to a single Markdown file, citing each claim's source.
-3. Use the caller's output path if provided. Otherwise save it where the repo already keeps such notes; match the existing convention, and if there is none, put it somewhere sensible.
+2. Draft one Markdown note, citing each claim's source. Use the caller's exact path if given; otherwise use the repo's notes convention or a sensible destination.
+3. The writer must create the file exclusively without following or replacing an existing entry; stop if exclusive creation is unavailable. For generated names retry only collisions (`note.md`, `note-2.md`, `note-3.md`, …). If an exact path is occupied (including live or dangling symlinks), ask for a new path. Require a successful full write and byte-identical readback against the intended content. On short/failed write or failed/mismatched readback, preserve and report any partial path; no retry or success.
 
-Report the path only after checking that the file exists. If a started child fails, report the error and any partial path; do not launch another run or count its file as complete.
+Report success only on verified write and readback, including the child's explicit confirmation and path. If a started child fails, times out or returns incomplete proof, report the error and any partial path; do not launch another run.

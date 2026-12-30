@@ -40,7 +40,9 @@ For example, A and B can start while C is blocked by A. If A pauses for a decisi
 
 After all tickets land, combined checks run in the integration checkout at the exact landed tip, before separate Standards and Spec reviews even for small diffs. Reviewers get the original base, exact spec and scoped before/after evidence from the landed range, not unrelated dirty tracker files. Corrections go through the same worktree, landing and proof gates. Incomplete proof or review preserves the branch and recovery evidence and blocks marking ready or closing tickets.
 
-An early draft PR may open with separate authorization after the first verified landing, when the branch is ahead of the target. A draft is not approval to mark it ready or close tickets; both also require final proof and conformance. Pushes, draft creation or updates, comments, marking ready and tracker closure each require permission; tracker convention sets the method, not the permission. If publication stops partway through, reconcile the recorded remote state before resuming.
+A separately authorized early draft may open after the first verified landing ahead of target. After final proof and conformance, an authorized refresh preserves your text and authorized closing references. Publication proceeds in order: body update, Standards/Spec comment, then ready, skipping unrequested actions. A stale body blocks comment or ready without update permission.
+
+Each remote action needs its own permission and a verified destination. If publication stops midway, the agent reads back completed and pending actions before resuming; changed tip or body stops the retry. Local-only delivery ends with local proof.
 
 Implementers talk to the orchestrator through [context pointers](./reference-terms.md#context-pointer) (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries. This keeps each subagent's prompt small and leaves room in the orchestrator's window for the graph.
 
