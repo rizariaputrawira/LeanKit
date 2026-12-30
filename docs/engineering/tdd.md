@@ -1,6 +1,6 @@
 ## What it does
 
-`tdd` builds a feature or fixes a bug test-first: one failing test, then just enough code to pass it, then the next behaviour. It carries the standards that make that loop produce tests worth keeping: what a good test is, where tests go, what mocks are for, and the three anti-patterns that make a suite worthless.
+`tdd` builds a feature or fixes a bug test-first: one failing test, then just enough code to pass it, then the next behaviour. It carries the standards that make that loop produce tests worth keeping: what a good test is, where tests go, what mocks are for, and four anti-patterns to avoid.
 
 It writes tests only at explicitly agreed public seams. It reuses existing agreement and asks only for missing or changed seams. `tdd` is a **reference**, not a driver: you or [implement](./implement.md) run the session that applies its rules.
 
@@ -34,15 +34,16 @@ The skill rests on three terms.
 
 **Pre-agreed seam.** A seam is the public boundary where you observe behaviour without reaching inside. `tdd` reuses explicit prior agreement on that seam and what its test catches and misses. An unconfirmed or changed seam needs your agreement before the test is written.
 
-The three anti-patterns it is written to prevent:
+The four anti-patterns it is written to prevent:
 
 | Anti-pattern | The tell |
 | --- | --- |
 | Implementation-coupled | The test breaks when you rename an internal function, though behaviour did not change. Mocked internal collaborators, asserted call counts, database queries used to verify instead of the interface. |
 | Tautological | The expected value is computed the way the code computes it, so the test passes by construction. Expected values have to come from somewhere else: a known-good literal, a worked example, the spec. |
+| Mock drift | A test passes with the fake but would fail against the real dependency. A fake returns an empty list for a 404 even though the API client's contract says it throws. |
 | Horizontal slicing | A batch of tests landed before any implementation. |
 
-Mocks are for system boundaries only: external APIs, time, randomness, sometimes the filesystem or the database. Never mock your own modules.
+Mocks are for system boundaries only: external APIs, time, randomness, sometimes the filesystem or the database. Never mock your own modules. Check the fake's values, errors and side effects against independent evidence such as docs, types, recorded responses or contract tests. For the 404 example, make the fake throw the documented error and test how the caller handles it. Label anything the evidence does not establish as an assumption.
 
 ## Common questions
 

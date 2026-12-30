@@ -50,6 +50,14 @@ Storage strength is also why the skill pushes back instead of agreeing. A questi
 
 A **lesson** is one self-contained HTML file, short enough to finish in a sitting, tied to the mission, giving one tangible win. It cites its sources, recommends one primary source to go and read yourself, and links to sibling lessons and reference documents.
 
+A saved entry in `RESOURCES.md` helps find a source again; it does not verify the source for the next lesson.
+
+- If the agent opens the source and checks that it supports the claim, it can cite it.
+- If a link is inaccessible or a claim is unsupported, the agent leaves it out.
+- If the missing evidence is essential, the agent asks for an accessible source.
+
+Links between local lessons and references still work as navigation.
+
 The host may show the lesson in its viewer or as a link. The agent also gives the exact path when a viewer is unavailable.
 
 You rarely go back to a lesson, but you do go back to reference documents. The syntax table, algorithm or pose sequence belongs in `reference/`, not buried in the lesson that introduced it.

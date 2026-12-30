@@ -21,6 +21,7 @@ If module depth, seam placement or interface shape is unsettled, load `codebase-
 
 - **Coupled:** private methods, internal mocks or DB reads instead of public retrieval break on refactors.
 - **Tautological:** duplicated computations or self-equality cannot disagree. Use a known literal, worked example or spec.
+- **Mock drift:** a boundary fake can pass while the real dependency behaves differently. Ground its return values, errors and side effects in independent evidence such as documentation, types, recorded responses or contract tests. If evidence is missing, label the behavior as an assumption, not verified.
 - **Horizontal slicing:** bulk tests lock in imagined structure. Use vertical tracer bullets; choose each next behavior after the last cycle.
 
 ## Rules of the loop

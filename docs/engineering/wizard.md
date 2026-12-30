@@ -60,11 +60,17 @@ No. The agent writes a script; it doesn't run it. You run the script yourself, a
 
 **Can I go back and fix a value I mistyped?**
 
-Not mid-run. There is no back button. The stages run forward, and a wrong answer on stage 3 means Ctrl-C and re-run. Re-running is cheap, because any value already written to `.env` is offered back as a default, so you press Enter through the stages you got right and retype only the wrong one. Users asked for this in launch week, and it is still open: "loved it! One thing though, is there a way to go back and correct what you've entered?"
+Not mid-run. There is no back button. The stages run forward, and a wrong answer on stage 3 means Ctrl-C and re-run. Press Enter through stages that offer a saved default and retype the wrong value.
 
 **Does it know what I've already set up?**
 
-The script can offer to keep an existing local value at runtime without displaying it. Scoping does not read the value or check the third-party account. An env update replaces the file atomically, preserves its permissions and follows existing links without replacing them. An unusable destination or failed update leaves the original intact.
+The script checks for an existing local value at runtime without displaying it. Scoping does not read the value or check the third-party account.
+
+- If the script can decode the saved value, Enter keeps it.
+- If it cannot safely decode the saved value, Enter prompts for a replacement without showing the value. End of input without a replacement leaves the file unchanged.
+- If the key is absent, Enter accepts a blank value.
+
+An env update replaces the file atomically, preserves its permissions and follows existing links without replacing them. An unusable destination or failed update leaves the original intact.
 
 **Where does it sit in the workflow, after grilling and the spec?**
 
@@ -88,7 +94,7 @@ It did. It's now model-invoked, so the agent reaches for it unprompted when it h
 - Every URL is opened before the value from that page is asked for. You're never asked to paste something you haven't been sent to fetch.
 - Secrets are typed blind. Nothing sensitive echoes into your scrollback.
 - Each stage fits one screen. Nothing you still need has scrolled away.
-- Ctrl-C and re-run picks up where you left off, offering the values already saved as defaults.
+- Ctrl-C and re-run offers the saved values it can decode as defaults without displaying them.
 - The final screen lists what it wrote, and separately lists what it couldn't do and you have to finish by hand.
 
 ## Where it fits
