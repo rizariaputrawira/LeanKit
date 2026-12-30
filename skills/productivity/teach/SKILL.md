@@ -52,6 +52,8 @@ Challenge the learner just enough. Teach what they request; otherwise read their
 
 Teach only the knowledge needed for the target skill, before asking them to practice. Minimize difficulty during acquisition; cite external sources for claims and track trusted sources in `RESOURCES.md`.
 
+Open each external URL in the current session and verify that it supports the claim before citing it, even if it is already in `RESOURCES.md`. Omit inaccessible citations and claims without verified support. If essential evidence is unavailable, ask for an accessible source before teaching that part. Keep local lesson, reference and asset links for navigation.
+
 ## Skills
 
 Use effortful retrieval to make knowledge durable and flexible. Give immediate, ideally automatic feedback in interactive quizzes/light browser tasks or guided real-world steps (e.g. yoga poses). In quizzes, equalize answer word counts (character counts where possible), vary correct positions, and avoid formatting or order clues.

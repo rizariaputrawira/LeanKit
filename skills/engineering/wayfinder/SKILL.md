@@ -65,7 +65,7 @@ Without a loader or exposed path, accept the human's exact installed `SKILL.md` 
 
 | Type | When and how |
 | --- | --- |
-| `research` · AFK | A decision needs outside knowledge (docs, third-party APIs, knowledge bases). Charting delegates eligible new tickets; otherwise load `research`, work here and wait for its note. |
+| `research` · AFK | A specific human decision needs outside knowledge (docs, third-party APIs, knowledge bases). The research blocks a `grilling` ticket that discusses its note. Charting delegates eligible new tickets; otherwise load `research` and work here. A verified note resolves only the research, never the human decision. |
 | `prototype` · HITL | Appearance or behavior is the question. Load `prototype`; link the asset. |
 | `grilling` · HITL | Default conversation route: load `grilling`, then `domain-modeling`. |
 | `task` · AFK/HITL | Manual prerequisite to a decision, not delivery of the destination (signup for API evaluation, provision access, move data to inspect its shape). Do it if possible, otherwise give the human a precise checklist. Resolve on completion and record actions and downstream facts (credential locations, URLs, counts). |
@@ -82,11 +82,19 @@ Scope is set by the destination, not by how sharp the question is. Out-of-scope 
 
 Resolve at most one ticket per session, except research.
 
+### Reconcile research wiring
+
+Use this procedure for new research pairs and for interrupted runs, before selecting or dispatching any ticket.
+
+1. For each new research question, reuse a matching `grilling` ticket or frame one that will discuss the note with the human. If you cannot frame the decision, keep it in **Not yet specified** and create neither ticket. Before creating either child, save a `Pending research wiring` entry under map **Notes** with both exact question titles (research and grilling).
+2. For each pending entry, exhaustively read the map's children, including claimed and closed tickets. Match each title and type exactly; for local tickets use the question text as the title. Reuse each unique match with its existing ID. If neither matches, create both; if one matches, create only its counterpart; if both match, create neither. Record the real IDs for the wiring pass. Never infer absence from an incomplete or failed lookup.
+3. In the wiring pass, read the actual blockers and add the missing dependency so the grilling ticket is blocked by the research ticket. Before clearing the pending entry, independently read the saved blockers from the tracker and confirm the research ID is present. A write response is not a readback. Keep any unresolved entries; stop on ambiguity or any failed read or write, report the affected pair and any missing or unverified edge, and do not select or dispatch.
+
 ### Chart the map
 
 1. For a loose idea, load `grilling`, then `domain-modeling`, to settle the destination first. Grill breadth-first for decisions and first takeable steps. No fog and one session suffices? Stop and ask how to proceed.
-2. Create the map (`wayfinder:map`) with Destination, Notes, empty Decisions so far, and the fog. Create specifiable children before wiring blockers and cross-references in a second pass with real IDs (`#<n>` placeholders auto-link to unrelated issues).
-3. Delegate only **new, unblocked, unclaimed research**. Without fresh write-capable children, leave them open/unclaimed and point to [Work through the map](#work-through-the-map). Otherwise claim before dispatch; retain the previous local `Status:` or added assignee for recovery.
+2. Create the map (`wayfinder:map`) with Destination, Notes, empty Decisions so far, and the fog. Create specifiable children, using [research wiring](#reconcile-research-wiring) to record pending pairs before creation and reuse matching children. Wire blockers and cross-references in a second pass with real IDs (`#<n>` placeholders auto-link to unrelated issues), verifying and clearing pending research entries before proceeding.
+3. Delegate only **new, unblocked, unclaimed research**, after reconciling all pending wiring. Without fresh write-capable children, leave research open/unclaimed and point to [Work through the map](#work-through-the-map). Otherwise claim before dispatch; retain the previous local `Status:` or added assignee for recovery.
 4. Give each fresh child (disable inherited conversation where supported) the question, source constraints, map/ticket context, dependency contract above, output path, and exact instruction: “Load research and do the research directly in this session. Do not spawn another agent.” Children write notes only; parent owns tracker/map writes.
    - **Local:** Give the absolute project path to `<map-directory>/research/<ticket-filename-stem>.md`; write only there. Link from `issues/` as `../research/<ticket-filename-stem>.md`. No remote or worktree needed.
    - **Remote:** Per active child, create a separate worktree on `research/<ticket-id>-<slug>` from the chart's Git tip. Give absolute worktree and note paths and branch. Child verifies checkout and branch, writes at the absolute path and selects the worktree for every Git command (OMP starts tasks in parent cwd). Stage only the note; commit and push only that branch if publishing is available; return a stable commit link. No force-push or PR; no resolution for unpublished notes.
@@ -95,7 +103,9 @@ Resolve at most one ticket per session, except research.
 
 ### Work through the map
 
-1. On map URL/number, load its overview. Use a named ticket or pick first on the frontier in map order; claim it before work.
+1. On a map pointer, load its overview and [reconcile pending research wiring](#reconcile-research-wiring). Use a named ticket or pick first on the confirmed frontier in map order; claim it before work. With no named ticket and no ready child:
+   - Report open blockers or claims without taking those tickets. If **Not yet specified** has fog, ask how to turn it into questions.
+   - Hand off as complete only after a successful, exhaustive lookup confirms no open children and the fog is empty. On failed or incomplete reads, report unknown tracker state, not completion.
 2. Use its `wayfinder:<type>` label, not body; if unclear, load `grilling`, then `domain-modeling`. Zoom into related or closed ticket bodies on demand. Apply the dependency contract to Notes skills; recommend human-only skills, never load them as dependencies.
 3. Work the ticket directly. Research must produce a validated note/link as above; on failure or unavailable publishing leave unresolved and preserve artifacts. Otherwise post a resolution comment, close, and append a linked gist using configured tracker operations. If the ticket lies beyond the destination, close/index it under **Out of scope** instead.
-4. Graduate newly specifiable fog (create then wire, remove graduated entries). Rule other mis-scoped tickets out; update or delete tickets invalidated by the decision. Expect concurrent edits from parallel sessions on unblocked tickets.
+4. Graduate newly specifiable fog (create then wire, then remove graduated entries). Use the same pending-pair procedure for new research. Rule other mis-scoped tickets out; update or delete tickets invalidated by the decision. Expect concurrent edits from parallel sessions on unblocked tickets.

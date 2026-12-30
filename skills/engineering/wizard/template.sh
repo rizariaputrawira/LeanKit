@@ -89,16 +89,17 @@ confirm() {
   [[ "$reply" =~ ^[Yy] ]]
 }
 
-# _existing KEY: current value of KEY in ENV_FILE, if any, with write_env's single
-# quotes or a plain dotenv double-quoted value undone.
+# _existing KEY: prints the decoded value, returns 1 if absent or 2 if it
+# cannot safely decode the saved value.
 _existing() {
   [[ -f "$ENV_FILE" ]] || return 1
   local line value sq="'\\''"; line=$(grep -E "^${1}=" "$ENV_FILE" | tail -n1) || return 1
+  line="${line%$'\r'}"
   value="${line#*=}"
   if [[ "$value" == \'*\' ]]; then value="${value:1:${#value}-2}"; value="${value//"$sq"/\'}"
   elif [[ "$value" == \"*\" ]]; then
     value="${value:1:${#value}-2}"
-    [[ "$value" == *[\\\$\"]* ]] && return 1   # escapes, $ or ": can't decode safely; ask again
+    [[ "$value" == *[\\\$\"]* ]] && return 2   # escapes, $ or ": can't decode safely
   fi
   printf '%s' "$value"
 }
@@ -107,30 +108,41 @@ _existing() {
 # a default on re-runs (Enter keeps it). Visible input (non-secret), edited
 # with Readline. Fails at EOF with no input.
 ask() {
-  local key="$1" prompt="$2" current input s=$'\001' e=$'\002' p rc=0
-  current=$(_existing "$key" || true)
+  local key="$1" prompt="$2" current input s=$'\001' e=$'\002' p existing_rc=0
+  current=$(_existing "$key") || existing_rc=$?
   # Readline needs the colour codes wrapped in \001..\002 to place the cursor.
   p="  $s$BOLD$e$prompt$s$RESET$e "
-  [[ -n "$current" ]] && p+="$s$DIM$e[Enter keeps current]$s$RESET$e "
-  read -e -r -p "$p" input || rc=1
-  if (( rc )) && [[ -z "$input" ]]; then return 1; fi
-  [[ -z "$input" && -n "$current" ]] && input="$current"
+  if (( existing_rc == 0 )); then p+="$s$DIM$e[Enter keeps current]$s$RESET$e "; fi
+  while true; do
+    if ! read -e -r -p "$p" input; then
+      [[ -n "$input" ]] || return 1
+      break
+    fi
+    if [[ -n "$input" ]] || (( existing_rc != 2 )); then break; fi
+    warn "Cannot reuse saved $key. Enter a replacement."
+  done
+  input="${input:-$current}"
   printf -v "$key" '%s' "$input"
 }
 
 # ask_secret KEY "Prompt" is like ask, but input is hidden.
 ask_secret() {
-  local key="$1" prompt="$2" current input rc=0
-  current=$(_existing "$key" || true)
-  if [[ -n "$current" ]]; then
-    printf '  %s%s%s %s[Enter keeps current]%s ' "$BOLD" "$prompt" "$RESET" "$DIM" "$RESET"
-  else
+  local key="$1" prompt="$2" current input existing_rc=0 rc
+  current=$(_existing "$key") || existing_rc=$?
+  while true; do
     printf '  %s%s%s ' "$BOLD" "$prompt" "$RESET"
-  fi
-  read -rs input || rc=1
-  printf '\n'
-  if (( rc )) && [[ -z "$input" ]]; then return 1; fi
-  [[ -z "$input" && -n "$current" ]] && input="$current"
+    if (( existing_rc == 0 )); then printf '%s[Enter keeps current]%s ' "$DIM" "$RESET"; fi
+    rc=0
+    read -rs input || rc=$?
+    printf '\n'
+    if (( rc )); then
+      [[ -n "$input" ]] || return 1
+      break
+    fi
+    if [[ -n "$input" ]] || (( existing_rc != 2 )); then break; fi
+    warn "Cannot reuse saved $key. Enter a replacement."
+  done
+  input="${input:-$current}"
   printf -v "$key" '%s' "$input"
 }
 

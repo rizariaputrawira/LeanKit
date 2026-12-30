@@ -2,7 +2,7 @@
 
 `wayfinder` takes an effort too big for one agent session. This is an idea whose **destination** you can name but whose route you cannot yet see. Wayfinder charts it as a shared **map** of **decision tickets** on your issue tracker, then resolves the tickets one at a time until the route is clear.
 
-It plans and does not build. Every ticket asks a question, and the answer is a decision, not a slice of a build. The map is finished when nothing is left to decide before someone builds the thing. This rule separates a wayfinder ticket from an ordinary implementation ticket, and it is the rule agents break most often. When the map clears, wayfinder hands off and does not continue into code.
+It plans and does not build. Every ticket asks a question on the way to a decision, not a slice of a build. Wayfinder hands off only after confirming that no child tickets are open and no uncertainty remains in **Not yet specified**. It does not continue into code.
 
 ## When to reach for it
 
@@ -30,14 +30,22 @@ The tracker does real work. Its native blocking links show the frontier in the t
 
 The **map** is a single issue labelled `wayfinder:map`, and its tickets are its child issues. It is an **index, not a store**. A decision lives in exactly one place, its ticket, and the map only gives a one-line summary and a link. A session loads the map at low resolution and opens individual tickets when it needs them. This lets a map keep growing without every session loading its whole history.
 
-The map has four sections:
+The map has five sections:
 
 - **Destination.** What the end of this map looks like. You name it first, before any ticket exists, because the destination fixes the scope you measure every ticket against.
+- **Notes.** Standing context and any research-to-decision links that are not ready yet.
 - **Decisions so far.** One line per closed ticket, each with a link to where the detail lives.
 - **Not yet specified.** This is the **fog of war**: decisions you can tell are coming but cannot yet phrase sharply. The test for fog versus ticket is whether you can state the question precisely *now*, not whether you can answer it. When you resolve a ticket, the fog ahead of it clears, and anything you can now specify graduates into a new ticket.
 - **Out of scope.** Work beyond the destination. Fog only gathers *toward* the destination, so out-of-scope work stays closed and never graduates.
 
 The **frontier** is the set of open, unblocked, unclaimed tickets (the edge of the known). A session claims a ticket by assigning it to itself before it does any work. The assignee *is* the claim, so concurrent sessions skip that ticket. Sessions refer to tickets by name, never by a bare `#42`, because a wall of issue numbers is hard to read in narration.
+
+An empty frontier is not the same as a cleared map:
+
+- Blocked or claimed tickets: Wayfinder reports what the map is waiting on without taking those tickets.
+- Fog remains: Wayfinder asks how to turn it into questions, even if no tickets are open.
+- Tracker state is unknown: Wayfinder reports what it could not verify and does not hand off as complete.
+- No open tickets and no fog: Wayfinder hands off.
 
 ## The four decision-ticket types
 
@@ -47,12 +55,17 @@ Every ticket carries a `wayfinder:<type>` label. Each ticket is either **HITL** 
 | --- | --- | --- | --- |
 | `grilling` | HITL | The default. The question can be settled by talking it through. | [grilling](../productivity/grilling.md) plus [domain-modeling](./domain-modeling.md), in a fresh session |
 | `prototype` | HITL | "How should this look" or "how should this behave": a question talking cannot settle. | [prototype](./prototype.md), with a link from the ticket to the built artifact |
-| `research` | AFK | A fact outside the working directory is blocking a decision. | [research](./research.md), delegated to a fresh subagent for newly charted unblocked tickets when available, or performed directly when working a ticket |
+| `research` | AFK | A fact outside the working directory is blocking a specific grilling decision. | [research](./research.md), with a verified note for the human to discuss in that decision ticket |
 | `task` | Either | Nothing to decide, but manual work blocks a decision, such as provisioning access, signing up for a service, or moving data so you can see its shape. | The agent alone where it can, otherwise a precise checklist for the human |
 
 `task` is the only type that *does* rather than decides. It belongs on the map only because it unblocks a decision, never because it delivers part of the destination. This type goes wrong most often in practice. Agents read it as an implementation step and start to write product code inside the map.
 
 Research is the only exception to *one ticket per session*.
+
+Each new research ticket blocks a grilling ticket that will discuss its note. Research supplies evidence; the human still makes the decision.
+
+- If the decision cannot yet be phrased, it stays in the fog instead of generating standalone research.
+- If charting is interrupted, Wayfinder reuses existing tickets and verifies their link before starting work.
 
 Charting starts only newly created, unblocked research tickets. The parent owns their claims and records results only after validating the notes and links. Local markdown stores notes next to the map in `research/`, without a remote. Remote trackers use separate published research branches, so a ticket stays open if its note cannot be published. If delegation is unavailable, research tickets remain open and unclaimed until you work them through the map.
 
